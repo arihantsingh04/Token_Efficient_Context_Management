@@ -1,4 +1,4 @@
-# DepContext
+# Token Efficient Context Management
 
 **Dependency-aware context selection for token-efficient coding agents.** Companion code for the paper *Token-Efficient Repository Chat Using Dependency-Aware Context Selection*. Index a repository once, then turn a plain-English task into a *change plan*: the exact files, functions and line ranges to edit, the callers that will break, and the related signatures, in about 3,000 tokens instead of the 70,000 an agent would read otherwise.
 
