@@ -1,0 +1,586 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% IEEE conference template, US letter, 10pt, two columns (defaults of IEEEtran).
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{url}
+\usepackage{balance}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,
+  keywordstyle=\color{blue},commentstyle=\color{gray},language=Python,
+  columns=fullflexible,numbers=left,numberstyle=\tiny,xleftmargin=1.5em}
+
+\begin{document}
+
+\title{Token-Efficient Repository Chat Using\\Dependency-Aware Context Selection}
+
+\author{
+\IEEEauthorblockN{Aayush Verma}
+\IEEEauthorblockA{\textit{Department of Information Technology} \\
+\textit{ABES Engineering College (AKTU)}\\
+Ghaziabad, India \\
+aayush.23b0131235@abes.ac.in}
+\and
+\IEEEauthorblockN{Amit Kumar Yadav}
+\IEEEauthorblockA{\textit{Department of Information Technology} \\
+\textit{ABES Engineering College (AKTU)}\\
+Ghaziabad, India \\
+amit.23b0131110@abes.ac.in}
+\and
+\IEEEauthorblockN{Andliv Shukla}
+\IEEEauthorblockA{\textit{Department of Information Technology} \\
+\textit{ABES Engineering College (AKTU)}\\
+Ghaziabad, India \\
+andliv.23b0131236@abes.ac.in}
+\and
+\IEEEauthorblockN{Arihant Singh}
+\IEEEauthorblockA{\textit{Department of Information Technology} \\
+\textit{ABES Engineering College (AKTU)}\\
+Ghaziabad, India \\
+arihant.23b0131261@abes.ac.in}
+}
+
+\maketitle
+
+\begin{abstract}
+Large language models are changing how we write software, but they start every prompt from nothing. Ask one to fix a bug in a project with fifty files and it either reads everything, which burns thousands of tokens, or runs a keyword search that misses how the files depend on each other. This paper presents a repository chat system, and a Model Context Protocol (MCP) server built on it, that picks context for a coding task using the dependency structure of the code. A Python repository is parsed with tree-sitter into syntax trees. Functions, classes, imports and calls become nodes and edges of a NetworkX graph. A task written in plain English goes through a hybrid search that fuses UniXcoder embeddings with BM25 over split identifiers, the top hits are expanded along call edges, and the result is compressed into an ``agent brief'' of about three thousand tokens. We evaluated the system on 120 tasks mined from the commit history of four public Python projects (click, flask, httpx, requests), where the commit itself is the answer key. The brief is 95.8\% smaller than the files it draws from and 97.9\% smaller than the repository, measured with a real tokenizer. Hybrid retrieval with graph expansion reaches 41.3\% function-level recall at ten, and fourteen gold functions were found only through call edges. In an end-to-end study with Claude Code we found that a strong agent given the brief as a tool did not save money, because it kept reading files anyway, while pasting the brief into the prompt cut cost by 32 to 55\% on precise tasks for Haiku 4.5 and Sonnet 5. We report both results, since the second one is what the first one taught us.
+\end{abstract}
+
+\begin{IEEEkeywords}
+AI Coding Agents, Context Window, Abstract Syntax Tree, Tree-sitter, Hybrid Retrieval, BM25, UniXcoder, Dependency Graph, Token Optimization, Model Context Protocol
+\end{IEEEkeywords}
+
+\section{Introduction}
+AI-assisted programming has grown a lot in the last few years. Code models such as Codex~\cite{chen2021codex} and Code Llama~\cite{roziere2023codellama}, all built on the transformer~\cite{vaswani2017attention}, sit behind tools like Antigravity, Cursor and Claude Code that can autocomplete functions, fix bugs, and generate whole modules. But there is a catch that most people do not notice until they try these tools on a real multi-file project.
+
+LLMs are stateless to the core. Each prompt is processed on its own. The model has no built-in idea of what happened in the last conversation or which files exist in the project folder. The usual workaround is to paste as much code as possible into the prompt, and that hits the context window limit very fast. GPT-4 Turbo supports 128k tokens, which sounds like a lot, but a medium-sized Python project can go past that once you include the source, the docs and the config files.
+
+Even if everything did fit, Liu et al.~\cite{liu2024lost} showed that models tend to forget information placed in the middle of a long prompt. They pay attention to the start and the end. The stuff in the centre gets ignored. That is a real problem for code, because the most important constraint in a codebase is often a small validation check buried inside a utility function. Exactly the kind of thing that gets lost in the middle.
+
+To deal with this, people started using Retrieval-Augmented Generation (RAG). Instead of giving the model everything, you search the codebase for the most related pieces and pass only those. But standard RAG was designed for prose. It trims files into fixed-size chunks (say 500 tokens) without caring whether it just cut a function in half. It also has no idea about dependencies. If \texttt{main.py} imports \texttt{engine.py}, that link is invisible to a text retriever.
+
+We built this system to fix exactly these issues. It treats code as a graph, not as text. It knows which function calls which, what is imported where, and which class holds which method. When you describe a task, it finds the related code, walks the dependency edges, and returns a short brief that says what to edit and what else might break.
+
+The first version of this work was evaluated on our own nine-file codebase with an estimated token count. That was enough to show the idea, but not enough to trust the numbers. For this paper we built a proper benchmark from git history, measured tokens with a real tokenizer, ran an ablation over the retrievers, and then tested the system end-to-end inside a real coding agent. Some of what we found was not what we expected, and Section~\ref{sec:eval} reports it as it came out.
+
+\subsection{Project Objectives}
+This work was carried out as our seventh semester major project. The objectives were:
+\begin{enumerate}
+\item \textbf{Intelligent Repository Representation.} Represent a complete Python repository as a dependency graph with functions, classes, imports and call relationships, instead of treating files as flat text.
+\item \textbf{AI-Based Context Retrieval.} Combine semantic understanding (UniXcoder embeddings) with lexical matching (BM25) so that a plain-English request returns the code that actually matters.
+\item \textbf{Repository Chat System Prototype.} Deliver a working prototype with a FastAPI backend, a React frontend, and an MCP server so that coding agents can use the system directly.
+\item \textbf{Honest Evaluation.} Measure retrieval quality against ground truth, count tokens exactly, and test the effect on a real agent rather than only on our own code.
+\end{enumerate}
+
+\subsection{Key Contributions}
+\begin{itemize}
+\item A tree-sitter based parser that extracts functions, classes, docstrings, imports and call expressions from a repository.
+\item A NetworkX dependency graph with \texttt{contains}, \texttt{imports} and \texttt{calls} edges between code symbols, plus a content-hash embedding cache that makes re-indexing after a commit take about a second.
+\item A hybrid retrieval pipeline that fuses UniXcoder cosine similarity with BM25 identifier matching and then expands through the graph.
+\item A ``Change Plan'' generator that produces a compact agent brief with exact file paths, line numbers and impacted callers.
+\item An MCP server so that existing coding agents can call the system without any change to their own code.
+\item A benchmark of 120 commit-derived localisation tasks over four public repositories, with an ablation, real token counts, and an end-to-end agent study on three models.
+\end{itemize}
+
+\section{Related Work}
+Context management for large language models is an active area right now. We looked at a number of approaches and most of them fall into a few groups.
+
+\subsection{Retrieval-Augmented Generation}
+RAG was proposed by Lewis et al.~\cite{lewis2020rag} as a way to ground answers in external documents. Embed the documents with a dense retriever such as DPR~\cite{karpukhin2020dpr}, store the vectors, retrieve the top-$k$ for a query, and put those in the prompt. REDCODER~\cite{parvez2021redcoder} applied the same recipe to code generation and summarisation, and RepoCoder~\cite{zhang2023repocoder} and the repository-level prompt generator of Shrivastava et al.~\cite{shrivastava2023rlpg} extended it to whole repositories for completion. It works well for question answering over PDFs. Code is different. A paragraph of English can be split at any sentence and still make sense. A Python function cannot. If \texttt{def process\_data()} is split across two chunks, neither half is valid code, and the model will happily invent the missing part.
+
+\subsection{Vector Databases for Code}
+ChromaDB and Pinecone are common choices for storing code embeddings. The problem we ran into is that many of them need heavy native dependencies. Vector search on its own also returns isolated chunks. It has no idea whether two functions ever interact at run time.
+
+\subsection{AST-Based Code Analysis}
+Using syntax trees to understand code is not new. Editors have done it for decades; ``Go to Definition'' in VS Code works this way. Combining AST parsing with graph-based retrieval to build LLM context is less explored. Aider builds a ``repository map'' from tree-sitter tags ranked with PageRank~\cite{aider2024}, and Sourcegraph Cody uses tree-sitter for chunking. Neither exposes the callers of a symbol as part of the context, which is the impact analysis our brief provides.
+
+\subsection{Localisation Benchmarks}
+SWE-bench~\cite{jimenez2024swebench} asks models to resolve real GitHub issues, and its authors report a BM25 retrieval baseline over files. Agentless~\cite{xia2024agentless} splits the problem into file, class and function localisation before any editing, and shows that good localisation matters more than a complicated agent loop. CodeRAG-Bench~\cite{wang2024coderag} evaluates retrievers for code generation. Our benchmark protocol in Section~\ref{sec:setup} follows this line: the functions a commit changed are the gold answer for that commit's message.
+
+\subsection{Context Window Extension}
+Some work makes the window itself larger or cheaper. Sparse attention~\cite{child2019sparse} and ALiBi~\cite{press2022alibi} reduce the cost of long sequences. These help at the architecture level, but they do not decide what to put in the window. Even with a million-token window, feeding irrelevant code is wasteful and confusing for the model.
+
+\section{System Architecture}
+The system has five components that work as a pipeline. Fig.~\ref{fig:arch} shows the data flow.
+
+\begin{figure*}[htbp]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, minimum height=9mm, minimum width=30mm, align=center, font=\small},
+  arr/.style={-{Latex[length=2mm]}, thick},
+  lbl/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt}]
+  % top row: indexing
+  \node[box, fill=teal!12] (repo) {Python\\Repository};
+  \node[box, fill=orange!15, right=12mm of repo] (parser) {Tree-sitter\\AST Parser};
+  \node[box, fill=red!12, right=12mm of parser] (graph) {NetworkX\\Graph Builder};
+  \node[box, fill=purple!12, right=12mm of graph] (embed) {UniXcoder\\Embedding Indexer};
+  \draw[arr] (repo) -- node[lbl,above]{source files} (parser);
+  \draw[arr] (parser) -- node[lbl,above]{nodes, edges} (graph);
+  \draw[arr] (graph) -- node[lbl,above]{embed symbols} (embed);
+  % middle row: query
+  \node[box, fill=blue!12, below=16mm of repo] (query) {User Query\\(plain English)};
+  \node[box, fill=orange!15, right=12mm of query] (bm25) {BM25\\Lexical Search};
+  \node[box, fill=orange!15, right=12mm of bm25] (sem) {UniXcoder\\Semantic Search};
+  \node[box, fill=red!12, right=12mm of sem] (expand) {Dependency\\Graph Expansion};
+  \draw[arr] (query) -- (bm25);
+  \draw[arr] (bm25) -- node[lbl,above]{merge scores} (sem);
+  \draw[arr] (sem) -- node[lbl,above]{seed nodes} (expand);
+  \draw[arr, dashed] (embed) -- node[lbl,right]{cached index} (sem);
+  \draw[arr, dashed] (graph.south) -- ++(0,-5mm) -| node[lbl,pos=0.25,above]{graph edges} (expand.north);
+  % bottom row: plan
+  \node[box, fill=green!12, below=16mm of bm25] (rank) {Ranking \&\\Deduplication};
+  \node[box, fill=blue!12, right=12mm of rank] (plan) {Change Plan\\Generator};
+  \node[box, fill=purple!12, right=12mm of plan] (brief) {Agent Brief\\($\sim$3k tokens)};
+  \draw[arr] (expand.south) |- (rank.east);
+  \draw[arr] (rank) -- (plan);
+  \draw[arr] (plan) -- (brief);
+\end{tikzpicture}}
+\caption{High-level architecture. The top row indexes the repository once. The middle row handles each query through hybrid search and graph expansion. The bottom row produces the compact agent brief.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Tree-Sitter AST Parsing}
+The first step is parsing. We use tree-sitter~\cite{treesitter}, an incremental parser originally written for syntax highlighting. What makes it useful for us is that it produces a full concrete syntax tree of each file. From that tree the parser module extracts:
+\begin{itemize}
+\item every function definition with its qualified name (for example \texttt{RepoEngine.index}), start line, end line and full source;
+\item class definitions and their methods;
+\item the docstring attached to each symbol;
+\item import statements, both \texttt{import X} and \texttt{from X import Y};
+\item call expressions inside each function body.
+\end{itemize}
+The advantage over regex, or over Python's own \texttt{ast} module~\cite{python2024ast}, is accuracy on files that do not parse cleanly and the same interface for every grammar. Tree-sitter handles nested functions, decorators, multi-line signatures and the odd cases regex misses. It can tell that \texttt{self.engine.run()} is a method call on an attribute and not a bare function call.
+
+\subsection{Dependency Graph Construction}
+After parsing, the graph builder creates a directed graph with NetworkX~\cite{hagberg2008networkx}. Each node is a code symbol: a file, a function, or a class. There are three edge types.
+\begin{enumerate}
+\item \textbf{Contains.} A file contains its top-level functions and classes; a class contains its methods.
+\item \textbf{Imports.} If \texttt{main.py} has \texttt{from engine import RepoEngine}, we draw an edge from the file \texttt{main.py} to the file \texttt{engine.py}. Import edges are file to file, resolved to files inside the repository; imports of the standard library or third-party packages are dropped.
+\item \textbf{Calls.} If the body of \texttt{build\_index()} contains a call to \texttt{engine.index()}, we draw an edge from \texttt{build\_index} to \texttt{RepoEngine.index}. Calls are matched by name. When several symbols share a name, targets in the same file or in an imported file are preferred, which keeps false edges on common names like \texttt{get} down but does not remove them.
+\end{enumerate}
+The graph answers the questions that come up while editing: \texttt{callers(symbol)}, \texttt{callees(symbol)}, \texttt{imported\_by(file)} and \texttt{find\_symbols(name)}. We do not model class inheritance yet.
+
+\subsection{Embedding and Indexing}
+Each symbol is embedded with UniXcoder~\cite{guo2022unixcoder}, which was pre-trained on code and natural language together with a contrastive objective, so a question in English and a function body land in the same space. We started with CodeBERT~\cite{feng2020codebert} and dropped it: without that objective it returned nearly the same neighbours for every query. The text we embed is the relative path, the qualified name, the docstring and the first 3,000 characters of the code. Vectors are L2-normalised and stored in a FAISS~\cite{johnson2021faiss} flat inner-product index, which is exact cosine search. We use the prebuilt \texttt{faiss-cpu} wheel, so no C++ toolchain is needed on the developer's machine.
+
+Embeddings are cached on disk by the SHA-1 of the embedded text. When a file changes, only the symbols whose text changed are re-embedded. Section~\ref{sec:incremental} measures what this buys.
+
+\subsection{BM25 Lexical Search}
+Semantic search understands intent but can miss exact names. If a user types ``build index'', they probably want the function literally called \texttt{build\_index}. So we added a BM25 layer~\cite{robertson2009bm25}. Before indexing, identifiers are split on camelCase and snake\_case, so \texttt{buildIndex} becomes \{build, index\} and \texttt{get\_user\_by\_id} becomes \{get, user, by, id\}. The indexed text for a symbol is its path, qualified name, signature, docstring, the names it calls, and the first 2,000 characters of its body. The score is
+\begin{equation}
+\mathrm{BM25}(q,d)=\sum_{t\in q}\mathrm{IDF}(t)\cdot\frac{f(t,d)\,(k_1+1)}{f(t,d)+k_1\left(1-b+b\frac{|d|}{\mathrm{avgdl}}\right)}
+\label{eq:bm25}
+\end{equation}
+with $k_1=1.5$ and $b=0.75$. Scores are divided by the best score for the query, so they lie in $[0,1]$.
+
+\subsection{Hybrid Score Fusion and Graph Expansion}
+The direct score of a symbol combines both signals:
+\begin{equation}
+S(q,d)=\alpha\cos(\mathbf{e}_q,\mathbf{e}_d)+(1-\alpha)\,\widehat{\mathrm{BM25}}(q,d)
+\label{eq:hybrid}
+\end{equation}
+with $\alpha=0.6$. The top-$k$ symbols by $S$ are the seeds. Each caller of a seed inherits $0.9\,S(\text{seed})$ and each callee inherits $0.6\,S(\text{seed})$; a symbol reached from several seeds keeps the largest value. Callers get the higher weight because they are the ones that break when the seed changes. The final ranking score is
+\begin{equation}
+S_{\text{final}}(d)=0.7\,S(q,d)+0.3\,D(d)
+\label{eq:final}
+\end{equation}
+where $D(d)$ is the inherited dependency score, zero for symbols not adjacent to any seed. The weights were set by hand; Section~\ref{sec:ablation} shows what the expansion term does to recall and to rank.
+
+\section{Change Plan Generation}
+The ranked list is not dumped into the prompt. That would still be wasteful. Instead the system builds a structured change plan with Algorithm~\ref{alg:plan}. An agent needs three things to edit safely:
+\begin{enumerate}
+\item \textbf{What to change.} The exact functions with their line numbers and full source.
+\item \textbf{What might break.} Callers of those functions, and files that import their modules.
+\item \textbf{What else is nearby.} Related functions whose signatures help but whose bodies are not needed.
+\end{enumerate}
+Edit targets are the strongest direct matches, at most five, skipping a class when one of its own methods already made the list. Their code is included in full up to 4,000 characters each. Impacted callers are listed with file, symbol, line range and signature. Related symbols are signature only. This three-tier layout is what gets a plan down to about three thousand tokens.
+
+\begin{algorithm}[htbp]
+\caption{Change Plan Generation}
+\label{alg:plan}
+\begin{algorithmic}[1]
+\REQUIRE Task description $T$, indexed repository with symbols $\mathcal{S}$ and graph $G$
+\ENSURE Agent brief $B$
+\STATE $H \leftarrow$ HybridSearch$(T,\mathcal{S})$ ranked by $S$ (Eq.~\ref{eq:hybrid})
+\STATE seeds $\leftarrow$ top-$k$ of $H$
+\FOR{each seed $s$}
+  \FOR{each $c \in G.\mathrm{callers}(s)$}
+    \STATE $D(c) \leftarrow \max(D(c),\,0.9\,S(s))$
+  \ENDFOR
+  \FOR{each $e \in G.\mathrm{callees}(s)$}
+    \STATE $D(e) \leftarrow \max(D(e),\,0.6\,S(s))$
+  \ENDFOR
+\ENDFOR
+\STATE rank all candidates by $S_{\text{final}}$ (Eq.~\ref{eq:final})
+\STATE $E \leftarrow$ up to 5 direct matches, class skipped if a method of it is chosen
+\STATE $I \leftarrow$ callers of $E$ and files importing the files of $E$
+\STATE $R \leftarrow$ remaining ranked symbols, signatures only
+\STATE $B \leftarrow$ files of $E$; code of $E$; $I$ with call sites; $R$
+\RETURN $B$
+\end{algorithmic}
+\end{algorithm}
+
+\section{MCP Server and Agent Integration}
+The Model Context Protocol (MCP) is an open standard that lets agents call external tools through one interface~\cite{anthropic2024mcp}. We chose it because any compatible agent (Claude Code, Cursor, Windsurf and others) can use the system without a plugin written for each one. The server exposes eight tools, listed in Table~\ref{tab:tools}.
+
+\begin{table}[htbp]
+\caption{MCP Tools Exposed by the System}
+\label{tab:tools}
+\centering
+\begin{tabular}{p{2.4cm}p{5.4cm}}
+\hline
+\textbf{Tool} & \textbf{Description} \\
+\hline
+\texttt{plan\_change} & Task description in, change plan out: files, line numbers, code of edit targets, impacted callers, related signatures. \\
+\texttt{search\_code} & Hybrid retrieval for a free-text question, compressed context out. \\
+\texttt{get\_symbol} & Full source of one function or class by name. \\
+\texttt{find\_references} & Callers, callees and importing files of a symbol. \\
+\texttt{file\_outline} & Signatures and line ranges of everything in a file. \\
+\texttt{repo\_summary} & File map with symbol counts and import links. \\
+\texttt{build\_graph} & Writes the persistent map of Section~\ref{sec:export} and the CLAUDE.md hook. \\
+\texttt{index\_repository} & Explicit (re)index; the other tools index on demand. \\
+\hline
+\end{tabular}
+\end{table}
+
+The intended workflow is: the agent receives a task, calls \texttt{plan\_change} first, uses \texttt{get\_symbol} when it needs more of one function, and calls \texttt{find\_references} before it changes a signature. Section~\ref{sec:agent} tests whether agents actually behave this way.
+
+\section{Graph Export and Persistent Map}
+\label{sec:export}
+Apart from the live tools, the system can write a permanent summary of the repository to disk. \texttt{build\_graph} creates a \texttt{.repo-context/} directory in the target repository with:
+\begin{itemize}
+\item \texttt{GRAPH\_REPORT.md}: clusters of files that import or call each other, hub symbols with the most callers, the most imported modules, and entry points. Usually one to three thousand tokens.
+\item \texttt{graph.json}: nodes and edges for other tools.
+\item \texttt{graph.html}: a self-contained interactive view of the graph drawn on an HTML canvas, with no external library.
+\end{itemize}
+It also inserts a marked section into the repository's \texttt{CLAUDE.md}, the per-repository instruction file that some agents read, telling the agent to read the report and call \texttt{plan\_change} before it starts reading files.
+
+\section{Evaluation}
+\label{sec:eval}
+The earlier version of this work reported an 83.6\% token reduction on our own nine-file codebase, with tokens estimated as characters divided by four and with no check that the retrieved code was the right code. This section replaces that with a benchmark that has an answer key.
+
+\subsection{Setup}
+\label{sec:setup}
+\textbf{Repositories.} Four public Python projects at their September 2026 heads: click (1,852 indexed symbols), flask (1,629), httpx (1,252) and requests (788). None of them was seen while building the system.
+
+\textbf{Tasks with ground truth.} From each repository we mined 30 non-merge commits that modify one to three existing Python files, skipping commits whose message is about versions, docs or formatting. The commit message is the task. The files the commit modified are the gold files. The functions or classes in the \emph{parent} version whose line ranges overlap the diff hunks are the gold symbols. That gives 120 tasks and 305 gold symbols; seven tasks have file-level gold only. Before each task the parent commit is checked out and indexed, so the system never sees the fix. A typical task looks like ``Preserve declaration order of help option names'' with gold \texttt{core.py::Command.get\_help\_option\_names}.
+
+\textbf{Retrievers compared.} BM25 only; UniXcoder only; hybrid (Eq.~\ref{eq:hybrid}) without expansion; hybrid with graph expansion (Eq.~\ref{eq:final}), which is the full pipeline. All four see the same task text and the same index.
+
+\textbf{Metrics.} Over the ranked symbol list: File-Recall@$k$ (gold files whose symbol appears in the top $k$), Function-Recall@$k$, Hit@5 (at least one gold symbol in the top five) and MRR of the first gold symbol, all for $k\in\{5,10\}$. Tokens are counted with the \texttt{cl100k\_base} tokenizer~\cite{tiktoken}. Latency is retrieval only on a laptop CPU with 16\,GB of RAM and no GPU.
+
+\subsection{Retrieval Quality and Ablation}
+\label{sec:ablation}
+Table~\ref{tab:ablation} pools the 120 tasks. Fig.~\ref{fig:ablation} breaks Function-Recall@10 down by repository.
+
+\begin{table}[htbp]
+\caption{Retrieval Ablation on 120 Commit-Derived Tasks (Recall and Hit in \%)}
+\label{tab:ablation}
+\centering
+\begin{tabular}{lrrrrrrr}
+\hline
+\textbf{Retriever} & \textbf{File} & \textbf{File} & \textbf{Func} & \textbf{Func} & \textbf{Hit} & \textbf{MRR} & \textbf{ms} \\
+ & \textbf{R@5} & \textbf{R@10} & \textbf{R@5} & \textbf{R@10} & \textbf{@5} & & \\
+\hline
+BM25 only & 56.0 & 68.1 & 29.6 & 36.4 & 41.6 & 0.276 & 3 \\
+UniXcoder only & 46.1 & 60.0 & 21.2 & 29.3 & 31.9 & 0.210 & 62 \\
+Hybrid & 56.7 & 68.1 & 29.4 & 38.9 & 41.6 & 0.277 & 58 \\
+Hybrid + graph & \textbf{58.8} & 67.9 & \textbf{30.0} & \textbf{41.3} & 40.7 & 0.246 & 63 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=4.5pt, width=\columnwidth, height=5.2cm,
+  ymin=0, ymax=60, ylabel={Function-Recall@10 (\%)},
+  symbolic x coords={click,flask,httpx,requests,all}, xtick=data,
+  enlarge x limits=0.15, legend style={at={(0.5,1.02)},anchor=south,legend columns=2,font=\scriptsize,draw=none},
+  ymajorgrids, grid style={gray!30}, tick label style={font=\scriptsize}, label style={font=\scriptsize}]
+\addplot[fill=blue!25,draw=blue!60] coordinates {(click,33.4) (flask,45.2) (httpx,19.6) (requests,47.2) (all,36.4)};
+\addplot[fill=green!25,draw=green!60!black] coordinates {(click,27.0) (flask,32.3) (httpx,24.3) (requests,33.0) (all,29.3)};
+\addplot[fill=orange!35,draw=orange!80!black] coordinates {(click,40.9) (flask,44.3) (httpx,24.3) (requests,45.1) (all,38.9)};
+\addplot[fill=red!35,draw=red!70!black] coordinates {(click,38.4) (flask,47.5) (httpx,28.1) (requests,50.3) (all,41.3)};
+\legend{BM25, UniXcoder, Hybrid, Hybrid + graph}
+\end{axis}
+\end{tikzpicture}
+\caption{Function-Recall@10 per retriever and repository. Graph expansion helps on flask, httpx and requests and costs a little on click.}
+\label{fig:ablation}
+\end{figure}
+
+Three things stand out. First, fusing the two retrievers beats either one alone on function recall: 38.9\% against 36.4\% for BM25 and 29.3\% for UniXcoder. We had expected the embedding model to carry most of the weight. It did not. Commit messages name identifiers often enough that BM25 over split identifiers is a strong baseline by itself, and UniXcoder alone is the weakest of the four.
+
+Second, dependency expansion raises Function-Recall@10 by 2.4 points and File-Recall@5 by 2.1 points. Across the 120 tasks, fourteen gold symbols in twelve tasks were found only because a call edge led to them; no text retriever had them in its top ten. That is the concrete version of the claim that code context is a graph problem. It is smaller than the ``30 to 40\% graph-only'' figure we reported earlier from four tasks on our own code, and it is the number we now stand behind.
+
+Third, expansion lowers MRR from 0.277 to 0.246. A caller of a strong seed can inherit enough score to sit above a weaker direct match. We tried a variant that keeps direct hits first and appends graph-only symbols after them, and the top-ten numbers did not move, which tells us the effect comes from callers boosting symbols that were already candidates rather than from graph-only nodes. Fixing the rank order properly needs a learned ranker, which we return to in Section~\ref{sec:limits}.
+
+All four retrievers answer in under 70\,ms on a CPU. The graph adds about 5\,ms.
+
+\subsection{Context Size}
+Table~\ref{tab:tokens} compares three ways of giving an agent the context for a task, in real tokens. ``Involved files'' means the complete text of every file that the plan touches through an edit target, an impacted caller or a related symbol. It is the fair full-file baseline, since a naive tool that read whole files would read at least these.
+
+\begin{table}[htbp]
+\caption{Change-Plan Size Against Full Files (cl100k Tokens, Mean of 30 Tasks per Repository)}
+\label{tab:tokens}
+\centering
+\begin{tabular}{lrrrrr}
+\hline
+\textbf{Repo} & \textbf{Brief} & \textbf{Involved} & \textbf{Whole} & \textbf{Saved vs} & \textbf{Saved vs} \\
+ & & \textbf{files} & \textbf{repo} & \textbf{files} & \textbf{repo} \\
+\hline
+click & 2,780 & 95,515 & 208,233 & 97.1\% & 98.7\% \\
+flask & 2,862 & 63,574 & 134,670 & 95.5\% & 97.9\% \\
+httpx & 3,091 & 52,465 & 134,878 & 94.1\% & 97.7\% \\
+requests & 3,040 & 66,737 & 90,625 & 95.4\% & 96.6\% \\
+\hline
+all & \textbf{2,943} & 69,573 & 142,102 & \textbf{95.8\%} & \textbf{97.9\%} \\
+\hline
+\end{tabular}
+\end{table}
+
+The brief stays near three thousand tokens whatever the size of the repository. The median is 2,225 and the largest we saw was 10,956. Against the involved files the saving is 95.8\%; against the whole repository, 97.9\%.
+
+That number needs one qualification. A plan is only useful when the right code is in it, and it is not always. The gold file appears in the plan's top ten symbols for 79.2\% of tasks, and in its \texttt{files\_to\_edit} list for 74.2\%. If a pipeline sends the plan first and falls back to the involved files when the plan misses, the expected cost per task is 17,438 tokens instead of 69,573, a 74.9\% saving. Against a whole-repository dump the same pipeline saves 87.7\%. We think these are the figures to quote, because they include the failures.
+
+\subsection{Incremental Indexing}
+\label{sec:incremental}
+Every task in the benchmark starts by checking out a different commit and re-indexing. Because embeddings are cached by content hash, that re-index costs only the symbols whose text changed: 6.7\,s on average per commit and 1.1\,s at the median, with a mean of 16 symbols re-embedded out of 800 to 1,900. The very first index of click on CPU took 617\,s, which is the one-time price. In the earlier version of this paper incremental indexing was listed as future work; it turned out to be a small change with a large effect, and the benchmark would not have been practical without it.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=6pt, width=\columnwidth, height=5cm, ymode=log, log origin=infty,
+  ymin=1000, ymax=400000, ylabel={Tokens (cl100k, log scale)},
+  symbolic x coords={click,flask,httpx,requests}, xtick=data, enlarge x limits=0.2,
+  legend style={at={(0.5,1.02)},anchor=south,legend columns=3,font=\scriptsize,draw=none},
+  ymajorgrids, grid style={gray!30}, tick label style={font=\scriptsize}, label style={font=\scriptsize}]
+\addplot[fill=red!35,draw=red!70!black] coordinates {(click,2780) (flask,2862) (httpx,3091) (requests,3040)};
+\addplot[fill=blue!25,draw=blue!60] coordinates {(click,95515) (flask,63574) (httpx,52465) (requests,66737)};
+\addplot[fill=gray!35,draw=gray!70] coordinates {(click,208233) (flask,134670) (httpx,134878) (requests,90625)};
+\legend{Agent brief, Involved files, Whole repo}
+\end{axis}
+\end{tikzpicture}
+\caption{Brief size against the files it draws from and the whole repository. The brief stays near 3k tokens regardless of repository size.}
+\label{fig:tokens}
+\end{figure}
+
+\subsection{End-to-End Agent Study}
+\label{sec:agent}
+A smaller context is only worth something if the agent actually spends less. So we ran Claude Code, in headless mode, on eight of the benchmark tasks (four from click, four from flask) with Claude Opus 5, the same prompt for every run, a 25-turn cap, a \$3.50 budget cap per run and the shell disabled so the agent could only read, search and edit. Three conditions were compared.
+\begin{itemize}
+\item \textbf{baseline}: a plain checkout of the parent commit.
+\item \textbf{repo-context}: the same checkout plus the \texttt{.repo-context/} map, the CLAUDE.md hook, and the MCP server registered and pre-approved.
+\item \textbf{repo-context + prompt}: as above, and the prompt itself asks the agent to call \texttt{plan\_change} first (four tasks).
+\end{itemize}
+A run counts as correct when the agent's diff touches a gold function. Table~\ref{tab:agent} gives the means over 20 runs, which cost \$14.69 in total.
+
+\begin{table}[htbp]
+\caption{Claude Code with Claude Opus 5: Same Tasks, Prompt, Turn Cap and Budget Cap}
+\label{tab:agent}
+\centering
+\begin{tabular}{lrrrrrr}
+\hline
+\textbf{Condition} & \textbf{Runs} & \textbf{Used} & \textbf{Cost} & \textbf{Turns} & \textbf{Input} & \textbf{Func} \\
+ & & \textbf{tool} & \textbf{(\$)} & & \textbf{tokens} & \textbf{hit} \\
+\hline
+baseline & 8 & 0/8 & 0.60 & 14.5 & 480k & 6/8 \\
+repo-context & 8 & 3/8 & 0.81 & 14.9 & 650k & 6/8 \\
+repo-context + prompt & 4 & 4/4 & 0.85 & 21.0 & 779k & 3/4 \\
+\hline
+\end{tabular}
+\end{table}
+
+This did not go the way we planned. With the tool available the agent spent 35\% more, not less, and correctness did not change. Reading the transcripts showed two reasons.
+
+The first is adoption. With only the CLAUDE.md hook, Opus 5 called \texttt{plan\_change} in three of eight runs. In the other five it read the graph report and then went back to \texttt{grep}, which is what it is good at. A frontier agent does not read whole files; it searches and reads line ranges, about ten calls per task, so the ``full file'' baseline this system was designed against is not what a strong agent does.
+
+The second is verification. When the agent did call the tool, it still read the files the plan pointed to. The count of read and search calls barely moved (10.0 to 9.5). The three-thousand-token brief was added on top of the exploration rather than replacing it, and the eight tool schemas are re-read on every turn, so cost went up with the number of turns.
+
+One run behaved the way the design intends. On ``preserve declaration order of help option names'' the agent called \texttt{plan\_change}, trusted the answer, and edited the listed function directly: \$0.37 instead of \$0.59, 229k input tokens instead of 301k, six turns instead of nine. That run told us what to try next.
+
+\subsection{Plan Injected into the Prompt}
+\label{sec:inject}
+If the problem is that the agent may ignore the tool and pays for its schemas every turn, then the plan should not be a tool. We ran a second, smaller study in which the brief is pasted into the prompt, with no MCP server and no CLAUDE.md. Three tasks, two conditions, two cheaper models (Claude Haiku 4.5 and Claude Sonnet 5), 12 runs, \$1.79 in total. Table~\ref{tab:inject} lists every run, and Fig.~\ref{fig:inject} shows input tokens.
+
+\begin{table}[htbp]
+\caption{Plan Injected into the Prompt, Haiku 4.5 and Sonnet 5 (Cost in \$, Input Tokens in Thousands)}
+\label{tab:inject}
+\centering
+\begin{tabular}{llrrrrc}
+\hline
+\textbf{Model} & \textbf{Task} & \textbf{Cost} & \textbf{Cost} & \textbf{Input} & \textbf{Input} & \textbf{Hit} \\
+ & & \textbf{base} & \textbf{plan} & \textbf{base} & \textbf{plan} & \textbf{b/p} \\
+\hline
+Haiku & help-option order & 0.10 & \textbf{0.07} & 263 & 225 & 1/1 \\
+Haiku & redirect 303 & 0.09 & \textbf{0.05} & 387 & 104 & 1/1 \\
+Haiku & session on push & 0.08 & 0.20 & 335 & 440 & 1/0 \\
+Sonnet & help-option order & 0.21 & \textbf{0.09} & 168 & 135 & 1/1 \\
+Sonnet & redirect 303 & 0.09 & 0.10 & 164 & 136 & 1/1 \\
+Sonnet & session on push & 0.28 & 0.43 & 711 & 942 & 1/1 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=5pt, width=\columnwidth, height=5cm,
+  ymin=0, ymax=1000, ylabel={Input tokens (thousands)},
+  symbolic x coords={H-order,H-redirect,H-session,S-order,S-redirect,S-session}, xtick=data,
+  x tick label style={rotate=30,anchor=east,font=\scriptsize}, enlarge x limits=0.12,
+  legend style={at={(0.5,1.02)},anchor=south,legend columns=2,font=\scriptsize,draw=none},
+  ymajorgrids, grid style={gray!30}, tick label style={font=\scriptsize}, label style={font=\scriptsize}]
+\addplot[fill=blue!25,draw=blue!60] coordinates {(H-order,263) (H-redirect,387) (H-session,335) (S-order,168) (S-redirect,164) (S-session,711)};
+\addplot[fill=red!35,draw=red!70!black] coordinates {(H-order,225) (H-redirect,104) (H-session,440) (S-order,135) (S-redirect,136) (S-session,942)};
+\legend{Baseline, Plan in prompt}
+\end{axis}
+\end{tikzpicture}
+\caption{Total input tokens per run with and without the plan in the prompt. H = Haiku 4.5, S = Sonnet 5.}
+\label{fig:inject}
+\end{figure}
+
+Input tokens fell in five of six runs. On the two precise tasks the cost fell by 32\% and 47\% for Haiku and by 55\% for Sonnet on the first of them, with correctness unchanged. Sonnet finished the help-option task in three turns with a single read.
+
+The third task shows the failure mode exactly. For ``add back opening session on context push'' the plan listed five edit targets, and two of them were test functions while a third was a method in the test client. Both agents took that breadth at face value and widened the change. Haiku produced fifteen thousand output tokens and missed the gold function; Sonnet found it but spent 51\% more. The plan was right about its first target and wrong about how many to list. So the agent-level saving is decided by the precision of the edit list, not by how small the brief is, and that agrees with the MRR drop in Section~\ref{sec:ablation}. The obvious fixes are to keep test files out of the edit targets, cap the list at three, and order it by the direct score $S$ rather than $S_{\text{final}}$. We had not made those changes when the runs were done, and the numbers above are reported as measured.
+
+\subsection{Answer-Quality Pilot}
+Our second research question was whether compression keeps answer quality. We asked Gemini 2.5 Flash-Lite ``which file and function must be modified'' for a task under three context conditions and checked whether the answer names a gold file and a gold function. The free-tier quota was used up by the full-file prompts after six tasks, so Table~\ref{tab:qa} is a pilot, not a result.
+
+\begin{table}[htbp]
+\caption{Localisation Answers Under Three Context Conditions (Gemini 2.5 Flash-Lite, Six Questions)}
+\label{tab:qa}
+\centering
+\begin{tabular}{lrrrr}
+\hline
+\textbf{Context} & \textbf{Prompt tokens} & \textbf{Latency} & \textbf{File} & \textbf{Function} \\
+\hline
+none & 105 & 8.2\,s & 0/6 & 2/6 \\
+full files & 108,022 & 15.2\,s & 6/6 & 6/6 \\
+compressed & \textbf{7,125} & \textbf{2.2\,s} & 6/6 & 4/6 \\
+\hline
+\end{tabular}
+\end{table}
+
+With compressed context the model got the file right every time at fifteen times fewer prompt tokens and a seventh of the latency, and lost two function-level answers where the gold function sat outside the compressed snippets.
+
+\subsection{Threats to Validity}
+Commit messages are short and were written for people who already knew the code, so some tasks are harder than a real user's request would be. The gold answer is the set of symbols the original author changed; a correct fix in a different place counts as a miss, and two of the agent-study tasks were probably of that kind. Call edges are matched by name, which creates some false edges. The agent study has eight tasks with one run per condition, and agents are not deterministic, so its numbers describe what happened rather than what will happen on average. All timing is on a CPU.
+
+\section{Comparison with Existing Approaches}
+Table~\ref{tab:compare} compares the system with other ways of giving code context to a model. What sets ours apart is the combination of AST parsing, a full dependency graph with impact analysis, and MCP integration. Aider uses tree-sitter for its map but does not list who calls what. Cody has some structural awareness but needs its hosted backend and does not offer an MCP interface for local use. We removed the token-reduction row that appeared in the earlier version of this table; we have not measured those tools ourselves and could not source the numbers.
+
+\begin{table}[htbp]
+\caption{Feature Comparison of Code Context Approaches}
+\label{tab:compare}
+\centering
+\begin{tabular}{lcccccc}
+\hline
+\textbf{Feature} & \textbf{Full-file} & \textbf{Text} & \textbf{Chroma} & \textbf{Aider} & \textbf{Cody} & \textbf{Ours} \\
+ & \textbf{paste} & \textbf{RAG} & \textbf{DB} & & & \\
+\hline
+AST-aware parsing & $\times$ & $\times$ & $\times$ & \checkmark & \checkmark & \checkmark \\
+Dependency graph & $\times$ & $\times$ & $\times$ & $\times$ & Partial & \checkmark \\
+Impact analysis (callers) & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark \\
+Semantic search & $\times$ & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+Lexical / BM25 search & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark & \checkmark \\
+No local C++ toolchain & \checkmark & Varies & $\times$ & \checkmark & $\times$ & \checkmark \\
+MCP integration & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark \\
+Measured on ground truth & n/a & n/a & n/a & n/a & n/a & \checkmark \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Implementation Details}
+The system is written in Python 3.10+. Listing~\ref{lst:usage} shows how a script or an agent uses it.
+
+\begin{lstlisting}[caption={Simplified usage of the change plan function},label={lst:usage}]
+from engine import RepoEngine
+
+engine = RepoEngine()
+engine.index("D:/YourRepository")
+
+plan = engine.plan_change(
+    "add a force flag to the index endpoint"
+)
+
+print(plan["files_to_edit"])
+# ['main.py', 'engine.py']
+
+print(plan["agent_brief"])
+# compact ~3k-token summary with line numbers
+\end{lstlisting}
+
+The backend runs as a FastAPI~\cite{ramirez2023fastapi} server with endpoints such as \texttt{POST /build\_index}, \texttt{POST /plan}, \texttt{POST /chat} and \texttt{POST /retrieve}. A React frontend lets a user paste a repository path, click ``Build Index'', and type tasks in a ``Plan a change'' mode. Every plan has a ``Copy agent brief'' button so the compressed context can be pasted into any chat window.
+
+The first run downloads the UniXcoder model (about 500\,MB) and caches it. Parsing and graph building for our own 2,400-line project takes three to four seconds; embedding its 168 symbols on a CPU takes about 50 seconds the first time and 0.2 seconds afterwards, because unchanged symbols come from the content cache. The index itself is cached on disk and reused when no file's size or modification time has changed.
+
+The benchmark code, the mined tasks, every per-task result row, and the agent transcripts are in the repository under \texttt{backend/benchmark/} so that the numbers in this paper can be re-derived.
+
+\section{Limitations and Future Work}
+\label{sec:limits}
+\textbf{Python only.} The parser in this paper uses the Python grammar. Other languages need their own grammar and their own rules for what counts as a function, an import and a call. We have this working for a set of further languages and will report it separately.
+
+\textbf{Fixed ranking weights.} The 0.6/0.4 fusion and the 0.7/0.3 final blend were set by hand. The ablation shows the blend costs rank quality even as it adds recall. With 120 labelled tasks now available, learning these weights, or training a small reranker over the top thirty candidates, is the next step, and it is where the agent-level saving will come from.
+
+\textbf{Edit-list precision.} Section~\ref{sec:inject} shows that a plan with too many targets makes an agent do more work, not less. Excluding test files from targets and capping the list are straightforward; deciding how many targets a task really needs is not.
+
+\textbf{Weak embedding retriever.} UniXcoder alone was the weakest retriever in Table~\ref{tab:ablation}. Newer code embedding models should be tried in its place.
+
+\textbf{Static analysis only.} Call edges come from names in the syntax tree. Dynamic dispatch, monkey-patching and reflection are invisible, and class inheritance is not modelled.
+
+\textbf{Single repository.} External imports are dropped. Monorepo setups with shared internal libraries would need cross-repository linking.
+
+\section{Conclusion}
+We presented a repository chat system that selects context for a coding task from the dependency structure of the code, and we measured it against ground truth rather than against ourselves. On 120 tasks from four public Python projects the change plan is 95.8\% smaller than the files it draws from, hybrid retrieval with graph expansion reaches 41.3\% function-level recall, and fourteen correct answers were reachable only through call edges. Counting the plans that miss, a plan-first pipeline costs about a quarter of a file-level one.
+
+The end-to-end study taught us something the retrieval numbers could not. A strong agent offered the plan as a tool mostly ignored it, and paid for it when it did not. The same plan pasted into the prompt cut cost by a third to a half for smaller models on precise tasks, and made things worse when the plan listed too much. The lesson we take from this is that for coding agents the size of the context matters less than the precision of the edit list, and that is where our next work goes.
+
+\section*{Acknowledgement}
+We would like to sincerely thank our project guide, Mr.~Deepak Aneja, for his support and guidance throughout this project. His feedback helped us refine the system architecture and focus on the right problems. We are also grateful to the Department of Information Technology at ABES Engineering College for providing the resources and environment to carry out this work.
+
+\balance
+\begin{thebibliography}{00}
+\bibitem{liu2024lost} N. F. Liu, K. Lin, J. Hewitt, A. Paranjape, M. Bevilacqua, F. Petroni, and P. Liang, ``Lost in the middle: How language models use long contexts,'' \emph{Trans. Assoc. Comput. Linguist.}, vol. 12, pp. 157--173, 2024.
+\bibitem{lewis2020rag} P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal, H. K\"uttler, M. Lewis, W. Yih, T. Rockt\"aschel, S. Riedel, and D. Kiela, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Proc. NeurIPS}, 2020, pp. 9459--9474.
+\bibitem{robertson2009bm25} S. Robertson and H. Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \emph{Found. Trends Inf. Retr.}, vol. 3, no. 4, pp. 333--389, 2009.
+\bibitem{guo2022unixcoder} D. Guo, S. Lu, N. Duan, Y. Wang, M. Zhou, and J. Yin, ``UniXcoder: Unified cross-modal pre-training for code representation,'' in \emph{Proc. ACL}, 2022, pp. 7212--7225.
+\bibitem{hagberg2008networkx} A. A. Hagberg, D. A. Schult, and P. J. Swart, ``Exploring network structure, dynamics, and function using NetworkX,'' in \emph{Proc. SciPy}, 2008, pp. 11--15.
+\bibitem{treesitter} M. Brunsfeld et al., ``Tree-sitter: An incremental parsing system for programming tools,'' GitHub repository, 2024.
+\bibitem{child2019sparse} R. Child, S. Gray, A. Radford, and I. Sutskever, ``Generating long sequences with sparse transformers,'' arXiv preprint arXiv:1904.10509, 2019.
+\bibitem{press2022alibi} O. Press, N. Smith, and M. Lewis, ``Train short, test long: Attention with linear biases enables input length extrapolation,'' in \emph{Proc. ICLR}, 2022.
+\bibitem{anthropic2024mcp} Anthropic, ``Model Context Protocol specification,'' Technical documentation, 2024.
+\bibitem{johnson2021faiss} J. Johnson, M. Douze, and H. J\'egou, ``Billion-scale similarity search with GPUs,'' \emph{IEEE Trans. Big Data}, vol. 7, no. 3, pp. 535--547, 2021.
+\bibitem{vaswani2017attention} A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, {\L}. Kaiser, and I. Polosukhin, ``Attention is all you need,'' in \emph{Proc. NeurIPS}, 2017, pp. 5998--6008.
+\bibitem{chen2021codex} M. Chen, J. Tworek, H. Jun, Q. Yuan, H. P. de Oliveira Pinto, J. Kaplan, H. Edwards, Y. Burda, N. Joseph, G. Brockman, et al., ``Evaluating large language models trained on code,'' arXiv preprint arXiv:2107.03374, 2021.
+\bibitem{feng2020codebert} Z. Feng, D. Guo, D. Tang, N. Duan, X. Feng, M. Gong, L. Shou, B. Qin, T. Liu, D. Jiang, and M. Zhou, ``CodeBERT: A pre-trained model for programming and natural languages,'' in \emph{Findings of EMNLP}, 2020, pp. 1536--1547.
+\bibitem{karpukhin2020dpr} V. Karpukhin, B. O\u{g}uz, S. Min, P. Lewis, L. Wu, S. Edunov, D. Chen, and W. Yih, ``Dense passage retrieval for open-domain question answering,'' in \emph{Proc. EMNLP}, 2020, pp. 6769--6781.
+\bibitem{ramirez2023fastapi} S. Ram\'irez, ``FastAPI: Modern, fast web framework for building APIs with Python,'' Official documentation, 2023.
+\bibitem{roziere2023codellama} B. Rozi\`ere, J. Gehring, F. Gloeckle, S. Sootla, I. Gat, X. E. Tan, Y. Adi, J. Liu, T. Remez, J. Rapin, et al., ``Code Llama: Open foundation models for code,'' arXiv preprint arXiv:2308.12950, 2023.
+\bibitem{zhang2023repocoder} F. Zhang, B. Chen, Y. Zhang, J. Liu, D. Zan, Y. Mao, J. Lou, and W. Chen, ``RepoCoder: Repository-level code completion through iterative retrieval and generation,'' in \emph{Proc. EMNLP}, 2023, pp. 2471--2484.
+\bibitem{jimenez2024swebench} C. E. Jim\'enez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan, ``SWE-bench: Can language models resolve real-world GitHub issues?'' in \emph{Proc. ICLR}, 2024.
+\bibitem{shrivastava2023rlpg} D. Shrivastava, H. Larochelle, and D. Tarlow, ``Repository-level prompt generation for large language models of code,'' in \emph{Proc. ICML}, 2023, pp. 31693--31715.
+\bibitem{parvez2021redcoder} M. R. Parvez, W. Ahmad, S. Chakraborty, B. Ray, and K. Chang, ``Retrieval augmented code generation and summarization,'' in \emph{Findings of EMNLP}, 2021, pp. 2719--2734.
+\bibitem{python2024ast} Python Software Foundation, ``The Python Language Reference: Abstract Syntax Trees,'' Official documentation, Python 3.12, 2024.
+\bibitem{xia2024agentless} C. S. Xia, Y. Deng, S. Dunn, and L. Zhang, ``Agentless: Demystifying LLM-based software engineering agents,'' arXiv preprint arXiv:2407.01489, 2024.
+\bibitem{wang2024coderag} Z. Z. Wang, A. Asai, X. V. Yu, F. F. Xu, Y. Xie, G. Neubig, and D. Fried, ``CodeRAG-Bench: Can retrieval augment code generation?'' arXiv preprint arXiv:2406.14497, 2024.
+\bibitem{aider2024} P. Gauthier, ``Repository map,'' Aider documentation, \url{https://aider.chat/docs/repomap.html}, 2024.
+\bibitem{tiktoken} OpenAI, ``tiktoken: A fast BPE tokeniser for use with OpenAI's models,'' GitHub repository, 2023.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pydantic
+httpx
+networkx
+numpy
+faiss-cpu
+torch
+transformers
+tree-sitter
+tree-sitter-language-pack
+mcp

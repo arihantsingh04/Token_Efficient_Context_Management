@@ -1,0 +1,151 @@
+repo,sha,task,variant,brief_tokens,embedded,file_recall@10,file_recall@5,full_files_tokens,func_recall@10,func_recall@5,graph_only_gold,hit@10,hit@5,index_s,latency_ms,mrr,n_gold_files,n_gold_funcs,plan_file_recall,plan_func_recall,repo_tokens,symbols
+click,a1d87858ab,Add support of `pathlib.Path` to `edit`,bm25,,0,1.0,0.3333333333333333,,0.3333333333333333,0.3333333333333333,,1,1,2.4,2.2,0.3333333333333333,3,3,,,,1949
+click,a1d87858ab,Add support of `pathlib.Path` to `edit`,dense,,0,1.0,1.0,,0.3333333333333333,0.0,,1,0,2.4,90.8,0.1111111111111111,3,3,,,,1949
+click,a1d87858ab,Add support of `pathlib.Path` to `edit`,hybrid,,0,1.0,0.3333333333333333,,0.3333333333333333,0.0,,1,0,2.4,29.1,0.16666666666666666,3,3,,,,1949
+click,a1d87858ab,Add support of `pathlib.Path` to `edit`,hybrid+graph,3134,0,0.6666666666666666,0.3333333333333333,158054,0.0,0.0,0,0,0,2.4,29.7,0.0,3,3,0.3333333333333333,0.0,223571,1949
+click,a1d87858ab,Add support of `pathlib.Path` to `edit`,hybrid+graph-append,,0,0.6666666666666666,0.3333333333333333,,0.0,0.0,,0,0,2.4,25.9,0.0,3,3,,,,1949
+click,a6256bfb59,Forwards all user's parameters set in `PAGER`,bm25,,0,1.0,0.5,,1.0,0.75,,1,1,1.2,5.5,1.0,2,4,,,,1939
+click,a6256bfb59,Forwards all user's parameters set in `PAGER`,dense,,0,1.0,1.0,,0.75,0.75,,1,1,1.2,49.3,1.0,2,4,,,,1939
+click,a6256bfb59,Forwards all user's parameters set in `PAGER`,hybrid,,0,1.0,1.0,,1.0,0.75,,1,1,1.2,40.8,1.0,2,4,,,,1939
+click,a6256bfb59,Forwards all user's parameters set in `PAGER`,hybrid+graph,2689,0,1.0,1.0,105510,1.0,1.0,0,1,1,1.2,45.2,1.0,2,4,1.0,1.0,221721,1939
+click,a6256bfb59,Forwards all user's parameters set in `PAGER`,hybrid+graph-append,,0,1.0,1.0,,1.0,1.0,,1,1,1.2,42.7,1.0,2,4,,,,1939
+click,9835b0f761,"Resolve the pager command once, in `_pager_contextmanager`",bm25,,0,1.0,1.0,,0.4,0.4,,1,1,1.4,3.4,0.3333333333333333,1,5,,,,1938
+click,9835b0f761,"Resolve the pager command once, in `_pager_contextmanager`",dense,,0,1.0,0.0,,0.2,0.0,,1,0,1.4,30.8,0.14285714285714285,1,5,,,,1938
+click,9835b0f761,"Resolve the pager command once, in `_pager_contextmanager`",hybrid,,0,1.0,1.0,,0.2,0.2,,1,1,1.4,34.3,0.25,1,5,,,,1938
+click,9835b0f761,"Resolve the pager command once, in `_pager_contextmanager`",hybrid+graph,2349,0,1.0,1.0,35572,0.6,0.2,2,1,1,1.4,33.7,0.25,1,5,1.0,0.4,221879,1938
+click,9835b0f761,"Resolve the pager command once, in `_pager_contextmanager`",hybrid+graph-append,,0,1.0,1.0,,0.6,0.2,,1,1,1.4,33.8,0.25,1,5,,,,1938
+click,1f9cd54f68,Close the pager temp file before unlinking it,bm25,,0,1.0,1.0,,0.0,0.0,,0,0,1.2,2.3,0.0,2,2,,,,1932
+click,1f9cd54f68,Close the pager temp file before unlinking it,dense,,0,1.0,1.0,,1.0,1.0,,1,1,1.2,28.0,0.3333333333333333,2,2,,,,1932
+click,1f9cd54f68,Close the pager temp file before unlinking it,hybrid,,0,1.0,1.0,,0.5,0.5,,1,1,1.2,28.9,0.2,2,2,,,,1932
+click,1f9cd54f68,Close the pager temp file before unlinking it,hybrid+graph,2639,0,1.0,1.0,49857,0.5,0.0,0,1,0,1.2,30.4,0.16666666666666666,2,2,1.0,0.0,221087,1932
+click,1f9cd54f68,Close the pager temp file before unlinking it,hybrid+graph-append,,0,1.0,1.0,,0.5,0.0,,1,0,1.2,27.9,0.16666666666666666,2,2,,,,1932
+click,f316d5cb3a,Land the progress bar on its final position,bm25,,0,1.0,1.0,,0.0,0.0,,0,0,1.1,2.4,0.0,2,1,,,,1931
+click,f316d5cb3a,Land the progress bar on its final position,dense,,0,0.5,0.5,,0.0,0.0,,0,0,1.1,23.6,0.0,2,1,,,,1931
+click,f316d5cb3a,Land the progress bar on its final position,hybrid,,0,1.0,1.0,,1.0,0.0,,1,0,1.1,26.1,0.1111111111111111,2,1,,,,1931
+click,f316d5cb3a,Land the progress bar on its final position,hybrid+graph,4589,0,1.0,0.5,82093,0.0,0.0,0,0,0,1.1,23.6,0.0,2,1,0.5,0.0,220700,1931
+click,f316d5cb3a,Land the progress bar on its final position,hybrid+graph-append,,0,1.0,0.5,,0.0,0.0,,0,0,1.1,31.7,0.0,2,1,,,,1931
+click,a2ac5839f2,Open the pager temp file in text mode,bm25,,0,1.0,1.0,,0.0,0.0,,0,0,1.1,2.5,0.0,2,1,,,,1926
+click,a2ac5839f2,Open the pager temp file in text mode,dense,,0,1.0,0.5,,1.0,1.0,,1,1,1.1,24.8,0.3333333333333333,2,1,,,,1926
+click,a2ac5839f2,Open the pager temp file in text mode,hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,1.1,26.0,0.0,2,1,,,,1926
+click,a2ac5839f2,Open the pager temp file in text mode,hybrid+graph,4084,0,1.0,1.0,114165,0.0,0.0,0,0,0,1.1,28.3,0.0,2,1,1.0,0.0,220053,1926
+click,a2ac5839f2,Open the pager temp file in text mode,hybrid+graph-append,,0,1.0,1.0,,0.0,0.0,,0,0,1.1,31.1,0.0,2,1,,,,1926
+click,047adef258,Preserve declaration order of help option names,bm25,,0,1.0,1.0,,1.0,1.0,,1,1,1.1,2.2,0.3333333333333333,2,1,,,,1925
+click,047adef258,Preserve declaration order of help option names,dense,,0,0.5,0.5,,1.0,1.0,,1,1,1.1,27.6,1.0,2,1,,,,1925
+click,047adef258,Preserve declaration order of help option names,hybrid,,0,1.0,0.5,,1.0,1.0,,1,1,1.1,26.4,1.0,2,1,,,,1925
+click,047adef258,Preserve declaration order of help option names,hybrid+graph,2753,0,0.5,0.5,174523,1.0,1.0,0,1,1,1.1,29.7,0.5,2,1,0.5,1.0,219447,1925
+click,047adef258,Preserve declaration order of help option names,hybrid+graph-append,,0,0.5,0.5,,1.0,1.0,,1,1,1.1,25.6,0.5,2,1,,,,1925
+click,0585f456ba,`click.prompt` typing clarifications / improvements,bm25,,0,0.0,0.0,,0.0,0.0,,0,0,1.5,4.0,0.0,3,5,,,,1907
+click,0585f456ba,`click.prompt` typing clarifications / improvements,dense,,0,0.0,0.0,,0.0,0.0,,0,0,1.5,30.4,0.0,3,5,,,,1907
+click,0585f456ba,`click.prompt` typing clarifications / improvements,hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,1.5,27.7,0.0,3,5,,,,1907
+click,0585f456ba,`click.prompt` typing clarifications / improvements,hybrid+graph,934,0,0.0,0.0,15226,0.0,0.0,0,0,0,1.5,28.5,0.0,3,5,0.0,0.0,217327,1907
+click,0585f456ba,`click.prompt` typing clarifications / improvements,hybrid+graph-append,,0,0.0,0.0,,0.0,0.0,,0,0,1.5,25.0,0.0,3,5,,,,1907
+click,051725fa7e,Add tests to deprecations. Better deprecate streams.,bm25,,0,0.3333333333333333,0.0,,0.0,0.0,,0,0,1.5,4.4,0.0,3,9,,,,1895
+click,051725fa7e,Add tests to deprecations. Better deprecate streams.,dense,,0,0.0,0.0,,0.0,0.0,,0,0,1.5,60.4,0.0,3,9,,,,1895
+click,051725fa7e,Add tests to deprecations. Better deprecate streams.,hybrid,,0,0.3333333333333333,0.0,,0.0,0.0,,0,0,1.5,46.2,0.0,3,9,,,,1895
+click,051725fa7e,Add tests to deprecations. Better deprecate streams.,hybrid+graph,1606,0,0.6666666666666666,0.0,98076,0.0,0.0,0,0,0,1.5,29.0,0.0,3,9,0.0,0.0,214983,1895
+click,051725fa7e,Add tests to deprecations. Better deprecate streams.,hybrid+graph-append,,0,0.6666666666666666,0.0,,0.0,0.0,,0,0,1.5,33.2,0.0,3,9,,,,1895
+click,9f9b149ea3,"Add `@custom_version_option`, freeze `@version_option`",bm25,,0,0.6666666666666666,0.6666666666666666,,1.0,1.0,,1,1,1.5,4.0,0.25,3,2,,,,1861
+click,9f9b149ea3,"Add `@custom_version_option`, freeze `@version_option`",dense,,0,0.3333333333333333,0.3333333333333333,,0.0,0.0,,0,0,1.5,42.3,0.0,3,2,,,,1861
+click,9f9b149ea3,"Add `@custom_version_option`, freeze `@version_option`",hybrid,,0,0.6666666666666666,0.3333333333333333,,1.0,0.5,,1,1,1.5,40.2,0.2,3,2,,,,1861
+click,9f9b149ea3,"Add `@custom_version_option`, freeze `@version_option`",hybrid+graph,1716,0,0.6666666666666666,0.3333333333333333,45739,1.0,0.5,0,1,1,1.5,41.2,0.2,3,2,0.3333333333333333,0.5,207942,1861
+click,9f9b149ea3,"Add `@custom_version_option`, freeze `@version_option`",hybrid+graph-append,,0,0.6666666666666666,0.3333333333333333,,1.0,0.5,,1,1,1.5,50.3,0.2,3,2,,,,1861
+click,93ba0075f4,Strip ANSI from `confirm()` and `prompt()` when the stream don't support them,bm25,,0,0.5,0.5,,0.0,0.0,,0,0,1.3,3.0,0.0,2,1,,,,1858
+click,93ba0075f4,Strip ANSI from `confirm()` and `prompt()` when the stream don't support them,dense,,0,1.0,0.0,,0.0,0.0,,0,0,1.3,39.4,0.0,2,1,,,,1858
+click,93ba0075f4,Strip ANSI from `confirm()` and `prompt()` when the stream don't support them,hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,1.3,37.9,0.0,2,1,,,,1858
+click,93ba0075f4,Strip ANSI from `confirm()` and `prompt()` when the stream don't support them,hybrid+graph,2259,0,1.0,1.0,135185,1.0,0.0,1,1,0,1.3,38.7,0.1,2,1,1.0,0.0,207232,1858
+click,93ba0075f4,Strip ANSI from `confirm()` and `prompt()` when the stream don't support them,hybrid+graph-append,,0,1.0,1.0,,1.0,0.0,,1,0,1.3,33.8,0.1,2,1,,,,1858
+click,6f85d26dcd,Do not trigger a `BytesWarning` under `python -bb`,bm25,,0,0.0,0.0,,0.0,0.0,,0,0,1.3,2.1,0.0,2,1,,,,1842
+click,6f85d26dcd,Do not trigger a `BytesWarning` under `python -bb`,dense,,0,0.5,0.5,,0.0,0.0,,0,0,1.3,29.8,0.0,2,1,,,,1842
+click,6f85d26dcd,Do not trigger a `BytesWarning` under `python -bb`,hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,1.3,30.5,0.0,2,1,,,,1842
+click,6f85d26dcd,Do not trigger a `BytesWarning` under `python -bb`,hybrid+graph,2159,0,0.0,0.0,136448,0.0,0.0,0,0,0,1.3,30.5,0.0,2,1,0.0,1.0,206389,1842
+click,6f85d26dcd,Do not trigger a `BytesWarning` under `python -bb`,hybrid+graph-append,,0,0.0,0.0,,0.0,0.0,,0,0,1.3,31.9,0.0,2,1,,,,1842
+click,27b3ee2633,Add built-in PowerShell shell completion support,bm25,,0,1.0,1.0,,0.0,0.0,,0,0,1.4,2.2,0.0,2,1,,,,1839
+click,27b3ee2633,Add built-in PowerShell shell completion support,dense,,0,1.0,0.5,,0.0,0.0,,0,0,1.4,28.2,0.0,2,1,,,,1839
+click,27b3ee2633,Add built-in PowerShell shell completion support,hybrid,,0,1.0,0.5,,0.0,0.0,,0,0,1.4,28.6,0.0,2,1,,,,1839
+click,27b3ee2633,Add built-in PowerShell shell completion support,hybrid+graph,2006,0,1.0,1.0,79869,0.0,0.0,0,0,0,1.4,28.2,0.0,2,1,1.0,0.0,205742,1839
+click,27b3ee2633,Add built-in PowerShell shell completion support,hybrid+graph-append,,0,1.0,1.0,,0.0,0.0,,0,0,1.4,27.8,0.0,2,1,,,,1839
+click,c4a6b57bb8,type-hint out varibale,bm25,,0,0.0,0.0,,0.0,0.0,,0,0,1.1,1.7,0.0,1,1,,,,1839
+click,c4a6b57bb8,type-hint out varibale,dense,,0,0.0,0.0,,0.0,0.0,,0,0,1.1,28.9,0.0,1,1,,,,1839
+click,c4a6b57bb8,type-hint out varibale,hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,1.1,25.9,0.0,1,1,,,,1839
+click,c4a6b57bb8,type-hint out varibale,hybrid+graph,4221,0,0.0,0.0,149822,0.0,0.0,0,0,0,1.1,28.9,0.0,1,1,0.0,0.0,205735,1839
+click,c4a6b57bb8,type-hint out varibale,hybrid+graph-append,,0,0.0,0.0,,0.0,0.0,,0,0,1.1,28.9,0.0,1,1,,,,1839
+click,748a34d01e,optimize split_arg_string with extend(...) instead of a for loop system.,bm25,,0,1.0,1.0,,1.0,1.0,,1,1,0.9,2.6,1.0,1,1,,,,1839
+click,748a34d01e,optimize split_arg_string with extend(...) instead of a for loop system.,dense,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,29.6,0.0,1,1,,,,1839
+click,748a34d01e,optimize split_arg_string with extend(...) instead of a for loop system.,hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,0.9,26.6,0.3333333333333333,1,1,,,,1839
+click,748a34d01e,optimize split_arg_string with extend(...) instead of a for loop system.,hybrid+graph,2138,0,1.0,1.0,89537,1.0,1.0,0,1,1,0.9,31.1,0.5,1,1,1.0,1.0,205740,1839
+click,748a34d01e,optimize split_arg_string with extend(...) instead of a for loop system.,hybrid+graph-append,,0,1.0,1.0,,1.0,1.0,,1,1,0.9,32.5,0.5,1,1,,,,1839
+click,bec59289d8,Fix `package_name` resolution when top-level module differs from distribution na,bm25,,0,0.5,0.5,,0.5,0.5,,1,1,1.5,5.1,0.5,2,2,,,,1833
+click,bec59289d8,Fix `package_name` resolution when top-level module differs from distribution na,dense,,0,0.5,0.5,,0.5,0.5,,1,1,1.5,35.4,1.0,2,2,,,,1833
+click,bec59289d8,Fix `package_name` resolution when top-level module differs from distribution na,hybrid,,0,0.5,0.5,,0.5,0.5,,1,1,1.5,39.8,0.5,2,2,,,,1833
+click,bec59289d8,Fix `package_name` resolution when top-level module differs from distribution na,hybrid+graph,3023,0,0.5,0.5,102081,0.5,0.5,0,1,1,1.5,33.7,0.5,2,2,0.5,0.5,205592,1833
+click,bec59289d8,Fix `package_name` resolution when top-level module differs from distribution na,hybrid+graph-append,,0,0.5,0.5,,0.5,0.5,,1,1,1.5,32.7,0.5,2,2,,,,1833
+click,762c97eef7,Fix double-bracketing of choices in synopsis,bm25,,0,0.0,0.0,,0.0,0.0,,0,0,1.3,2.1,0.0,2,1,,,,1823
+click,762c97eef7,Fix double-bracketing of choices in synopsis,dense,,0,0.0,0.0,,0.0,0.0,,0,0,1.3,26.1,0.0,2,1,,,,1823
+click,762c97eef7,Fix double-bracketing of choices in synopsis,hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,1.3,25.8,0.0,2,1,,,,1823
+click,762c97eef7,Fix double-bracketing of choices in synopsis,hybrid+graph,3580,0,0.0,0.0,145104,0.0,0.0,0,0,0,1.3,30.3,0.0,2,1,0.0,1.0,204899,1823
+click,762c97eef7,Fix double-bracketing of choices in synopsis,hybrid+graph-append,,0,0.0,0.0,,0.0,0.0,,0,0,1.3,31.4,0.0,2,1,,,,1823
+click,051bb0f30b,Do not let the GC close a borrowed `stdout`,bm25,,0,0.6666666666666666,0.3333333333333333,,0.1111111111111111,0.0,,1,0,1.3,5.7,0.14285714285714285,3,9,,,,1825
+click,051bb0f30b,Do not let the GC close a borrowed `stdout`,dense,,0,0.3333333333333333,0.3333333333333333,,0.0,0.0,,0,0,1.3,62.5,0.0,3,9,,,,1825
+click,051bb0f30b,Do not let the GC close a borrowed `stdout`,hybrid,,0,0.6666666666666666,0.3333333333333333,,0.1111111111111111,0.0,,1,0,1.3,38.1,0.125,3,9,,,,1825
+click,051bb0f30b,Do not let the GC close a borrowed `stdout`,hybrid+graph,3047,0,0.6666666666666666,0.6666666666666666,119994,0.1111111111111111,0.1111111111111111,0,1,1,1.3,42.8,0.25,3,9,0.6666666666666666,0.2222222222222222,204021,1825
+click,051bb0f30b,Do not let the GC close a borrowed `stdout`,hybrid+graph-append,,0,0.6666666666666666,0.6666666666666666,,0.1111111111111111,0.1111111111111111,,1,1,1.3,40.0,0.25,3,9,,,,1825
+click,399919f740,Support incremental output in the pager,bm25,,0,1.0,1.0,,1.0,0.0,,1,0,1.3,2.5,0.125,2,1,,,,1816
+click,399919f740,Support incremental output in the pager,dense,,0,0.5,0.5,,1.0,1.0,,1,1,1.3,24.1,1.0,2,1,,,,1816
+click,399919f740,Support incremental output in the pager,hybrid,,0,1.0,0.5,,1.0,1.0,,1,1,1.3,23.7,0.5,2,1,,,,1816
+click,399919f740,Support incremental output in the pager,hybrid+graph,2318,0,0.5,0.5,81896,1.0,1.0,0,1,1,1.3,31.1,1.0,2,1,0.5,1.0,202532,1816
+click,399919f740,Support incremental output in the pager,hybrid+graph-append,,0,0.5,0.5,,1.0,1.0,,1,1,1.3,29.7,1.0,2,1,,,,1816
+click,684b3f5b51,Add help parameter to arguments,bm25,,0,0.3333333333333333,0.3333333333333333,,0.0,0.0,,0,0,1.4,2.1,0.0,3,4,,,,1809
+click,684b3f5b51,Add help parameter to arguments,dense,,0,0.3333333333333333,0.3333333333333333,,0.25,0.25,,1,1,1.4,30.1,0.25,3,4,,,,1809
+click,684b3f5b51,Add help parameter to arguments,hybrid,,0,0.3333333333333333,0.3333333333333333,,0.0,0.0,,0,0,1.4,24.1,0.0,3,4,,,,1809
+click,684b3f5b51,Add help parameter to arguments,hybrid+graph,8928,0,0.3333333333333333,0.3333333333333333,147620,0.0,0.0,0,0,0,1.4,27.2,0.0,3,4,0.3333333333333333,0.25,201339,1809
+click,684b3f5b51,Add help parameter to arguments,hybrid+graph-append,,0,0.3333333333333333,0.3333333333333333,,0.0,0.0,,0,0,1.4,28.0,0.0,3,4,,,,1809
+click,665736bc85,Mark commands as optional in the synopsis,bm25,,0,0.6666666666666666,0.3333333333333333,,1.0,1.0,,1,1,1.4,2.3,0.3333333333333333,3,1,,,,1806
+click,665736bc85,Mark commands as optional in the synopsis,dense,,0,0.6666666666666666,0.3333333333333333,,0.0,0.0,,0,0,1.4,26.4,0.0,3,1,,,,1806
+click,665736bc85,Mark commands as optional in the synopsis,hybrid,,0,0.6666666666666666,0.3333333333333333,,1.0,1.0,,1,1,1.4,28.4,0.2,3,1,,,,1806
+click,665736bc85,Mark commands as optional in the synopsis,hybrid+graph,6961,0,0.3333333333333333,0.3333333333333333,168031,1.0,0.0,0,1,0,1.4,33.7,0.16666666666666666,3,1,0.3333333333333333,0.0,201306,1806
+click,665736bc85,Mark commands as optional in the synopsis,hybrid+graph-append,,0,0.3333333333333333,0.3333333333333333,,1.0,0.0,,1,0,1.4,31.6,0.16666666666666666,3,1,,,,1806
+click,88b8e313f7,platform-dependent `testing.CaptureMode` type alias,bm25,,0,1.0,1.0,,,,,,,1.1,1.8,,1,0,,,,1806
+click,88b8e313f7,platform-dependent `testing.CaptureMode` type alias,dense,,0,1.0,1.0,,,,,,,1.1,25.5,,1,0,,,,1806
+click,88b8e313f7,platform-dependent `testing.CaptureMode` type alias,hybrid,,0,1.0,1.0,,,,,,,1.1,27.3,,1,0,,,,1806
+click,88b8e313f7,platform-dependent `testing.CaptureMode` type alias,hybrid+graph,942,0,1.0,1.0,62375,,,0,,,1.1,27.0,,1,0,1.0,,201306,1806
+click,88b8e313f7,platform-dependent `testing.CaptureMode` type alias,hybrid+graph-append,,0,1.0,1.0,,,,,,,1.1,30.8,,1,0,,,,1806
+click,7eb57cff7c,Fix pager test race by raising before yield,bm25,,0,0.3333333333333333,0.0,,0.0,0.0,,0,0,1.1,2.7,0.0,3,1,,,,1806
+click,7eb57cff7c,Fix pager test race by raising before yield,dense,,0,0.6666666666666666,0.3333333333333333,,1.0,1.0,,1,1,1.1,30.2,1.0,3,1,,,,1806
+click,7eb57cff7c,Fix pager test race by raising before yield,hybrid,,0,0.3333333333333333,0.0,,1.0,0.0,,1,0,1.1,31.7,0.125,3,1,,,,1806
+click,7eb57cff7c,Fix pager test race by raising before yield,hybrid+graph,2116,0,0.0,0.0,39174,0.0,0.0,0,0,0,1.1,31.1,0.0,3,1,0.0,0.0,201306,1806
+click,7eb57cff7c,Fix pager test race by raising before yield,hybrid+graph-append,,0,0.0,0.0,,0.0,0.0,,0,0,1.1,27.5,0.0,3,1,,,,1806
+click,9207bdc073,Add type annotations for instance attributes in `exceptions`,bm25,,0,1.0,1.0,,0.1,0.1,,1,1,1.5,5.0,0.25,1,10,,,,1803
+click,9207bdc073,Add type annotations for instance attributes in `exceptions`,dense,,0,1.0,1.0,,0.1,0.0,,1,0,1.5,27.7,0.1,1,10,,,,1803
+click,9207bdc073,Add type annotations for instance attributes in `exceptions`,hybrid,,0,1.0,1.0,,0.1,0.0,,1,0,1.5,25.5,0.16666666666666666,1,10,,,,1803
+click,9207bdc073,Add type annotations for instance attributes in `exceptions`,hybrid+graph,1686,0,1.0,1.0,95111,0.1,0.0,0,1,0,1.5,24.4,0.125,1,10,1.0,0.0,200630,1803
+click,9207bdc073,Add type annotations for instance attributes in `exceptions`,hybrid+graph-append,,0,1.0,1.0,,0.1,0.0,,1,0,1.5,25.7,0.125,1,10,,,,1803
+click,ea76281c3f,Add type annotations for instance attributes in `shell_completion`,bm25,,0,1.0,1.0,,0.25,0.25,,1,1,1.1,2.6,0.2,1,4,,,,1803
+click,ea76281c3f,Add type annotations for instance attributes in `shell_completion`,dense,,0,1.0,1.0,,0.0,0.0,,0,0,1.1,27.2,0.0,1,4,,,,1803
+click,ea76281c3f,Add type annotations for instance attributes in `shell_completion`,hybrid,,0,1.0,0.0,,0.0,0.0,,0,0,1.1,29.7,0.0,1,4,,,,1803
+click,ea76281c3f,Add type annotations for instance attributes in `shell_completion`,hybrid+graph,1235,0,1.0,0.0,39108,0.0,0.0,0,0,0,1.1,28.3,0.0,1,4,0.0,0.0,200630,1803
+click,ea76281c3f,Add type annotations for instance attributes in `shell_completion`,hybrid+graph-append,,0,1.0,0.0,,0.0,0.0,,0,0,1.1,25.8,0.0,1,4,,,,1803
+click,bb0cd175d5,Static typing improvements in `click.shell_completion`,bm25,,0,1.0,0.0,,0.0,0.0,,0,0,1.0,2.8,0.0,1,9,,,,1803
+click,bb0cd175d5,Static typing improvements in `click.shell_completion`,dense,,0,1.0,1.0,,0.1111111111111111,0.1111111111111111,,1,1,1.0,27.8,0.2,1,9,,,,1803
+click,bb0cd175d5,Static typing improvements in `click.shell_completion`,hybrid,,0,1.0,1.0,,0.1111111111111111,0.1111111111111111,,1,1,1.0,31.2,0.2,1,9,,,,1803
+click,bb0cd175d5,Static typing improvements in `click.shell_completion`,hybrid+graph,1874,0,1.0,1.0,77958,0.3333333333333333,0.1111111111111111,2,1,1,1.0,31.2,0.5,1,9,1.0,0.3333333333333333,200630,1803
+click,bb0cd175d5,Static typing improvements in `click.shell_completion`,hybrid+graph-append,,0,1.0,1.0,,0.3333333333333333,0.1111111111111111,,1,1,1.0,26.7,0.5,1,9,,,,1803
+click,d5da63588c,Add type annotations for instance attributes in `click.core`,bm25,,0,1.0,1.0,,0.0,0.0,,0,0,1.0,6.0,0.0,1,10,,,,1803
+click,d5da63588c,Add type annotations for instance attributes in `click.core`,dense,,0,1.0,1.0,,0.1,0.1,,1,1,1.0,26.5,0.2,1,10,,,,1803
+click,d5da63588c,Add type annotations for instance attributes in `click.core`,hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,1.0,41.2,0.0,1,10,,,,1803
+click,d5da63588c,Add type annotations for instance attributes in `click.core`,hybrid+graph,1862,0,1.0,1.0,79911,0.0,0.0,0,0,0,1.0,31.2,0.0,1,10,1.0,0.0,200630,1803
+click,d5da63588c,Add type annotations for instance attributes in `click.core`,hybrid+graph-append,,0,1.0,1.0,,0.0,0.0,,0,0,1.0,26.6,0.0,1,10,,,,1803
+click,e39679ab8d,Add type annotations for instance attributes in `testing`,bm25,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,2.4,0.0,1,10,,,,1803
+click,e39679ab8d,Add type annotations for instance attributes in `testing`,dense,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,21.6,0.0,1,10,,,,1803
+click,e39679ab8d,Add type annotations for instance attributes in `testing`,hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,24.1,0.0,1,10,,,,1803
+click,e39679ab8d,Add type annotations for instance attributes in `testing`,hybrid+graph,1655,0,0.0,0.0,78866,0.0,0.0,0,0,0,0.9,24.3,0.0,1,10,0.0,0.0,200630,1803
+click,e39679ab8d,Add type annotations for instance attributes in `testing`,hybrid+graph-append,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,24.6,0.0,1,10,,,,1803
+click,9a2d169fcf,fix generic typed dict `TypeError` on Python 3.10,bm25,,0,1.0,1.0,,1.0,1.0,,1,1,1.1,2.2,0.5,1,3,,,,1803
+click,9a2d169fcf,fix generic typed dict `TypeError` on Python 3.10,dense,,0,1.0,1.0,,0.0,0.0,,0,0,1.1,31.7,0.0,1,3,,,,1803
+click,9a2d169fcf,fix generic typed dict `TypeError` on Python 3.10,hybrid,,0,1.0,1.0,,1.0,0.3333333333333333,,1,1,1.1,27.0,0.2,1,3,,,,1803
+click,9a2d169fcf,fix generic typed dict `TypeError` on Python 3.10,hybrid+graph,2199,0,1.0,1.0,95311,1.0,0.0,0,1,0,1.1,23.5,0.16666666666666666,1,3,1.0,0.0,201069,1803
+click,9a2d169fcf,fix generic typed dict `TypeError` on Python 3.10,hybrid+graph-append,,0,1.0,1.0,,1.0,0.0,,1,0,1.1,29.6,0.16666666666666666,1,3,,,,1803
+click,b7e5fd4cc7,Fix broken fish completion and multiline help string,bm25,,0,1.0,1.0,,1.0,1.0,,1,1,1.2,4.0,0.5,2,2,,,,1803
+click,b7e5fd4cc7,Fix broken fish completion and multiline help string,dense,,0,0.5,0.5,,0.5,0.5,,1,1,1.2,41.0,1.0,2,2,,,,1803
+click,b7e5fd4cc7,Fix broken fish completion and multiline help string,hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,1.2,42.7,0.5,2,2,,,,1803
+click,b7e5fd4cc7,Fix broken fish completion and multiline help string,hybrid+graph,2712,0,1.0,1.0,63237,1.0,1.0,0,1,1,1.2,42.7,0.5,2,2,1.0,1.0,200927,1803
+click,b7e5fd4cc7,Fix broken fish completion and multiline help string,hybrid+graph-append,,0,1.0,1.0,,1.0,1.0,,1,1,1.2,40.3,0.5,2,2,,,,1803

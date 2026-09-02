@@ -1,0 +1,219 @@
+import React, { useState, useRef, useEffect } from 'react';
+import axios from 'axios';
+import './App.css';
+
+const API_BASE = "http://127.0.0.1:8000";
+
+function PlanView({ plan }) {
+  const [copied, setCopied] = useState(false);
+  const copyBrief = () => {
+    navigator.clipboard?.writeText(plan.agent_brief);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+  return (
+    <div className="plan">
+      <div className="plan-row">
+        <strong>Files to edit:</strong>{' '}
+        {plan.files_to_edit.length ? plan.files_to_edit.map(f => <code key={f} className="chip edit">{f}</code>) : '(none found)'}
+      </div>
+      {plan.files_to_read.length > 0 && (
+        <div className="plan-row">
+          <strong>May need to read:</strong>{' '}
+          {plan.files_to_read.map(f => <code key={f} className="chip">{f}</code>)}
+        </div>
+      )}
+      <div className="plan-section">
+        <strong>Edit targets</strong>
+        {plan.edit_targets.map(t => (
+          <details key={t.node_id} className="target">
+            <summary>
+              <code>{t.file}</code> :: <b>{t.symbol}</b> <span className="muted">lines {t.lines} · score {t.score}</span>
+              <div className="muted why">{t.why}</div>
+            </summary>
+            <pre>{t.code}</pre>
+          </details>
+        ))}
+      </div>
+      {plan.impacted.length > 0 && (
+        <div className="plan-section">
+          <strong>Impacted (check after editing)</strong>
+          <ul>
+            {plan.impacted.map(x => (
+              <li key={x.node_id}><code>{x.file}</code>{x.symbol && <> :: {x.symbol}</>}{x.lines && <span className="muted"> lines {x.lines}</span>} — {x.relation}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {plan.related.length > 0 && (
+        <details className="plan-section">
+          <summary><strong>Related context (signatures only)</strong></summary>
+          <ul>
+            {plan.related.map(x => (
+              <li key={x.node_id}><code>{x.file}</code> :: {x.symbol} <span className="muted">lines {x.lines}</span> — <code>{x.signature}</code></li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <button className="copy-btn" onClick={copyBrief}>{copied ? 'Copied!' : 'Copy agent brief (paste into Claude Code / Cursor)'}</button>
+    </div>
+  );
+}
+
+function App() {
+  const [repoPath, setRepoPath] = useState('');
+  const [isBuilding, setIsBuilding] = useState(false);
+  const [isReady, setIsReady] = useState(false);
+  const [mode, setMode] = useState('plan');   // 'plan' | 'chat'
+  const [messages, setMessages] = useState([]);
+  const [query, setQuery] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  const handleBuildIndex = async () => {
+    if (!repoPath) return;
+    setIsBuilding(true);
+    try {
+      const res = await axios.post(`${API_BASE}/build_index`, { repo_path: repoPath });
+      const g = res.data.graph || {};
+      setMessages([{
+        role: 'assistant',
+        content: `${res.data.from_cache ? 'Index loaded from cache' : 'Repository indexed'} in ${res.data.seconds}s: ` +
+                 `${res.data.files_parsed} files, ${res.data.snippets_indexed} functions/classes, ` +
+                 `dependency graph with ${g.nodes} nodes and ${g.edges} edges.`
+      }]);
+      setIsReady(true);
+    } catch (error) {
+      const detail = error.response?.data?.detail || 'Make sure the backend is running and the path is correct.';
+      alert("Error building index: " + detail);
+    }
+    setIsBuilding(false);
+  };
+
+  const handleReindex = () => { setIsReady(false); setMessages([]); };
+
+  const handleBuildGraph = async () => {
+    setIsLoading(true);
+    try {
+      const res = await axios.post(`${API_BASE}/export_graph`, { write_claude_md: true });
+      const r = res.data;
+      setMessages(prev => [...prev, {
+        role: 'assistant',
+        content: `Graph map written to ${r.out_dir}: GRAPH_REPORT.md is ${r.report_tokens} tokens for ${r.files} files / ${r.symbols} symbols in ${r.clusters} clusters (whole repo ≈ ${r.repo_tokens} tokens). CLAUDE.md updated so coding agents read the map first.`,
+        graphLink: `${API_BASE}/graph_html`,
+        stats: `Agent orientation cost: ${r.report_tokens} tokens instead of ${r.repo_tokens} — ${Math.round(100 * (1 - r.report_tokens / r.repo_tokens))}% saved`
+      }]);
+    } catch (error) {
+      const detail = error.response?.data?.detail || 'Error exporting graph.';
+      setMessages(prev => [...prev, { role: 'assistant', content: String(detail) }]);
+    }
+    setIsLoading(false);
+  };
+
+  const handleSendMessage = async (e) => {
+    e.preventDefault();
+    if (!query.trim() || !isReady) return;
+
+    const userMessage = { role: 'user', content: query };
+    setMessages(prev => [...prev, userMessage]);
+    setQuery('');
+    setIsLoading(true);
+
+    try {
+      if (mode === 'plan') {
+        const res = await axios.post(`${API_BASE}/plan`, { query: userMessage.content, top_k: 6 });
+        const s = res.data.token_stats || {};
+        setMessages(prev => [...prev, {
+          role: 'assistant',
+          plan: res.data,
+          stats: s.context_tokens
+            ? `Agent brief: ${s.context_tokens} tokens vs ${s.full_files_tokens} tokens if the agent read the involved files — ${s.token_reduction_percent}% saved`
+            : null
+        }]);
+      } else {
+        const res = await axios.post(`${API_BASE}/chat`, { query: userMessage.content, top_k: 6 });
+        const stats = res.data.token_stats;
+        setMessages(prev => [...prev, {
+          role: 'assistant',
+          content: res.data.answer,
+          context: res.data.context,
+          stats: stats && stats.context_tokens
+            ? `Context sent to LLM: ${stats.context_tokens} tokens vs ${stats.full_files_tokens} tokens for full files — ${stats.token_reduction_percent}% reduction`
+            : null
+        }]);
+      }
+    } catch (error) {
+      const detail = error.response?.data?.detail || 'Error retrieving answer from backend.';
+      setMessages(prev => [...prev, { role: 'assistant', content: String(detail) }]);
+    }
+    setIsLoading(false);
+  };
+
+  return (
+    <div className="App">
+      <header>
+        <h1>Repo Context Middleware</h1>
+        <p>Task in → files, symbols &amp; line ranges to edit out. Less reading, fewer tokens for your coding agent.</p>
+      </header>
+
+      <div className="setup-panel">
+        <input
+          type="text"
+          placeholder="Absolute path to a Python repository..."
+          value={repoPath}
+          onChange={(e) => setRepoPath(e.target.value)}
+          disabled={isBuilding || isReady}
+        />
+        {isReady && <button onClick={handleBuildGraph} disabled={isLoading} title="graphify-style: write .repo-context/ map + CLAUDE.md hook">Build graph</button>}
+        {isReady
+          ? <button onClick={handleReindex}>Change repo</button>
+          : <button onClick={handleBuildIndex} disabled={isBuilding || !repoPath}>{isBuilding ? 'Indexing...' : 'Build Index'}</button>}
+      </div>
+
+      <div className="mode-toggle">
+        <button className={mode === 'plan' ? 'active' : ''} onClick={() => setMode('plan')}>Plan a change</button>
+        <button className={mode === 'chat' ? 'active' : ''} onClick={() => setMode('chat')}>Ask a question</button>
+      </div>
+
+      <div className="chat-container">
+        <div className="messages">
+          {messages.map((msg, idx) => (
+            <div key={idx} className={`message ${msg.role}`}>
+              {msg.content && <div className="message-text">{msg.content}</div>}
+              {msg.plan && <PlanView plan={msg.plan} />}
+              {msg.graphLink && <a className="graph-link" href={msg.graphLink} target="_blank" rel="noreferrer">Open interactive graph ↗</a>}
+              {msg.stats && <div className="stats-badge">{msg.stats}</div>}
+              {msg.context && (
+                <details className="context-box">
+                  <summary>Retrieved context (compressed)</summary>
+                  <pre>{msg.context}</pre>
+                </details>
+              )}
+            </div>
+          ))}
+          {isLoading && <div className="message assistant">{mode === 'plan' ? 'Analysing graph & building change plan...' : 'Searching repository & generating answer...'}</div>}
+          <div ref={messagesEndRef} />
+        </div>
+
+        <form className="input-area" onSubmit={handleSendMessage}>
+          <input
+            type="text"
+            placeholder={mode === 'plan' ? 'Describe the change, e.g. "add a force flag to the index endpoint"' : 'Ask a question about the repository...'}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            disabled={!isReady || isLoading}
+          />
+          <button type="submit" disabled={!isReady || isLoading || !query.trim()}>
+            {mode === 'plan' ? 'Plan' : 'Send'}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,8 @@
+T1: click - Preserve declaration order of help option names
+T2: click - Do not trigger a `BytesWarning` under `python -bb`
+T3: click - Fix double-bracketing of choices in synopsis
+T4: click - Support incremental output in the pager
+T5: flask - Fix IPv6 server name parsing
+T6: flask - add back opening session on context push
+T7: flask - redirect defaults to 303
+T8: flask - configure and check trusted_hosts

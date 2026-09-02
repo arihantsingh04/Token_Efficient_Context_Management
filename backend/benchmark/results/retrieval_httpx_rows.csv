@@ -1,0 +1,151 @@
+repo,sha,task,variant,brief_tokens,embedded,file_recall@10,file_recall@5,full_files_tokens,func_recall@10,func_recall@5,graph_only_gold,hit@10,hit@5,index_s,latency_ms,mrr,n_gold_files,n_gold_funcs,plan_file_recall,plan_func_recall,repo_tokens,symbols
+httpx,ae1b9f6623,Expose `FunctionAuth` in `__all__` (#3699),bm25,,1246,0.5,0.5,,,,,,,324.3,2.5,,2,0,,,,1246
+httpx,ae1b9f6623,Expose `FunctionAuth` in `__all__` (#3699),dense,,1246,0.5,0.5,,,,,,,324.3,60.4,,2,0,,,,1246
+httpx,ae1b9f6623,Expose `FunctionAuth` in `__all__` (#3699),hybrid,,1246,0.5,0.5,,,,,,,324.3,70.5,,2,0,,,,1246
+httpx,ae1b9f6623,Expose `FunctionAuth` in `__all__` (#3699),hybrid+graph,1803,1246,0.5,0.5,35731,,,0,,,324.3,71.3,,2,0,0.5,,133916,1246
+httpx,ae1b9f6623,Expose `FunctionAuth` in `__all__` (#3699),hybrid+graph-append,,1246,0.5,0.5,,,,,,,324.3,149.5,,2,0,,,,1246
+httpx,336204f012,Display proxy protocol scheme on error (#3571),bm25,,13,1.0,1.0,,0.0,0.0,,0,0,4.9,2.5,0.0,1,1,,,,1246
+httpx,336204f012,Display proxy protocol scheme on error (#3571),dense,,13,0.0,0.0,,0.0,0.0,,0,0,4.9,122.6,0.0,1,1,,,,1246
+httpx,336204f012,Display proxy protocol scheme on error (#3571),hybrid,,13,1.0,1.0,,0.0,0.0,,0,0,4.9,91.6,0.0,1,1,,,,1246
+httpx,336204f012,Display proxy protocol scheme on error (#3571),hybrid+graph,1602,13,1.0,1.0,59976,0.0,0.0,0,0,0,4.9,89.7,0.0,1,1,1.0,0.0,133969,1246
+httpx,336204f012,Display proxy protocol scheme on error (#3571),hybrid+graph-append,,13,1.0,1.0,,0.0,0.0,,0,0,4.9,97.0,0.0,1,1,,,,1246
+httpx,89599a9541,"Fix `verify=False`, `cert=...` case. (#3442)",bm25,,6,1.0,1.0,,1.0,1.0,,1,1,5.4,2.0,1.0,1,1,,,,1246
+httpx,89599a9541,"Fix `verify=False`, `cert=...` case. (#3442)",dense,,6,1.0,0.0,,1.0,0.0,,1,0,5.4,81.6,0.16666666666666666,1,1,,,,1246
+httpx,89599a9541,"Fix `verify=False`, `cert=...` case. (#3442)",hybrid,,6,1.0,1.0,,1.0,1.0,,1,1,5.4,71.8,1.0,1,1,,,,1246
+httpx,89599a9541,"Fix `verify=False`, `cert=...` case. (#3442)",hybrid+graph,2302,6,1.0,1.0,25855,1.0,1.0,0,1,1,5.4,87.8,0.3333333333333333,1,1,1.0,1.0,133977,1246
+httpx,89599a9541,"Fix `verify=False`, `cert=...` case. (#3442)",hybrid+graph-append,,6,1.0,1.0,,1.0,1.0,,1,1,5.4,88.9,0.3333333333333333,1,1,,,,1246
+httpx,15e21e9ea3,Updating deprecated docstring Client() class (#3426),bm25,,1,1.0,0.0,,0.0,0.0,,0,0,2.3,2.8,0.0,1,1,,,,1245
+httpx,15e21e9ea3,Updating deprecated docstring Client() class (#3426),dense,,1,1.0,1.0,,0.0,0.0,,0,0,2.3,72.0,0.0,1,1,,,,1245
+httpx,15e21e9ea3,Updating deprecated docstring Client() class (#3426),hybrid,,1,1.0,1.0,,0.0,0.0,,0,0,2.3,91.5,0.0,1,1,,,,1245
+httpx,15e21e9ea3,Updating deprecated docstring Client() class (#3426),hybrid+graph,3380,1,1.0,1.0,31912,0.0,0.0,0,0,0,2.3,57.2,0.0,1,1,1.0,1.0,133872,1245
+httpx,15e21e9ea3,Updating deprecated docstring Client() class (#3426),hybrid+graph-append,,1,1.0,1.0,,0.0,0.0,,0,0,2.3,62.0,0.0,1,1,,,,1245
+httpx,a33c87852b,Fix `extensions` type annotation. (#3380),bm25,,26,0.5,0.5,,0.5,0.5,,1,1,15.7,1.5,0.5,2,2,,,,1245
+httpx,a33c87852b,Fix `extensions` type annotation. (#3380),dense,,26,0.0,0.0,,0.0,0.0,,0,0,15.7,76.7,0.0,2,2,,,,1245
+httpx,a33c87852b,Fix `extensions` type annotation. (#3380),hybrid,,26,0.0,0.0,,0.0,0.0,,0,0,15.7,63.8,0.0,2,2,,,,1245
+httpx,a33c87852b,Fix `extensions` type annotation. (#3380),hybrid+graph,10956,26,0.5,0.5,107355,0.0,0.0,0,0,0,15.7,71.7,0.0,2,2,0.5,0.0,133352,1245
+httpx,a33c87852b,Fix `extensions` type annotation. (#3380),hybrid+graph-append,,26,0.5,0.5,,0.0,0.0,,0,0,15.7,188.2,0.0,2,2,,,,1245
+httpx,ce7e14da27,Error on verify as str. (#3418),bm25,,1,0.0,0.0,,0.0,0.0,,0,0,1.5,4.6,0.0,1,1,,,,1245
+httpx,ce7e14da27,Error on verify as str. (#3418),dense,,1,0.0,0.0,,0.0,0.0,,0,0,1.5,237.5,0.0,1,1,,,,1245
+httpx,ce7e14da27,Error on verify as str. (#3418),hybrid,,1,0.0,0.0,,0.0,0.0,,0,0,1.5,149.3,0.0,1,1,,,,1245
+httpx,ce7e14da27,Error on verify as str. (#3418),hybrid+graph,6694,1,0.0,0.0,77810,0.0,0.0,0,0,0,1.5,55.1,0.0,1,1,0.0,0.0,133265,1245
+httpx,ce7e14da27,Error on verify as str. (#3418),hybrid+graph-append,,1,0.0,0.0,,0.0,0.0,,0,0,1.5,164.8,0.0,1,1,,,,1245
+httpx,47f4a96ffa,Handle empty zstd responses (#3412),bm25,,5,0.6666666666666666,0.0,,0.0,0.0,,0,0,4.1,1.8,0.0,3,3,,,,1243
+httpx,47f4a96ffa,Handle empty zstd responses (#3412),dense,,5,0.6666666666666666,0.6666666666666666,,0.3333333333333333,0.3333333333333333,,1,1,4.1,84.8,0.25,3,3,,,,1243
+httpx,47f4a96ffa,Handle empty zstd responses (#3412),hybrid,,5,0.6666666666666666,0.6666666666666666,,0.3333333333333333,0.3333333333333333,,1,1,4.1,92.1,0.2,3,3,,,,1243
+httpx,47f4a96ffa,Handle empty zstd responses (#3412),hybrid+graph,1354,5,0.6666666666666666,0.6666666666666666,36450,0.3333333333333333,0.0,0,1,0,4.1,68.2,0.14285714285714285,3,3,0.6666666666666666,0.0,133119,1243
+httpx,47f4a96ffa,Handle empty zstd responses (#3412),hybrid+graph-append,,5,0.6666666666666666,0.6666666666666666,,0.3333333333333333,0.0,,1,0,4.1,102.8,0.14285714285714285,3,3,,,,1243
+httpx,2ea2286db4,Import ssl on demand (#3401),bm25,,12,1.0,1.0,,,,,,,5.3,1.5,,1,0,,,,1243
+httpx,2ea2286db4,Import ssl on demand (#3401),dense,,12,0.0,0.0,,,,,,,5.3,84.0,,1,0,,,,1243
+httpx,2ea2286db4,Import ssl on demand (#3401),hybrid,,12,1.0,1.0,,,,,,,5.3,86.7,,1,0,,,,1243
+httpx,2ea2286db4,Import ssl on demand (#3401),hybrid+graph,4877,12,1.0,1.0,31091,,,0,,,5.3,71.2,,1,0,1.0,,133139,1243
+httpx,2ea2286db4,Import ssl on demand (#3401),hybrid+graph-append,,12,1.0,1.0,,,,,,,5.3,130.3,,1,0,,,,1243
+httpx,6212e8fa3b,Move utility functions from _utils.py to _multipart.py (#3388),bm25,,59,1.0,1.0,,0.0,0.0,,0,0,29.0,6.6,0.0,2,5,,,,1248
+httpx,6212e8fa3b,Move utility functions from _utils.py to _multipart.py (#3388),dense,,59,0.5,0.5,,0.0,0.0,,0,0,29.0,97.1,0.0,2,5,,,,1248
+httpx,6212e8fa3b,Move utility functions from _utils.py to _multipart.py (#3388),hybrid,,59,1.0,1.0,,0.0,0.0,,0,0,29.0,121.7,0.0,2,5,,,,1248
+httpx,6212e8fa3b,Move utility functions from _utils.py to _multipart.py (#3388),hybrid+graph,1350,59,1.0,0.5,27322,0.0,0.0,0,0,0,29.0,152.4,0.0,2,5,0.5,0.0,134623,1248
+httpx,6212e8fa3b,Move utility functions from _utils.py to _multipart.py (#3388),hybrid+graph-append,,59,1.0,0.5,,0.0,0.0,,0,0,29.0,162.2,0.0,2,5,,,,1248
+httpx,83a85189c7,Move normalize header functions from _utils.py to _models.py (#3382),bm25,,4,1.0,1.0,,1.0,1.0,,1,1,3.8,6.3,1.0,2,3,,,,1248
+httpx,83a85189c7,Move normalize header functions from _utils.py to _models.py (#3382),dense,,4,0.5,0.5,,0.0,0.0,,0,0,3.8,83.4,0.0,2,3,,,,1248
+httpx,83a85189c7,Move normalize header functions from _utils.py to _models.py (#3382),hybrid,,4,1.0,1.0,,1.0,1.0,,1,1,3.8,104.5,0.5,2,3,,,,1248
+httpx,83a85189c7,Move normalize header functions from _utils.py to _models.py (#3382),hybrid+graph,2698,4,1.0,1.0,60811,1.0,1.0,0,1,1,3.8,215.3,1.0,2,3,1.0,1.0,134676,1248
+httpx,83a85189c7,Move normalize header functions from _utils.py to _models.py (#3382),hybrid+graph-append,,4,1.0,1.0,,1.0,1.0,,1,1,3.8,86.9,1.0,2,3,,,,1248
+httpx,6622553979,Cleanup `Request` method parameter. (#3378),bm25,,2,1.0,0.0,,0.0,0.0,,0,0,3.0,2.0,0.0,1,1,,,,1248
+httpx,6622553979,Cleanup `Request` method parameter. (#3378),dense,,2,1.0,1.0,,0.0,0.0,,0,0,3.0,57.0,0.0,1,1,,,,1248
+httpx,6622553979,Cleanup `Request` method parameter. (#3378),hybrid,,2,0.0,0.0,,0.0,0.0,,0,0,3.0,66.6,0.0,1,1,,,,1248
+httpx,6622553979,Cleanup `Request` method parameter. (#3378),hybrid+graph,1836,2,0.0,0.0,45869,0.0,0.0,0,0,0,3.0,68.6,0.0,1,1,0.0,0.0,134698,1248
+httpx,6622553979,Cleanup `Request` method parameter. (#3378),hybrid+graph-append,,2,0.0,0.0,,0.0,0.0,,0,0,3.0,51.7,0.0,1,1,,,,1248
+httpx,12be5c44ca,add socks5h proxy support (#3178),bm25,,7,0.3333333333333333,0.0,,0.0,0.0,,0,0,5.3,1.4,0.0,3,4,,,,1248
+httpx,12be5c44ca,add socks5h proxy support (#3178),dense,,7,0.3333333333333333,0.3333333333333333,,0.25,0.25,,1,1,5.3,94.9,0.5,3,4,,,,1248
+httpx,12be5c44ca,add socks5h proxy support (#3178),hybrid,,7,0.3333333333333333,0.0,,0.0,0.0,,0,0,5.3,96.6,0.0,3,4,,,,1248
+httpx,12be5c44ca,add socks5h proxy support (#3178),hybrid+graph,1987,7,0.0,0.0,50544,0.0,0.0,0,0,0,5.3,175.0,0.0,3,4,0.0,0.0,134656,1248
+httpx,12be5c44ca,add socks5h proxy support (#3178),hybrid+graph-append,,7,0.0,0.0,,0.0,0.0,,0,0,5.3,91.0,0.0,3,4,,,,1248
+httpx,5dda2aa306,Just use default `safe=...` characters for `urlescape` (#3376),bm25,,13,0.0,0.0,,0.0,0.0,,0,0,8.5,2.8,0.0,2,3,,,,1246
+httpx,5dda2aa306,Just use default `safe=...` characters for `urlescape` (#3376),dense,,13,1.0,0.5,,0.3333333333333333,0.0,,1,0,8.5,121.6,0.16666666666666666,2,3,,,,1246
+httpx,5dda2aa306,Just use default `safe=...` characters for `urlescape` (#3376),hybrid,,13,0.5,0.0,,0.0,0.0,,0,0,8.5,92.4,0.0,2,3,,,,1246
+httpx,5dda2aa306,Just use default `safe=...` characters for `urlescape` (#3376),hybrid+graph,2044,13,0.5,0.0,41664,0.0,0.0,0,0,0,8.5,115.3,0.0,2,3,0.0,0.0,134701,1246
+httpx,5dda2aa306,Just use default `safe=...` characters for `urlescape` (#3376),hybrid+graph-append,,13,0.5,0.0,,0.0,0.0,,0,0,8.5,104.6,0.0,2,3,,,,1246
+httpx,ba2e51215e,"Review urlescape percent-safe set, and use + behavior for form spaces. (#3373)",bm25,,6,1.0,1.0,,0.7142857142857143,0.5714285714285714,,1,1,3.8,6.2,1.0,3,7,,,,1247
+httpx,ba2e51215e,"Review urlescape percent-safe set, and use + behavior for form spaces. (#3373)",dense,,6,1.0,1.0,,0.7142857142857143,0.42857142857142855,,1,1,3.8,170.9,0.5,3,7,,,,1247
+httpx,ba2e51215e,"Review urlescape percent-safe set, and use + behavior for form spaces. (#3373)",hybrid,,6,1.0,1.0,,0.8571428571428571,0.5714285714285714,,1,1,3.8,263.6,1.0,3,7,,,,1247
+httpx,ba2e51215e,"Review urlescape percent-safe set, and use + behavior for form spaces. (#3373)",hybrid+graph,1828,6,1.0,0.6666666666666666,54882,0.7142857142857143,0.5714285714285714,0,1,1,3.8,159.6,1.0,3,7,0.6666666666666666,0.5714285714285714,134882,1247
+httpx,ba2e51215e,"Review urlescape percent-safe set, and use + behavior for form spaces. (#3373)",hybrid+graph-append,,6,1.0,0.6666666666666666,,0.7142857142857143,0.5714285714285714,,1,1,3.8,92.2,1.0,3,7,,,,1247
+httpx,d293374b66,"Review URL percent escaping sets, from whatwg. (#3371)",bm25,,3,1.0,1.0,,0.0,0.0,,0,0,3.6,2.5,0.0,2,3,,,,1247
+httpx,d293374b66,"Review URL percent escaping sets, from whatwg. (#3371)",dense,,3,1.0,1.0,,0.0,0.0,,0,0,3.6,63.4,0.0,2,3,,,,1247
+httpx,d293374b66,"Review URL percent escaping sets, from whatwg. (#3371)",hybrid,,3,1.0,1.0,,0.0,0.0,,0,0,3.6,74.5,0.0,2,3,,,,1247
+httpx,d293374b66,"Review URL percent escaping sets, from whatwg. (#3371)",hybrid+graph,1616,3,1.0,1.0,27913,0.0,0.0,0,0,0,3.6,57.6,0.0,2,3,1.0,0.3333333333333333,134105,1247
+httpx,d293374b66,"Review URL percent escaping sets, from whatwg. (#3371)",hybrid+graph-append,,3,1.0,1.0,,0.0,0.0,,0,0,3.6,68.7,0.0,2,3,,,,1247
+httpx,3f76571d34,Concise URL instantiation. (#3364),bm25,,94,0.0,0.0,,0.0,0.0,,0,0,50.9,2.7,0.0,1,1,,,,1268
+httpx,3f76571d34,Concise URL instantiation. (#3364),dense,,94,0.0,0.0,,0.0,0.0,,0,0,50.9,116.1,0.0,1,1,,,,1268
+httpx,3f76571d34,Concise URL instantiation. (#3364),hybrid,,94,0.0,0.0,,0.0,0.0,,0,0,50.9,200.0,0.0,1,1,,,,1268
+httpx,3f76571d34,Concise URL instantiation. (#3364),hybrid+graph,5716,94,0.0,0.0,102491,0.0,0.0,0,0,0,50.9,118.3,0.0,1,1,0.0,0.0,137405,1268
+httpx,3f76571d34,Concise URL instantiation. (#3364),hybrid+graph-append,,94,0.0,0.0,,0.0,0.0,,0,0,50.9,116.3,0.0,1,1,,,,1268
+httpx,49d74a2e7f,Clarified error when header value is None (#3312),bm25,,1,0.0,0.0,,0.0,0.0,,0,0,1.8,4.6,0.0,2,1,,,,1267
+httpx,49d74a2e7f,Clarified error when header value is None (#3312),dense,,1,0.5,0.0,,1.0,0.0,,1,0,1.8,183.5,0.1,2,1,,,,1267
+httpx,49d74a2e7f,Clarified error when header value is None (#3312),hybrid,,1,0.5,0.5,,1.0,1.0,,1,1,1.8,132.2,0.5,2,1,,,,1267
+httpx,49d74a2e7f,Clarified error when header value is None (#3312),hybrid+graph,10434,1,0.5,0.5,104650,1.0,1.0,0,1,1,1.8,135.2,0.3333333333333333,2,1,0.5,1.0,137327,1267
+httpx,49d74a2e7f,Clarified error when header value is None (#3312),hybrid+graph-append,,1,0.5,0.5,,1.0,1.0,,1,1,1.8,337.7,0.3333333333333333,2,1,,,,1267
+httpx,609df7ecc0,Reintroduce `URLTypes`. (#3288),bm25,,1,0.0,0.0,,,,,,,2.9,3.0,,2,0,,,,1266
+httpx,609df7ecc0,Reintroduce `URLTypes`. (#3288),dense,,1,0.0,0.0,,,,,,,2.9,308.9,,2,0,,,,1266
+httpx,609df7ecc0,Reintroduce `URLTypes`. (#3288),hybrid,,1,0.0,0.0,,,,,,,2.9,274.1,,2,0,,,,1266
+httpx,609df7ecc0,Reintroduce `URLTypes`. (#3288),hybrid+graph,947,1,0.0,0.0,50695,,,0,,,2.9,255.9,,2,0,0.0,,136915,1266
+httpx,609df7ecc0,Reintroduce `URLTypes`. (#3288),hybrid+graph-append,,1,0.0,0.0,,,,,,,2.9,290.7,,2,0,,,,1266
+httpx,7c0cda153d,Improve InvalidURL error message. (#3250),bm25,,4,0.5,0.0,,0.0,0.0,,0,0,7.9,2.8,0.0,2,3,,,,1266
+httpx,7c0cda153d,Improve InvalidURL error message. (#3250),dense,,4,0.5,0.5,,0.3333333333333333,0.0,,1,0,7.9,271.0,0.1111111111111111,2,3,,,,1266
+httpx,7c0cda153d,Improve InvalidURL error message. (#3250),hybrid,,4,0.5,0.5,,0.0,0.0,,0,0,7.9,387.9,0.0,2,3,,,,1266
+httpx,7c0cda153d,Improve InvalidURL error message. (#3250),hybrid+graph,2183,4,0.5,0.5,60689,0.0,0.0,0,0,0,7.9,271.2,0.0,2,3,0.5,0.3333333333333333,136794,1266
+httpx,7c0cda153d,Improve InvalidURL error message. (#3250),hybrid+graph-append,,4,0.5,0.5,,0.0,0.0,,0,0,7.9,372.0,0.0,2,3,,,,1266
+httpx,db9072f998,Add URL parsing tests from WHATWG (#3188),bm25,,41,0.5,0.5,,0.0,0.0,,0,0,32.0,4.9,0.0,2,5,,,,1265
+httpx,db9072f998,Add URL parsing tests from WHATWG (#3188),dense,,41,1.0,0.5,,0.2,0.0,,1,0,32.0,341.5,0.14285714285714285,2,5,,,,1265
+httpx,db9072f998,Add URL parsing tests from WHATWG (#3188),hybrid,,41,0.5,0.5,,0.0,0.0,,0,0,32.0,207.4,0.0,2,5,,,,1265
+httpx,db9072f998,Add URL parsing tests from WHATWG (#3188),hybrid+graph,1497,41,0.5,0.5,62630,0.0,0.0,0,0,0,32.0,303.5,0.0,2,5,0.5,0.0,136288,1265
+httpx,db9072f998,Add URL parsing tests from WHATWG (#3188),hybrid+graph-append,,41,0.5,0.5,,0.0,0.0,,0,0,32.0,277.6,0.0,2,5,,,,1265
+httpx,92e9dfb399,Update asgi.py docstring (#3210),bm25,,1,0.0,0.0,,0.0,0.0,,0,0,2.5,3.5,0.0,1,1,,,,1265
+httpx,92e9dfb399,Update asgi.py docstring (#3210),dense,,1,0.0,0.0,,0.0,0.0,,0,0,2.5,89.8,0.0,1,1,,,,1265
+httpx,92e9dfb399,Update asgi.py docstring (#3210),hybrid,,1,0.0,0.0,,0.0,0.0,,0,0,2.5,117.0,0.0,1,1,,,,1265
+httpx,92e9dfb399,Update asgi.py docstring (#3210),hybrid+graph,1163,1,0.0,0.0,24317,0.0,0.0,0,0,0,2.5,150.9,0.0,1,1,0.0,0.0,136351,1265
+httpx,92e9dfb399,Update asgi.py docstring (#3210),hybrid+graph-append,,1,0.0,0.0,,0.0,0.0,,0,0,2.5,74.8,0.0,1,1,,,,1265
+httpx,37593c1952,Fast path returns for normalize_path cases (#3189),bm25,,1,1.0,1.0,,1.0,1.0,,1,1,2.0,3.1,1.0,1,1,,,,1265
+httpx,37593c1952,Fast path returns for normalize_path cases (#3189),dense,,1,1.0,1.0,,1.0,1.0,,1,1,2.0,121.4,1.0,1,1,,,,1265
+httpx,37593c1952,Fast path returns for normalize_path cases (#3189),hybrid,,1,1.0,1.0,,1.0,1.0,,1,1,2.0,177.8,1.0,1,1,,,,1265
+httpx,37593c1952,Fast path returns for normalize_path cases (#3189),hybrid+graph,2563,1,1.0,1.0,51052,1.0,1.0,0,1,1,2.0,400.4,1.0,1,1,1.0,1.0,136295,1265
+httpx,37593c1952,Fast path returns for normalize_path cases (#3189),hybrid+graph-append,,1,1.0,1.0,,1.0,1.0,,1,1,2.0,244.9,1.0,1,1,,,,1265
+httpx,a7092af2fd,Resolve queryparam quoting (#3187),bm25,,8,0.0,0.0,,0.0,0.0,,0,0,7.2,1.3,0.0,2,6,,,,1261
+httpx,a7092af2fd,Resolve queryparam quoting (#3187),dense,,8,0.5,0.5,,0.3333333333333333,0.3333333333333333,,1,1,7.2,193.5,1.0,2,6,,,,1261
+httpx,a7092af2fd,Resolve queryparam quoting (#3187),hybrid,,8,0.5,0.0,,0.3333333333333333,0.0,,1,0,7.2,101.6,0.1111111111111111,2,6,,,,1261
+httpx,a7092af2fd,Resolve queryparam quoting (#3187),hybrid+graph,1591,8,0.0,0.0,26906,0.0,0.0,0,0,0,7.2,199.8,0.0,2,6,0.0,0.0,135988,1261
+httpx,a7092af2fd,Resolve queryparam quoting (#3187),hybrid+graph-append,,8,0.0,0.0,,0.0,0.0,,0,0,7.2,164.2,0.0,2,6,,,,1261
+httpx,f3eb3c90fd,Keep clients in sync (#3120),bm25,,24,1.0,1.0,,0.0,0.0,,0,0,15.3,2.6,0.0,1,3,,,,1254
+httpx,f3eb3c90fd,Keep clients in sync (#3120),dense,,24,1.0,0.0,,0.0,0.0,,0,0,15.3,55.9,0.0,1,3,,,,1254
+httpx,f3eb3c90fd,Keep clients in sync (#3120),hybrid,,24,1.0,1.0,,0.0,0.0,,0,0,15.3,69.2,0.0,1,3,,,,1254
+httpx,f3eb3c90fd,Keep clients in sync (#3120),hybrid+graph,1567,24,1.0,1.0,72118,0.0,0.0,0,0,0,15.3,71.5,0.0,1,3,1.0,0.0,135023,1254
+httpx,f3eb3c90fd,Keep clients in sync (#3120),hybrid+graph-append,,24,1.0,1.0,,0.0,0.0,,0,0,15.3,197.7,0.0,1,3,,,,1254
+httpx,6045186f7d,Update /advanced/#<anchor> links -> /advanced/clients/#<anchor> (#3123),bm25,,5,0.0,0.0,,0.0,0.0,,0,0,4.8,1.7,0.0,1,5,,,,1254
+httpx,6045186f7d,Update /advanced/#<anchor> links -> /advanced/clients/#<anchor> (#3123),dense,,5,0.0,0.0,,0.0,0.0,,0,0,4.8,174.4,0.0,1,5,,,,1254
+httpx,6045186f7d,Update /advanced/#<anchor> links -> /advanced/clients/#<anchor> (#3123),hybrid,,5,0.0,0.0,,0.0,0.0,,0,0,4.8,275.7,0.0,1,5,,,,1254
+httpx,6045186f7d,Update /advanced/#<anchor> links -> /advanced/clients/#<anchor> (#3123),hybrid+graph,1036,5,0.0,0.0,37159,0.0,0.0,0,0,0,4.8,241.5,0.0,1,5,0.0,0.0,135013,1254
+httpx,6045186f7d,Update /advanced/#<anchor> links -> /advanced/clients/#<anchor> (#3123),hybrid+graph-append,,5,0.0,0.0,,0.0,0.0,,0,0,4.8,188.5,0.0,1,5,,,,1254
+httpx,6d852d319a,Fix client.send() timeout new Request instance (#3116),bm25,,2,0.5,0.5,,0.0,0.0,,0,0,3.7,3.9,0.0,2,3,,,,1252
+httpx,6d852d319a,Fix client.send() timeout new Request instance (#3116),dense,,2,1.0,0.5,,0.0,0.0,,0,0,3.7,232.5,0.0,2,3,,,,1252
+httpx,6d852d319a,Fix client.send() timeout new Request instance (#3116),hybrid,,2,0.5,0.5,,0.0,0.0,,0,0,3.7,106.1,0.0,2,3,,,,1252
+httpx,6d852d319a,Fix client.send() timeout new Request instance (#3116),hybrid+graph,3913,2,0.5,0.5,38710,0.0,0.0,0,0,0,3.7,132.5,0.0,2,3,0.5,0.0,134860,1252
+httpx,6d852d319a,Fix client.send() timeout new Request instance (#3116),hybrid+graph-append,,2,0.5,0.5,,0.0,0.0,,0,0,3.7,139.7,0.0,2,3,,,,1252
+httpx,4de13707ee,Use more permissible types in ASGIApp  (#3109),bm25,,7,1.0,0.0,,0.0,0.0,,0,0,5.4,7.2,0.0,1,1,,,,1252
+httpx,4de13707ee,Use more permissible types in ASGIApp  (#3109),dense,,7,0.0,0.0,,0.0,0.0,,0,0,5.4,294.6,0.0,1,1,,,,1252
+httpx,4de13707ee,Use more permissible types in ASGIApp  (#3109),hybrid,,7,1.0,0.0,,0.0,0.0,,0,0,5.4,176.0,0.0,1,1,,,,1252
+httpx,4de13707ee,Use more permissible types in ASGIApp  (#3109),hybrid+graph,6534,7,1.0,0.0,67730,1.0,0.0,1,1,0,5.4,193.4,0.14285714285714285,1,1,0.0,0.0,134714,1252
+httpx,4de13707ee,Use more permissible types in ASGIApp  (#3109),hybrid+graph-append,,7,1.0,0.0,,1.0,0.0,,1,0,5.4,182.0,0.14285714285714285,1,1,,,,1252
+httpx,cabd1c095e,Deprecate `app=...` in favor of explicit `WSGITransport`/`ASGITransport`. (#3050,bm25,,21,1.0,0.3333333333333333,,0.047619047619047616,0.047619047619047616,,1,1,12.0,12.3,0.5,3,21,,,,1249
+httpx,cabd1c095e,Deprecate `app=...` in favor of explicit `WSGITransport`/`ASGITransport`. (#3050,dense,,21,0.3333333333333333,0.3333333333333333,,0.047619047619047616,0.047619047619047616,,1,1,12.0,269.5,0.5,3,21,,,,1249
+httpx,cabd1c095e,Deprecate `app=...` in favor of explicit `WSGITransport`/`ASGITransport`. (#3050,hybrid,,21,0.6666666666666666,0.3333333333333333,,0.047619047619047616,0.047619047619047616,,1,1,12.0,231.1,1.0,3,21,,,,1249
+httpx,cabd1c095e,Deprecate `app=...` in favor of explicit `WSGITransport`/`ASGITransport`. (#3050,hybrid+graph,2507,21,1.0,0.3333333333333333,31075,0.047619047619047616,0.047619047619047616,0,1,1,12.0,244.3,1.0,3,21,0.3333333333333333,0.14285714285714285,134028,1249
+httpx,cabd1c095e,Deprecate `app=...` in favor of explicit `WSGITransport`/`ASGITransport`. (#3050,hybrid+graph-append,,21,1.0,0.3333333333333333,,0.047619047619047616,0.047619047619047616,,1,1,12.0,374.1,1.0,3,21,,,,1249
+httpx,4f6edf36e9,test `parse_header_links` via public api (#3061),bm25,,255,1.0,1.0,,1.0,1.0,,1,1,138.6,10.6,1.0,2,2,,,,1248
+httpx,4f6edf36e9,test `parse_header_links` via public api (#3061),dense,,255,1.0,0.5,,1.0,0.5,,1,1,138.6,118.4,1.0,2,2,,,,1248
+httpx,4f6edf36e9,test `parse_header_links` via public api (#3061),hybrid,,255,1.0,1.0,,1.0,1.0,,1,1,138.6,149.5,1.0,2,2,,,,1248
+httpx,4f6edf36e9,test `parse_header_links` via public api (#3061),hybrid+graph,1665,255,1.0,1.0,78979,1.0,1.0,0,1,1,138.6,287.7,1.0,2,2,1.0,1.0,135102,1248
+httpx,4f6edf36e9,test `parse_header_links` via public api (#3061),hybrid+graph-append,,255,1.0,1.0,,1.0,1.0,,1,1,138.6,158.1,1.0,2,2,,,,1248
+httpx,99cba6ac64,Fix RFC 2069 mode digest authentication (#3045),bm25,,2,0.5,0.0,,0.0,0.0,,0,0,3.1,3.2,0.0,2,2,,,,1243
+httpx,99cba6ac64,Fix RFC 2069 mode digest authentication (#3045),dense,,2,1.0,1.0,,0.0,0.0,,0,0,3.1,152.4,0.0,2,2,,,,1243
+httpx,99cba6ac64,Fix RFC 2069 mode digest authentication (#3045),hybrid,,2,0.5,0.5,,0.0,0.0,,0,0,3.1,77.0,0.0,2,2,,,,1243
+httpx,99cba6ac64,Fix RFC 2069 mode digest authentication (#3045),hybrid+graph,3076,2,0.5,0.5,49570,0.5,0.5,1,1,1,3.1,231.4,0.3333333333333333,2,2,0.5,0.5,133290,1243
+httpx,99cba6ac64,Fix RFC 2069 mode digest authentication (#3045),hybrid+graph-append,,2,0.5,0.5,,0.5,0.5,,1,1,3.1,97.6,0.3333333333333333,2,2,,,,1243

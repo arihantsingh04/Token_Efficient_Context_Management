@@ -1,0 +1,442 @@
+[
+ {
+  "repo": "flask",
+  "sha": "2a8a38b051fc248865730bf3511bf2e2ea325e81",
+  "parent": "d8eaaba824655046958d1a97f11780de460c3271",
+  "task": "support query in methodview",
+  "files": [
+   "src/flask/views.py"
+  ],
+  "functions": [],
+  "changed_lines": 2
+ },
+ {
+  "repo": "flask",
+  "sha": "89992954ec71b594b1b911f98977cdc8ad46a057",
+  "parent": "3596b1ab61cea85edb8970e83ff61daa073facf8",
+  "task": "add app.query route decorator",
+  "files": [
+   "src/flask/sansio/scaffold.py",
+   "tests/test_basic.py"
+  ],
+  "functions": [
+   "src/flask/sansio/scaffold.py::Scaffold",
+   "tests/test_basic.py::test_method_route"
+  ],
+  "changed_lines": 15
+ },
+ {
+  "repo": "flask",
+  "sha": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+  "parent": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+  "task": "Fix IPv6 server name parsing",
+  "files": [
+   "src/flask/app.py",
+   "tests/test_basic.py"
+  ],
+  "functions": [
+   "src/flask/app.py::Flask.run"
+  ],
+  "changed_lines": 12
+ },
+ {
+  "repo": "flask",
+  "sha": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+  "parent": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b",
+  "task": "Fix IPv6 session transactions",
+  "files": [
+   "src/flask/testing.py",
+   "tests/test_testing.py"
+  ],
+  "functions": [
+   "src/flask/testing.py::FlaskClient.session_transaction"
+  ],
+  "changed_lines": 16
+ },
+ {
+  "repo": "flask",
+  "sha": "36e4a824f340fdee7ed50937ba8e7f6bc7d17f81",
+  "parent": "954f5684e4841aad84a8eec7ace7b81a0d3f6831",
+  "task": "Any for  CertParamType type",
+  "files": [
+   "src/flask/cli.py"
+  ],
+  "functions": [
+   "src/flask/cli.py::CertParamType"
+  ],
+  "changed_lines": 2
+ },
+ {
+  "repo": "flask",
+  "sha": "954f5684e4841aad84a8eec7ace7b81a0d3f6831",
+  "parent": "9fcd34c9f3065640bd1cd86234216ca068633fb9",
+  "task": "update dev dependencies",
+  "files": [
+   "src/flask/cli.py"
+  ],
+  "functions": [
+   "src/flask/cli.py::CertParamType.convert",
+   "src/flask/cli.py::_set_debug"
+  ],
+  "changed_lines": 6
+ },
+ {
+  "repo": "flask",
+  "sha": "9368fb3f3c52d74534d14c1bef03c79c103356cd",
+  "parent": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+  "task": "case-insensitive comparison",
+  "files": [
+   "src/flask/sansio/app.py"
+  ],
+  "functions": [
+   "src/flask/sansio/app.py::App.select_jinja_autoescape"
+  ],
+  "changed_lines": 5
+ },
+ {
+  "repo": "flask",
+  "sha": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+  "parent": "2ac89889f4cc330eabd50f295dcef02828522c69",
+  "task": "separate copy per call",
+  "files": [
+   "src/flask/ctx.py",
+   "tests/test_reqctx.py"
+  ],
+  "functions": [
+   "src/flask/ctx.py::copy_current_request_context.wrapper",
+   "tests/test_reqctx.py::TestGreenletContextCopying.test_greenlet_context_copying.index.g",
+   "tests/test_reqctx.py::TestGreenletContextCopying.test_greenlet_context_copying_api.index.g"
+  ],
+  "changed_lines": 104
+ },
+ {
+  "repo": "flask",
+  "sha": "a29f88ce6f2f9843bd6fcbbfce1390a2071965d6",
+  "parent": "f00ad424ee3b050d382cc5b4aabb18afbb5e4ae7",
+  "task": "document that headers must be set before streaming",
+  "files": [
+   "src/flask/ctx.py",
+   "src/flask/helpers.py"
+  ],
+  "functions": [
+   "src/flask/ctx.py::copy_current_request_context",
+   "src/flask/helpers.py::stream_with_context#3"
+  ],
+  "changed_lines": 38
+ },
+ {
+  "repo": "flask",
+  "sha": "a411a2434b09d9cbaa4074232b2c247d591bb655",
+  "parent": "daca74d93a0edc458e618136de7d14803f06bc28",
+  "task": "add back opening session on context push",
+  "files": [
+   "src/flask/ctx.py"
+  ],
+  "functions": [
+   "src/flask/ctx.py::AppContext.push",
+   "src/flask/ctx.py::AppContext.session"
+  ],
+  "changed_lines": 30
+ },
+ {
+  "repo": "flask",
+  "sha": "c77a5203438fe772d41f6a47303ad3f57a4efe6d",
+  "parent": "9b74a90dd3c47f792734823e8793ac36f38bc4dd",
+  "task": "deprecate should_ignore_error",
+  "files": [
+   "src/flask/app.py",
+   "src/flask/sansio/app.py"
+  ],
+  "functions": [
+   "src/flask/app.py::Flask.full_dispatch_request",
+   "src/flask/app.py::Flask.wsgi_app",
+   "src/flask/sansio/app.py::App.should_ignore_error"
+  ],
+  "changed_lines": 34
+ },
+ {
+  "repo": "flask",
+  "sha": "eca5fd1dfdc614c2df876cc32018a7d71f84ea82",
+  "parent": "eb58d862cc4a8f31a369b6e9ad1724e9e642f13f",
+  "task": "redirect defaults to 303",
+  "files": [
+   "src/flask/helpers.py",
+   "src/flask/sansio/app.py"
+  ],
+  "functions": [
+   "src/flask/helpers.py::redirect",
+   "src/flask/sansio/app.py::App.redirect"
+  ],
+  "changed_lines": 10
+ },
+ {
+  "repo": "flask",
+  "sha": "dbd4c2882593f6118103120aa96fa9acdf7deedb",
+  "parent": "85793d6c223dd845e8f218403a5ced83041d37e1",
+  "task": "Changed the static annotated type of select_jinja_autoescape method in src/flask/sansio/app.py",
+  "files": [
+   "src/flask/sansio/app.py"
+  ],
+  "functions": [
+   "src/flask/sansio/app.py::App.select_jinja_autoescape"
+  ],
+  "changed_lines": 2
+ },
+ {
+  "repo": "flask",
+  "sha": "9822a0351574790cb66c652fcc396ad7aa2b09d8",
+  "parent": "49b7e7bc8fb69d605719991d1c0a99fcee689053",
+  "task": "refactor stream_with_context for async views",
+  "files": [
+   "src/flask/helpers.py",
+   "tests/test_helpers.py"
+  ],
+  "functions": [
+   "src/flask/helpers.py::stream_with_context#3",
+   "src/flask/helpers.py::stream_with_context.generator"
+  ],
+  "changed_lines": 94
+ },
+ {
+  "repo": "flask",
+  "sha": "d44f1c65239c3e33509224aa1931631243dbfa7f",
+  "parent": "c56c5ec7c41e6ffd02516bf7cb80dd2ba9ba7aa3",
+  "task": "relax type hint for bytes io",
+  "files": [
+   "src/flask/helpers.py"
+  ],
+  "functions": [
+   "src/flask/helpers.py::send_file"
+  ],
+  "changed_lines": 2
+ },
+ {
+  "repo": "flask",
+  "sha": "53b8f08218796d95764c5252bccd8a50a173a6fb",
+  "parent": "5addaf833b2e8c7a616f89dd8ad5a44b07d7c000",
+  "task": "push preserved contexts in correct order",
+  "files": [
+   "src/flask/testing.py",
+   "tests/test_testing.py"
+  ],
+  "functions": [
+   "src/flask/testing.py::FlaskClient.open",
+   "tests/test_testing.py::test_redirect_keep_session.get_session",
+   "tests/test_testing.py::test_redirect_keep_session.index"
+  ],
+  "changed_lines": 35
+ },
+ {
+  "repo": "flask",
+  "sha": "fb54159861708558b5f5658ebdc14709d984361c",
+  "parent": "941efd4a36ed0f27e13758874f95e3aa1d3ee163",
+  "task": "secret key rotation: fix key list ordering\nThe `itsdangerous` serializer interface[1] expects keys to be provided with the oldest key at index zero and the active signing key at the end of the list. We document[2] that `SECRET_KEY_FALLBACKS` should be configured with the most recent first (at index zero), so to achieve the expected behaviour",
+  "files": [
+   "src/flask/sessions.py",
+   "tests/test_basic.py"
+  ],
+  "functions": [
+   "src/flask/sessions.py::SecureCookieSessionInterface.get_signing_serializer",
+   "tests/test_basic.py::test_session_secret_key_fallbacks"
+  ],
+  "changed_lines": 18
+ },
+ {
+  "repo": "flask",
+  "sha": "410e5ab7ed0ef326fa8b5164a633863f137ffff5",
+  "parent": "bfffe87d4c2ea255b9a51432bebb3d28741245c4",
+  "task": "Accept `AsyncIterable` for responses",
+  "files": [
+   "src/flask/typing.py"
+  ],
+  "functions": [],
+  "changed_lines": 3
+ },
+ {
+  "repo": "flask",
+  "sha": "da600394865c06a4772c433c1a560453dcf4f868",
+  "parent": "08c480b3b31e896698bb773069026a61eb53d158",
+  "task": "Handle help arg by itself the same as no args\nWhen the 'flask' command is used with only the '--help' parameter, this change will make sure to try and load the app before the help callback is run. This was previously only being done when the 'flask' command was used by itself. This meant when passing in '--help', any custom commands were not ge",
+  "files": [
+   "src/flask/cli.py"
+  ],
+  "functions": [
+   "src/flask/cli.py::FlaskGroup.parse_args"
+  ],
+  "changed_lines": 4
+ },
+ {
+  "repo": "flask",
+  "sha": "54c3f87af9f6c0d6622cec2c3d9695b0229fb8fa",
+  "parent": "ea08f155d8d37d515559534bbe0f80ef5185466c",
+  "task": "fix type hint for `cli_runner.invoke`",
+  "files": [
+   "src/flask/testing.py"
+  ],
+  "functions": [
+   "src/flask/testing.py::FlaskCliRunner.invoke"
+  ],
+  "changed_lines": 3
+ },
+ {
+  "repo": "flask",
+  "sha": "f49dbfd3e451006a485e81ebce030495131c4454",
+  "parent": "7b21d43d4c763b874bc86d4c2d69a48ee492dc22",
+  "task": "use generic bases for session",
+  "files": [
+   "src/flask/sessions.py"
+  ],
+  "functions": [
+   "src/flask/sessions.py::SecureCookieSession.__init__",
+   "src/flask/sessions.py::SessionMixin"
+  ],
+  "changed_lines": 12
+ },
+ {
+  "repo": "flask",
+  "sha": "4f7156f2c3271613b34d04040b502b9d7ae35eb9",
+  "parent": "10bdf61a0f751f3cb000f8f8ac5ac5b4bb535677",
+  "task": "configure and check trusted_hosts",
+  "files": [
+   "src/flask/app.py",
+   "tests/test_request.py"
+  ],
+  "functions": [
+   "src/flask/app.py::Flask.create_url_adapter",
+   "tests/test_request.py::test_limit_config"
+  ],
+  "changed_lines": 23
+ },
+ {
+  "repo": "flask",
+  "sha": "4995a775df21a206b529403bc30d71795a994fd4",
+  "parent": "07c7d5730a2685ef2281cc635e289685e5c3d478",
+  "task": "fix subdomain_matching=False behavior",
+  "files": [
+   "src/flask/app.py",
+   "tests/test_basic.py",
+   "tests/test_blueprints.py"
+  ],
+  "functions": [
+   "src/flask/app.py::Flask.create_url_adapter",
+   "tests/test_blueprints.py::test_child_and_parent_subdomain",
+   "tests/test_blueprints.py::test_nesting_subdomains"
+  ],
+  "changed_lines": 121
+ },
+ {
+  "repo": "flask",
+  "sha": "e13373f838ab34027c5a80e16a6cb8262d41eab7",
+  "parent": "7522c4bcdb10449dc919e0ffbdebb92fe66822b5",
+  "task": "enable secret key rotation",
+  "files": [
+   "src/flask/app.py",
+   "src/flask/sessions.py",
+   "tests/test_basic.py"
+  ],
+  "functions": [
+   "src/flask/app.py::Flask",
+   "src/flask/sessions.py::SecureCookieSessionInterface.get_signing_serializer"
+  ],
+  "changed_lines": 39
+ },
+ {
+  "repo": "flask",
+  "sha": "2c3160304278d323da8485057770926d1b582579",
+  "parent": "ce08bc704e24c01582052f5c544fae181d08386f",
+  "task": "update env file precedence",
+  "files": [
+   "src/flask/cli.py",
+   "tests/test_cli.py"
+  ],
+  "functions": [
+   "src/flask/cli.py::FlaskGroup.make_context",
+   "src/flask/cli.py::ScriptInfo.__init__",
+   "src/flask/cli.py::_env_file_callback",
+   "src/flask/cli.py::load_dotenv",
+   "tests/test_cli.py::test_help_echo_exception",
+   "tests/test_cli.py::test_help_echo_loading_error",
+   "tests/test_cli.py::test_load_dotenv",
+   "tests/test_cli.py::test_no_command_echo_loading_error"
+  ],
+  "changed_lines": 134
+ },
+ {
+  "repo": "flask",
+  "sha": "6c44dd4bb8e4f2ca5f135f172de4725b2cada155",
+  "parent": "98ae71897600a3162f529b1b30c70b8abdf0961b",
+  "task": "update helpers.send_from_directory docstring (#5599)\nUpdate helpers.send_from_directory docstring to match werkzeug.utils.send_from_directory docstring on the :param directory: line.",
+  "files": [
+   "src/flask/helpers.py"
+  ],
+  "functions": [
+   "src/flask/helpers.py::send_from_directory"
+  ],
+  "changed_lines": 3
+ },
+ {
+  "repo": "flask",
+  "sha": "9efc1ebeeb431769897798cdf8de2c67dcbbc9c0",
+  "parent": "6f2014d353d514e404c1f40e8f0a24e2bf62b941",
+  "task": "add SESSION_COOKIE_PARTITIONED config\nco-authored-by: Jose Cespedes <josecespedes@ibm.com>",
+  "files": [
+   "src/flask/app.py",
+   "src/flask/sessions.py",
+   "tests/test_basic.py"
+  ],
+  "functions": [
+   "src/flask/app.py::Flask",
+   "src/flask/sessions.py::SecureCookieSessionInterface.save_session",
+   "src/flask/sessions.py::SessionInterface",
+   "tests/test_basic.py::test_session_using_session_settings"
+  ],
+  "changed_lines": 15
+ },
+ {
+  "repo": "flask",
+  "sha": "28d5a4d71824ff5823ae310e3fd014b48b33d583",
+  "parent": "66af0e55ef6631d05c691707da19d0f1c46921ea",
+  "task": "add encoding parameter to open_resource\nco-authored-by: mark <lopkophacked@protonmail.com>",
+  "files": [
+   "src/flask/app.py",
+   "src/flask/blueprints.py",
+   "tests/test_helpers.py"
+  ],
+  "functions": [
+   "src/flask/app.py::Flask.open_instance_resource",
+   "src/flask/app.py::Flask.open_resource",
+   "src/flask/blueprints.py::Blueprint.open_resource",
+   "tests/test_helpers.py::TestHelpers.test_open_resource",
+   "tests/test_helpers.py::TestHelpers.test_open_resource_exceptions"
+  ],
+  "changed_lines": 130
+ },
+ {
+  "repo": "flask",
+  "sha": "d718ecf6d3dfc4656d262154c59672437c1ea075",
+  "parent": "0ce27278d234c13ce00019540ff8e9891542d1f2",
+  "task": "Provide a configuration option to control automatic option responses\nBy default Flask will provide responses to OPTIONS requests that are automatically generated. These responses list the valid methods in the response headers. Whilst this is useful, it can be frowned on by auditors hence an ability to disable it wholesale is useful.",
+  "files": [
+   "src/flask/app.py",
+   "src/flask/sansio/app.py"
+  ],
+  "functions": [
+   "src/flask/app.py::Flask",
+   "src/flask/sansio/app.py::App.add_url_rule"
+  ],
+  "changed_lines": 3
+ },
+ {
+  "repo": "flask",
+  "sha": "c7da8c2aa3a923fc620ad480a8831a8a0f21ab37",
+  "parent": "bb16048ad74dfd07364226d02ab656f5a5cf6730",
+  "task": "Added python type annotation and return type.",
+  "files": [
+   "src/flask/sansio/app.py"
+  ],
+  "functions": [
+   "src/flask/sansio/app.py::App.__init__"
+  ],
+  "changed_lines": 2
+ }
+]

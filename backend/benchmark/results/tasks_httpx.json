@@ -1,0 +1,471 @@
+[
+ {
+  "repo": "httpx",
+  "sha": "ae1b9f66238f75ced3ced5e4485408435de10768",
+  "parent": "ca097c96f97d8d2a5da09b8ca736c7e78a2467f6",
+  "task": "Expose `FunctionAuth` in `__all__` (#3699)",
+  "files": [
+   "httpx/__init__.py",
+   "httpx/_auth.py"
+  ],
+  "functions": [],
+  "changed_lines": 3
+ },
+ {
+  "repo": "httpx",
+  "sha": "336204f0121a9aefdebac5cacd81f912bafe8057",
+  "parent": "6c7af967734bafd011164f2a1653abc87905a62b",
+  "task": "Display proxy protocol scheme on error (#3571)",
+  "files": [
+   "httpx/_transports/default.py"
+  ],
+  "functions": [
+   "httpx/_transports/default.py::AsyncHTTPTransport.__init__"
+  ],
+  "changed_lines": 2
+ },
+ {
+  "repo": "httpx",
+  "sha": "89599a9541af14bcf906fc4ed58ccbdf403802ba",
+  "parent": "8ecb86f0d74ffc52d4663214fae9526bee89358d",
+  "task": "Fix `verify=False`, `cert=...` case. (#3442)",
+  "files": [
+   "httpx/_config.py"
+  ],
+  "functions": [
+   "httpx/_config.py::create_ssl_context"
+  ],
+  "changed_lines": 7
+ },
+ {
+  "repo": "httpx",
+  "sha": "15e21e9ea3cad4f06e22a7e704aabefdf43d2e29",
+  "parent": "80960fa31918d7663c3f4c3ad61661cf0e80628f",
+  "task": "Updating deprecated docstring Client() class (#3426)",
+  "files": [
+   "httpx/_client.py"
+  ],
+  "functions": [
+   "httpx/_client.py::Client"
+  ],
+  "changed_lines": 2
+ },
+ {
+  "repo": "httpx",
+  "sha": "a33c87852b8a0dddc65e5f739af1e0a6fca4b91f",
+  "parent": "ce7e14da27abba6574be9b3ea7cd5990556a9343",
+  "task": "Fix `extensions` type annotation. (#3380)",
+  "files": [
+   "httpx/_models.py",
+   "httpx/_types.py"
+  ],
+  "functions": [
+   "httpx/_models.py::Request.__init__",
+   "httpx/_models.py::Response.__init__"
+  ],
+  "changed_lines": 9
+ },
+ {
+  "repo": "httpx",
+  "sha": "ce7e14da27abba6574be9b3ea7cd5990556a9343",
+  "parent": "47f4a96ffaaaa07dca1614409549b5d7a6e7af49",
+  "task": "Error on verify as str. (#3418)",
+  "files": [
+   "httpx/_config.py"
+  ],
+  "functions": [
+   "httpx/_config.py::create_ssl_context"
+  ],
+  "changed_lines": 8
+ },
+ {
+  "repo": "httpx",
+  "sha": "47f4a96ffaaaa07dca1614409549b5d7a6e7af49",
+  "parent": "189fc4bcbe5f314128775dec66a616ac9a31ad48",
+  "task": "Handle empty zstd responses (#3412)",
+  "files": [
+   "httpx/__version__.py",
+   "httpx/_decoders.py",
+   "tests/test_decoders.py"
+  ],
+  "functions": [
+   "httpx/_decoders.py::ZStandardDecoder.__init__",
+   "httpx/_decoders.py::ZStandardDecoder.decode",
+   "httpx/_decoders.py::ZStandardDecoder.flush"
+  ],
+  "changed_lines": 25
+ },
+ {
+  "repo": "httpx",
+  "sha": "2ea2286db4da3ba6d318e617ac03217225e9f962",
+  "parent": "1805ee0d22f96e2b29f0500dd3076e10020004bf",
+  "task": "Import ssl on demand (#3401)",
+  "files": [
+   "httpx/_config.py"
+  ],
+  "functions": [],
+  "changed_lines": 4
+ },
+ {
+  "repo": "httpx",
+  "sha": "6212e8fa3bf90154b891c7721f6d29737caac861",
+  "parent": "83a85189c79708b732d04e7b906e388fb0fbde94",
+  "task": "Move utility functions from _utils.py to _multipart.py (#3388)",
+  "files": [
+   "httpx/_multipart.py",
+   "httpx/_utils.py"
+  ],
+  "functions": [
+   "httpx/_multipart.py::DataField.render_headers",
+   "httpx/_multipart.py::FileField.__init__",
+   "httpx/_multipart.py::FileField.render_headers",
+   "httpx/_utils.py::format_form_param.replacer",
+   "httpx/_utils.py::guess_content_type"
+  ],
+  "changed_lines": 71
+ },
+ {
+  "repo": "httpx",
+  "sha": "83a85189c79708b732d04e7b906e388fb0fbde94",
+  "parent": "66225539796d819b5114ead2fd5e4d61865ab708",
+  "task": "Move normalize header functions from _utils.py to _models.py (#3382)",
+  "files": [
+   "httpx/_models.py",
+   "httpx/_utils.py"
+  ],
+  "functions": [
+   "httpx/_models.py::Headers.__init__",
+   "httpx/_utils.py::normalize_header_key",
+   "httpx/_utils.py::normalize_header_value"
+  ],
+  "changed_lines": 79
+ },
+ {
+  "repo": "httpx",
+  "sha": "66225539796d819b5114ead2fd5e4d61865ab708",
+  "parent": "12be5c44caa7a34bfe19f82eace5150ddeba2612",
+  "task": "Cleanup `Request` method parameter. (#3378)",
+  "files": [
+   "httpx/_models.py"
+  ],
+  "functions": [
+   "httpx/_models.py::Request.__init__"
+  ],
+  "changed_lines": 8
+ },
+ {
+  "repo": "httpx",
+  "sha": "12be5c44caa7a34bfe19f82eace5150ddeba2612",
+  "parent": "e9cabc8e1deb6548c5c5e2f453e343d39a2a5321",
+  "task": "add socks5h proxy support (#3178)",
+  "files": [
+   "httpx/_config.py",
+   "httpx/_transports/default.py",
+   "tests/client/test_proxies.py"
+  ],
+  "functions": [
+   "httpx/_config.py::Proxy.__init__",
+   "httpx/_transports/default.py::AsyncHTTPTransport.__init__",
+   "httpx/_transports/default.py::HTTPTransport.__init__",
+   "tests/client/test_proxies.py::test_socks_proxy"
+  ],
+  "changed_lines": 29
+ },
+ {
+  "repo": "httpx",
+  "sha": "5dda2aa30692e8529555f57efa7bcd203a7d5ac1",
+  "parent": "544038155382473ce87b17ef2238c96e48dee700",
+  "task": "Just use default `safe=...` characters for `urlescape` (#3376)",
+  "files": [
+   "httpx/_urls.py",
+   "tests/models/test_url.py"
+  ],
+  "functions": [
+   "httpx/_urls.py::QueryParams.__str__",
+   "tests/models/test_url.py::test_param_with_existing_escape_requires_encoding",
+   "tests/models/test_url.py::test_url_query_encoding"
+  ],
+  "changed_lines": 20
+ },
+ {
+  "repo": "httpx",
+  "sha": "ba2e51215e4e619540f2a24282b84ed8a738e6fd",
+  "parent": "d293374b6603816420a2bb8e7f4fe5a5f09cbfcc",
+  "task": "Review urlescape percent-safe set, and use + behavior for form spaces. (#3373)",
+  "files": [
+   "httpx/_urlparse.py",
+   "httpx/_urls.py",
+   "tests/models/test_url.py"
+  ],
+  "functions": [
+   "httpx/_urlparse.py::percent_encoded",
+   "httpx/_urlparse.py::quote",
+   "httpx/_urlparse.py::urlencode",
+   "httpx/_urls.py::QueryParams.__str__",
+   "tests/models/test_url.py::test_param_with_existing_escape_requires_encoding",
+   "tests/models/test_url.py::test_param_with_space",
+   "tests/models/test_url.py::test_url_query_encoding"
+  ],
+  "changed_lines": 75
+ },
+ {
+  "repo": "httpx",
+  "sha": "d293374b6603816420a2bb8e7f4fe5a5f09cbfcc",
+  "parent": "489fef48ba8619c7604376165c7e8007398e1b5d",
+  "task": "Review URL percent escaping sets, from whatwg. (#3371)",
+  "files": [
+   "httpx/_urlparse.py",
+   "tests/models/test_url.py"
+  ],
+  "functions": [
+   "httpx/_urlparse.py::urlparse",
+   "tests/models/test_url.py::test_param_does_not_require_encoding",
+   "tests/models/test_url.py::test_url_copywith_userinfo_subcomponents"
+  ],
+  "changed_lines": 98
+ },
+ {
+  "repo": "httpx",
+  "sha": "3f76571d3429497c4ee4ecf5d8bc034b6f765957",
+  "parent": "6f9b50990dad9645a6f9dc0e1eb90af0a6474c3b",
+  "task": "Concise URL instantiation. (#3364)",
+  "files": [
+   "httpx/_models.py"
+  ],
+  "functions": [
+   "httpx/_models.py::Request.__init__"
+  ],
+  "changed_lines": 4
+ },
+ {
+  "repo": "httpx",
+  "sha": "49d74a2e7f773f88a84dd4af900d7a8543636ae2",
+  "parent": "2e01aa0075327c5c30632207e8b7a1961dda5303",
+  "task": "Clarified error when header value is None (#3312)",
+  "files": [
+   "httpx/_utils.py",
+   "tests/client/test_headers.py"
+  ],
+  "functions": [
+   "httpx/_utils.py::normalize_header_value"
+  ],
+  "changed_lines": 10
+ },
+ {
+  "repo": "httpx",
+  "sha": "609df7ecc0f7cb10a1c998aa9c269bba77337c5f",
+  "parent": "1d6b6634331686c0701c75b6ff4830925269f23d",
+  "task": "Reintroduce `URLTypes`. (#3288)",
+  "files": [
+   "httpx/__version__.py",
+   "httpx/_types.py"
+  ],
+  "functions": [],
+  "changed_lines": 4
+ },
+ {
+  "repo": "httpx",
+  "sha": "7c0cda153d301bde9a011e1dd7157d7e2b20889d",
+  "parent": "beb501fc28cb24ef7cd584159bc6ac55d2244dea",
+  "task": "Improve InvalidURL error message. (#3250)",
+  "files": [
+   "httpx/_urlparse.py",
+   "tests/models/test_url.py"
+  ],
+  "functions": [
+   "httpx/_urlparse.py::urlparse",
+   "tests/models/test_url.py::test_url_non_printing_character_in_component",
+   "tests/models/test_url.py::test_url_non_printing_character_in_url"
+  ],
+  "changed_lines": 27
+ },
+ {
+  "repo": "httpx",
+  "sha": "db9072f998b53ff66d50778bf5edee8e2cc8ede1",
+  "parent": "92e9dfb3997ab07353bbe98f9b5a6e69b7701c70",
+  "task": "Add URL parsing tests from WHATWG (#3188)",
+  "files": [
+   "httpx/_urlparse.py",
+   "tests/models/test_url.py"
+  ],
+  "functions": [
+   "httpx/_urlparse.py::encode_host",
+   "httpx/_urlparse.py::urlparse",
+   "httpx/_urlparse.py::validate_path",
+   "tests/models/test_url.py::test_url_percent_escape_host",
+   "tests/models/test_url.py::test_urlparse_with_invalid_path"
+  ],
+  "changed_lines": 44
+ },
+ {
+  "repo": "httpx",
+  "sha": "92e9dfb3997ab07353bbe98f9b5a6e69b7701c70",
+  "parent": "e186ecc9f82c9a45c031e70f0a153ac54235bd10",
+  "task": "Update asgi.py docstring (#3210)",
+  "files": [
+   "httpx/_transports/asgi.py"
+  ],
+  "functions": [
+   "httpx/_transports/asgi.py::ASGITransport"
+  ],
+  "changed_lines": 11
+ },
+ {
+  "repo": "httpx",
+  "sha": "37593c1952f4972040f6163da67e3777fd3d2e94",
+  "parent": "88a81c5d31a4a8b4bd0a860dedd3bb12dc09ff86",
+  "task": "Fast path returns for normalize_path cases (#3189)",
+  "files": [
+   "httpx/_urlparse.py"
+  ],
+  "functions": [
+   "httpx/_urlparse.py::normalize_path"
+  ],
+  "changed_lines": 11
+ },
+ {
+  "repo": "httpx",
+  "sha": "a7092af2fda78d92daaad7627e4cf0cf5e94b019",
+  "parent": "be56b747350008b7b0456242691919f9086c0f32",
+  "task": "Resolve queryparam quoting (#3187)",
+  "files": [
+   "httpx/_urlparse.py",
+   "tests/models/test_url.py"
+  ],
+  "functions": [
+   "httpx/_urlparse.py::is_safe",
+   "httpx/_urlparse.py::percent_encode",
+   "httpx/_urlparse.py::percent_encoded",
+   "tests/models/test_url.py::test_param_does_not_require_encoding",
+   "tests/models/test_url.py::test_param_requires_encoding",
+   "tests/models/test_url.py::test_param_with_existing_escape_requires_encoding"
+  ],
+  "changed_lines": 87
+ },
+ {
+  "repo": "httpx",
+  "sha": "f3eb3c90fdd19d2e4c5239e19a3588d072ff53fb",
+  "parent": "7e10342c2ad44955582e4fef96470f3e653347d4",
+  "task": "Keep clients in sync (#3120)",
+  "files": [
+   "httpx/_client.py"
+  ],
+  "functions": [
+   "httpx/_client.py::AsyncClient.__init__",
+   "httpx/_client.py::AsyncClient.stream",
+   "httpx/_client.py::Client.get"
+  ],
+  "changed_lines": 9
+ },
+ {
+  "repo": "httpx",
+  "sha": "6045186f7d3a665b965c13dec413e3a346b1a01d",
+  "parent": "6d852d319acd5d97caf14037dff15ede04b37542",
+  "task": "Update /advanced/#<anchor> links -> /advanced/clients/#<anchor> (#3123)",
+  "files": [
+   "httpx/_client.py"
+  ],
+  "functions": [
+   "httpx/_client.py::AsyncClient.request",
+   "httpx/_client.py::AsyncClient.send",
+   "httpx/_client.py::BaseClient.build_request",
+   "httpx/_client.py::Client.request",
+   "httpx/_client.py::Client.send"
+  ],
+  "changed_lines": 10
+ },
+ {
+  "repo": "httpx",
+  "sha": "6d852d319acd5d97caf14037dff15ede04b37542",
+  "parent": "df5345140e09ac6c2de0d9589bcd6f3e31c6aa3f",
+  "task": "Fix client.send() timeout new Request instance (#3116)",
+  "files": [
+   "httpx/_client.py",
+   "tests/test_timeouts.py"
+  ],
+  "functions": [
+   "httpx/_client.py::AsyncClient.send",
+   "httpx/_client.py::Client.send",
+   "tests/test_timeouts.py::test_pool_timeout"
+  ],
+  "changed_lines": 24
+ },
+ {
+  "repo": "httpx",
+  "sha": "4de13707ee0fbc6e3ea5b30c90cf64aae0af7fb2",
+  "parent": "87713d2172053c4ad05efacf3ab7e0a5c15616fc",
+  "task": "Use more permissible types in ASGIApp  (#3109)\n* Use the type.MutableMapping instead of Dict MutableMapping is a slightly more permissible type (allowing the previous Dict type) but matches up to Starlettes tpyes * Update CHANGELOG.md ---------",
+  "files": [
+   "httpx/_transports/asgi.py"
+  ],
+  "functions": [
+   "httpx/_transports/asgi.py::ASGITransport.handle_async_request.send"
+  ],
+  "changed_lines": 8
+ },
+ {
+  "repo": "httpx",
+  "sha": "cabd1c095e52e2f67ab63ec17941d3a539d7c877",
+  "parent": "6f461522a5c58839c31be3c82b7bd47fba77109b",
+  "task": "Deprecate `app=...` in favor of explicit `WSGITransport`/`ASGITransport`. (#3050)\n* Deprecate app=... in favour of explicit WSGITransport/ASGITransport * Linting * Linting * Update WSGITransport and ASGITransport docs * Deprecate app * Drop deprecation tests * Add CHANGELOG * Deprecate 'app=...' shortcut, rather than removing it. * Update CHANGELOG * Fix test_asgi.test_deprecated",
+  "files": [
+   "httpx/_client.py",
+   "tests/test_asgi.py",
+   "tests/test_wsgi.py"
+  ],
+  "functions": [
+   "httpx/_client.py::AsyncClient.__init__",
+   "httpx/_client.py::Client.__init__",
+   "tests/test_asgi.py::test_asgi",
+   "tests/test_asgi.py::test_asgi_disconnect_after_response_complete",
+   "tests/test_asgi.py::test_asgi_exc",
+   "tests/test_asgi.py::test_asgi_exc_after_response",
+   "tests/test_asgi.py::test_asgi_exc_no_raise",
+   "tests/test_asgi.py::test_asgi_headers",
+   "tests/test_asgi.py::test_asgi_raw_path",
+   "tests/test_asgi.py::test_asgi_raw_path_should_not_include_querystring_portion",
+   "tests/test_asgi.py::test_asgi_upload",
+   "tests/test_asgi.py::test_asgi_urlencoded_path",
+   "tests/test_wsgi.py::test_wsgi",
+   "tests/test_wsgi.py::test_wsgi_exc",
+   "tests/test_wsgi.py::test_wsgi_generator",
+   "tests/test_wsgi.py::test_wsgi_generator_empty",
+   "tests/test_wsgi.py::test_wsgi_http_error",
+   "tests/test_wsgi.py::test_wsgi_server_port",
+   "tests/test_wsgi.py::test_wsgi_server_protocol",
+   "tests/test_wsgi.py::test_wsgi_upload",
+   "tests/test_wsgi.py::test_wsgi_upload_with_response_stream"
+  ],
+  "changed_lines": 89
+ },
+ {
+  "repo": "httpx",
+  "sha": "4f6edf36e93fd9f83ff95b065718fd6bd0c4d3c5",
+  "parent": "c7cd6aa5bdcf9f9d63e7dcea33cb78d6920aeed8",
+  "task": "test `parse_header_links` via public api (#3061)\n* test `parse_header_links` via public api * add no-link test * Update tests/test_utils.py ---------",
+  "files": [
+   "httpx/_models.py",
+   "tests/test_utils.py"
+  ],
+  "functions": [
+   "httpx/_models.py::Response.links",
+   "tests/test_utils.py::test_parse_header_links"
+  ],
+  "changed_lines": 23
+ },
+ {
+  "repo": "httpx",
+  "sha": "99cba6ac642b12f0331d069ae324402c54c4c600",
+  "parent": "ca51b4532a4495c38c8abf1a393dbd80099deae3",
+  "task": "Fix RFC 2069 mode digest authentication (#3045)\n* Fix RFC 2069 mode digest authentication * Update CHANGELOG.md",
+  "files": [
+   "httpx/_auth.py",
+   "tests/test_auth.py"
+  ],
+  "functions": [
+   "httpx/_auth.py::DigestAuth._build_auth_header",
+   "tests/test_auth.py::test_digest_auth_setting_cookie_in_request"
+  ],
+  "changed_lines": 172
+ }
+]

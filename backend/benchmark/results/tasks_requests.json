@@ -1,0 +1,428 @@
+[
+ {
+  "repo": "requests",
+  "sha": "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+  "parent": "6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6",
+  "task": "Add hasattr checks for remaining protocol isinstance checks (#7505)",
+  "files": [
+   "src/requests/_types.py",
+   "src/requests/models.py",
+   "tests/test_requests.py"
+  ],
+  "functions": [
+   "src/requests/models.py::PreparedRequest.prepare_body",
+   "src/requests/models.py::RequestEncodingMixin._encode_files",
+   "src/requests/models.py::RequestEncodingMixin._encode_params#5",
+   "tests/test_requests.py::TestRequests"
+  ],
+  "changed_lines": 31
+ },
+ {
+  "repo": "requests",
+  "sha": "6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6",
+  "parent": "661970d171d9c3e12e4c789c4768db647d8c4da0",
+  "task": "Fix `_encode_files` detection for `__getattr__`-based file wrappers (#7502)",
+  "files": [
+   "src/requests/models.py",
+   "tests/test_requests.py"
+  ],
+  "functions": [
+   "src/requests/models.py::RequestEncodingMixin._encode_files",
+   "tests/test_requests.py::TestRequests"
+  ],
+  "changed_lines": 15
+ },
+ {
+  "repo": "requests",
+  "sha": "84d10f0be83e8f6aeca8a05230c52216431c4d0b",
+  "parent": "b7b549b54571d03950b16afd2d01bc6ff0348224",
+  "task": "Move Request.headers back to Mapping (#7441)",
+  "files": [
+   "src/requests/_types.py",
+   "src/requests/models.py"
+  ],
+  "functions": [
+   "src/requests/models.py::Request"
+  ],
+  "changed_lines": 5
+ },
+ {
+  "repo": "requests",
+  "sha": "e511bc72777a94c45d004e010c597925092e1efe",
+  "parent": "5691f596134c2feb121e595c77a0178921fcce61",
+  "task": "Fix mutability issues with headers input types (#7431)",
+  "files": [
+   "src/requests/_types.py",
+   "src/requests/models.py",
+   "src/requests/sessions.py"
+  ],
+  "functions": [
+   "src/requests/_types.py::BaseRequestKwargs",
+   "src/requests/models.py::Request.__init__",
+   "src/requests/sessions.py::Session.request"
+  ],
+  "changed_lines": 12
+ },
+ {
+  "repo": "requests",
+  "sha": "5691f596134c2feb121e595c77a0178921fcce61",
+  "parent": "2144213c307691710c9d665700860fc4993c3035",
+  "task": "Update JsonType containers to read-based collections (#7436)",
+  "files": [
+   "src/requests/_types.py"
+  ],
+  "functions": [],
+  "changed_lines": 10
+ },
+ {
+  "repo": "requests",
+  "sha": "2144213c307691710c9d665700860fc4993c3035",
+  "parent": "6404f345e562d962abe6700a1c357ec1e7e18232",
+  "task": "Constrain Response.reason to str (#7437)",
+  "files": [
+   "src/requests/models.py"
+  ],
+  "functions": [
+   "src/requests/models.py::Response.__init__"
+  ],
+  "changed_lines": 4
+ },
+ {
+  "repo": "requests",
+  "sha": "6404f345e562d962abe6700a1c357ec1e7e18232",
+  "parent": "0b401c76b6e80a4eecf3c690085b2553f6e261ca",
+  "task": "Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433)\n---------",
+  "files": [
+   "src/requests/models.py",
+   "tests/test_requests.py"
+  ],
+  "functions": [
+   "src/requests/models.py::PreparedRequest.prepare_body",
+   "tests/test_requests.py::TestRequests"
+  ],
+  "changed_lines": 21
+ },
+ {
+  "repo": "requests",
+  "sha": "86b378d3f60f828daa13ca50aa82e287ff7b66b4",
+  "parent": "a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f",
+  "task": "Align Session.get parameters with requests.get (#7429)",
+  "files": [
+   "src/requests/sessions.py"
+  ],
+  "functions": [
+   "src/requests/sessions.py::Session.get"
+  ],
+  "changed_lines": 11
+ },
+ {
+  "repo": "requests",
+  "sha": "a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f",
+  "parent": "3816cfa1abd42dca21b9e837f26c59b246016aaf",
+  "task": "Port bpo-39057 to Requests (#7427)",
+  "files": [
+   "src/requests/utils.py",
+   "tests/test_utils.py"
+  ],
+  "functions": [
+   "src/requests/utils.py::should_bypass_proxies"
+  ],
+  "changed_lines": 29
+ },
+ {
+  "repo": "requests",
+  "sha": "3816cfa1abd42dca21b9e837f26c59b246016aaf",
+  "parent": "b684dcb9bbf3aa557d1238e72062c4a29737dd1c",
+  "task": "Parameterize SupportsItems to handle Mapping key invariance (#7426)",
+  "files": [
+   "src/requests/_types.py",
+   "src/requests/utils.py"
+  ],
+  "functions": [
+   "src/requests/_types.py::SupportsItems.items",
+   "src/requests/utils.py::dict_to_sequence",
+   "src/requests/utils.py::to_key_val_list#2",
+   "src/requests/utils.py::to_key_val_list#3"
+  ],
+  "changed_lines": 16
+ },
+ {
+  "repo": "requests",
+  "sha": "b684dcb9bbf3aa557d1238e72062c4a29737dd1c",
+  "parent": "dc9dbdfb3434c6e58d48fd102f93e5342308817e",
+  "task": "sessions: fix hooks type (#7425)",
+  "files": [
+   "src/requests/_types.py",
+   "src/requests/sessions.py"
+  ],
+  "functions": [
+   "src/requests/_types.py::BaseRequestKwargs",
+   "src/requests/sessions.py::Session.request"
+  ],
+  "changed_lines": 4
+ },
+ {
+  "repo": "requests",
+  "sha": "fd628095d7b9ddbf3e987d8a4bf0e6062768916f",
+  "parent": "e8d2c015eecda8273612dd4562425e00cd164ba5",
+  "task": "Preserve leading slashes in request path_url (#7315)\n---------",
+  "files": [
+   "src/requests/adapters.py",
+   "tests/test_adapters.py"
+  ],
+  "functions": [
+   "src/requests/adapters.py::HTTPAdapter.request_url",
+   "tests/test_adapters.py::test_request_url_trims_leading_path_separators"
+  ],
+  "changed_lines": 6
+ },
+ {
+  "repo": "requests",
+  "sha": "27e0981962d355b9532256f4dcb3d42f64b04d9c",
+  "parent": "6ec76b4a36fba4a32fb72f5f9ba04e632635e477",
+  "task": "Fix remaining typos (#7395)",
+  "files": [
+   "src/requests/adapters.py",
+   "tests/test_requests.py"
+  ],
+  "functions": [
+   "src/requests/adapters.py::HTTPAdapter.build_connection_pool_key_attributes",
+   "tests/test_requests.py::TestRequests"
+  ],
+  "changed_lines": 4
+ },
+ {
+  "repo": "requests",
+  "sha": "d2f6bdecc835475c3cfbb83565ea879d7b2712ca",
+  "parent": "a044b020dea43230585126901684a0f30ec635a8",
+  "task": "Clarify decode_unicode behaviour in iter_{content,lines} docstrings (#7365)",
+  "files": [
+   "src/requests/models.py"
+  ],
+  "functions": [
+   "src/requests/models.py::Response.iter_content",
+   "src/requests/models.py::Response.iter_lines"
+  ],
+  "changed_lines": 9
+ },
+ {
+  "repo": "requests",
+  "sha": "a044b020dea43230585126901684a0f30ec635a8",
+  "parent": "16df2a09173b17a82d607c31a6826b7c5dd0fc57",
+  "task": "Move DigestAuth hash algorithms to use usedforsecurity=False (#7310)",
+  "files": [
+   "src/requests/auth.py"
+  ],
+  "functions": [
+   "src/requests/auth.py::HTTPDigestAuth.build_digest_header.md5_utf8",
+   "src/requests/auth.py::HTTPDigestAuth.build_digest_header.sha256_utf8",
+   "src/requests/auth.py::HTTPDigestAuth.build_digest_header.sha512_utf8",
+   "src/requests/auth.py::HTTPDigestAuth.build_digest_header.sha_utf8"
+  ],
+  "changed_lines": 10
+ },
+ {
+  "repo": "requests",
+  "sha": "ef439eb779c1eba7cbdeeeb302b11e1e061b4b7d",
+  "parent": "cbce031327be4f1b4b5fd041ff4dcaa8efa2ce53",
+  "task": "Prevent Response self-reference in redirect history (#7328)",
+  "files": [
+   "src/requests/sessions.py",
+   "tests/test_requests.py"
+  ],
+  "functions": [
+   "src/requests/sessions.py::SessionRedirectMixin.resolve_redirects",
+   "tests/test_requests.py::TestRequests"
+  ],
+  "changed_lines": 11
+ },
+ {
+  "repo": "requests",
+  "sha": "f0198e6dfc431a2293dc16e1b1e8fcddc910a7f3",
+  "parent": "bc7dd0fc4d56e808bcdd85ac2d797b3107c89259",
+  "task": "Fix malformed value parsing for Content-Type (#7309)",
+  "files": [
+   "src/requests/utils.py",
+   "tests/test_utils.py"
+  ],
+  "functions": [
+   "src/requests/utils.py::_parse_content_type_header"
+  ],
+  "changed_lines": 23
+ },
+ {
+  "repo": "requests",
+  "sha": "bc7dd0fc4d56e808bcdd85ac2d797b3107c89259",
+  "parent": "4443b1a847b190010c2972a658924b98b5db6360",
+  "task": "Fix cosmetic header validity parsing regex (#7308)",
+  "files": [
+   "src/requests/_internal_utils.py",
+   "tests/test_requests.py"
+  ],
+  "functions": [
+   "tests/test_requests.py::TestRequests"
+  ],
+  "changed_lines": 13
+ },
+ {
+  "repo": "requests",
+  "sha": "e331a288f369973f5de0ec8901c94cae4fa87286",
+  "parent": "753fd08c5eacce0aa0df73fe47e49525c67e0a29",
+  "task": "Remove unused extraction call (#7292)",
+  "files": [
+   "src/requests/adapters.py",
+   "src/requests/utils.py"
+  ],
+  "functions": [
+   "src/requests/adapters.py::HTTPAdapter.cert_verify"
+  ],
+  "changed_lines": 4
+ },
+ {
+  "repo": "requests",
+  "sha": "5f338446f9eabd956e7e132668f330d9de4fc368",
+  "parent": "47914226c2968802f2cdee3f6f0f6e06e4472f64",
+  "task": "Update docstring for Session.verify to include string support (#6859) (#6865)\n---------",
+  "files": [
+   "src/requests/sessions.py"
+  ],
+  "functions": [
+   "src/requests/sessions.py::Session.__init__"
+  ],
+  "changed_lines": 2
+ },
+ {
+  "repo": "requests",
+  "sha": "47914226c2968802f2cdee3f6f0f6e06e4472f64",
+  "parent": "1b40fdd004bfc8ba5301bcf8a6908264e9b6b877",
+  "task": "Fix empty netrc entry usage (#7205)",
+  "files": [
+   "src/requests/utils.py",
+   "tests/test_utils.py"
+  ],
+  "functions": [
+   "src/requests/utils.py::get_netrc_auth"
+  ],
+  "changed_lines": 12
+ },
+ {
+  "repo": "requests",
+  "sha": "90fee0876aea97c639b3bf698d83a12876d2f160",
+  "parent": "8ff173b186f135670879db9fbe1e68a6b5209c89",
+  "task": "Revert caching a default SSLContext (#6767)",
+  "files": [
+   "src/requests/adapters.py"
+  ],
+  "functions": [
+   "src/requests/adapters.py::HTTPAdapter.cert_verify",
+   "src/requests/adapters.py::_urllib3_request_context"
+  ],
+  "changed_lines": 55
+ },
+ {
+  "repo": "requests",
+  "sha": "5b4b64c3467fd7a3c03f91ee641aaa348b6bed3b",
+  "parent": "7bc45877a86192af77645e156eb3744f95b47dae",
+  "task": "Add more tests to prevent regression of CVE 2024 47081\nRemove workaround not needed since py38 for os.path.expanduser.",
+  "files": [
+   "src/requests/utils.py",
+   "tests/test_utils.py"
+  ],
+  "functions": [
+   "src/requests/utils.py::get_netrc_auth"
+  ],
+  "changed_lines": 28
+ },
+ {
+  "repo": "requests",
+  "sha": "96ba401c1296ab1dda74a2365ef36d88f7d144ef",
+  "parent": "7341690e842a23cf18ded0abd9229765fa88c4e2",
+  "task": "Only use hostname to do netrc lookup instead of netloc",
+  "files": [
+   "src/requests/utils.py"
+  ],
+  "functions": [
+   "src/requests/utils.py::get_netrc_auth"
+  ],
+  "changed_lines": 8
+ },
+ {
+  "repo": "requests",
+  "sha": "a2fd25ff34b66ef71b54dfc90e09a4e4152357f6",
+  "parent": "d96f9982a276c73ab078b255c94397cf4d7f6cc2",
+  "task": "Update models.py",
+  "files": [
+   "src/requests/models.py"
+  ],
+  "functions": [
+   "src/requests/models.py::Response.json"
+  ],
+  "changed_lines": 3
+ },
+ {
+  "repo": "requests",
+  "sha": "d96f9982a276c73ab078b255c94397cf4d7f6cc2",
+  "parent": "b25f2b5ec2a113d4b3a1e6311f617a015f4155f3",
+  "task": "Update src/requests/models.py",
+  "files": [
+   "src/requests/models.py"
+  ],
+  "functions": [
+   "src/requests/models.py::Response.json"
+  ],
+  "changed_lines": 4
+ },
+ {
+  "repo": "requests",
+  "sha": "e18879932287c2bf4bcee4ddf6ccb8a69b6fc656",
+  "parent": "145b5399486b56e00250204f033441f3fdf2f3c9",
+  "task": "Don't create default SSLContext if ssl module isn't present (#6724)",
+  "files": [
+   "src/requests/adapters.py"
+  ],
+  "functions": [
+   "src/requests/adapters.py::_urllib3_request_context"
+  ],
+  "changed_lines": 24
+ },
+ {
+  "repo": "requests",
+  "sha": "b1d73ddb509a3a2d3e10744e85f9cdebdbde90f0",
+  "parent": "6badbac6e0d6b5a53872f26401761ad37a9002b8",
+  "task": "Don't use default SSLContext with custom poolmanager kwargs",
+  "files": [
+   "src/requests/adapters.py"
+  ],
+  "functions": [
+   "src/requests/adapters.py::HTTPAdapter.build_connection_pool_key_attributes",
+   "src/requests/adapters.py::_urllib3_request_context"
+  ],
+  "changed_lines": 8
+ },
+ {
+  "repo": "requests",
+  "sha": "a62a2d35d918baa8e793f7aa4fb41527644dfca5",
+  "parent": "88dce9d854797c05d0ff296b70e0430535ef8aaf",
+  "task": "Allow for overriding of specific pool key params\nThis re-enables the use case of providing a custom SSLContext via a Transport Adapter as broken in #6655 and reported in #6715",
+  "files": [
+   "src/requests/adapters.py"
+  ],
+  "functions": [
+   "src/requests/adapters.py::HTTPAdapter.get_connection_with_tls_context"
+  ],
+  "changed_lines": 78
+ },
+ {
+  "repo": "requests",
+  "sha": "92075b330a30b9883f466a43d3f7566ab849f91b",
+  "parent": "aa1461b68aa73e2f6ec0e78c8853b635c76fd099",
+  "task": "Add deprecation warning",
+  "files": [
+   "src/requests/adapters.py"
+  ],
+  "functions": [
+   "src/requests/adapters.py::HTTPAdapter.get_connection"
+  ],
+  "changed_lines": 10
+ }
+]

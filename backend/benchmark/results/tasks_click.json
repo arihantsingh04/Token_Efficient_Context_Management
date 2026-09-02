@@ -1,0 +1,494 @@
+[
+ {
+  "repo": "click",
+  "sha": "a1d87858abd77fa8e3ffc204670ccd75b96c4781",
+  "parent": "2103e157683c5e4cadc8ee1838df526a54bde9a4",
+  "task": "Add support of `pathlib.Path` to `edit`",
+  "files": [
+   "src/click/_termui_impl.py",
+   "src/click/termui.py",
+   "tests/test_termui.py"
+  ],
+  "functions": [
+   "src/click/_termui_impl.py::Editor.edit_files",
+   "src/click/termui.py::edit#3",
+   "src/click/termui.py::edit#4"
+  ],
+  "changed_lines": 46
+ },
+ {
+  "repo": "click",
+  "sha": "a6256bfb5971d5e58585fe7b6c656134e1ade5a4",
+  "parent": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+  "task": "Forwards all user's parameters set in `PAGER`\nImprove detection of raw mode by parsing the option tokens Fix detection of `less.exe` on Windows",
+  "files": [
+   "src/click/_termui_impl.py",
+   "tests/test_termui.py"
+  ],
+  "functions": [
+   "src/click/_termui_impl.py::_pager_contextmanager",
+   "src/click/_termui_impl.py::_pipepager",
+   "src/click/_termui_impl.py::_tempfilepager",
+   "tests/test_termui.py::_force_tempfile_pager"
+  ],
+  "changed_lines": 233
+ },
+ {
+  "repo": "click",
+  "sha": "9835b0f7612d1b1ea180a975fd6d24cf16791ba8",
+  "parent": "f36d58bbd7f188178de2d4fe1d0292c510375ca7",
+  "task": "Resolve the pager command once, in `_pager_contextmanager`\nFollow up on #3767",
+  "files": [
+   "src/click/_termui_impl.py"
+  ],
+  "functions": [
+   "src/click/_termui_impl.py::_nullpager",
+   "src/click/_termui_impl.py::_pager_contextmanager",
+   "src/click/_termui_impl.py::_pipepager",
+   "src/click/_termui_impl.py::_tempfilepager",
+   "src/click/_termui_impl.py::get_pager_file"
+  ],
+  "changed_lines": 151
+ },
+ {
+  "repo": "click",
+  "sha": "1f9cd54f686eb343cec714230ad825ce972739ab",
+  "parent": "150d1071d69c5cdad7de78590013ffe56cf9e3bb",
+  "task": "Close the pager temp file before unlinking it",
+  "files": [
+   "src/click/_termui_impl.py",
+   "tests/test_termui.py"
+  ],
+  "functions": [
+   "src/click/_termui_impl.py::_tempfilepager",
+   "tests/test_termui.py::_force_tempfile_pager"
+  ],
+  "changed_lines": 67
+ },
+ {
+  "repo": "click",
+  "sha": "f316d5cb3aa89b57c14aee54da6ac9062ac5bec4",
+  "parent": "8b44edfff7d9a6c895fa804148c16b3a0bc9efb5",
+  "task": "Land the progress bar on its final position",
+  "files": [
+   "src/click/_termui_impl.py",
+   "tests/test_termui.py"
+  ],
+  "functions": [
+   "src/click/_termui_impl.py::ProgressBar.render_finish"
+  ],
+  "changed_lines": 39
+ },
+ {
+  "repo": "click",
+  "sha": "a2ac5839f29f61cf7f3f229c67b97d07988e479b",
+  "parent": "9c4dfdaebe0e6b2aabc566eb81f6f10eb5cd6ea1",
+  "task": "Open the pager temp file in text mode",
+  "files": [
+   "src/click/_termui_impl.py",
+   "tests/test_termui.py"
+  ],
+  "functions": [
+   "src/click/_termui_impl.py::_tempfilepager"
+  ],
+  "changed_lines": 73
+ },
+ {
+  "repo": "click",
+  "sha": "047adef258fc25566163ffc3efd14effc0ef7352",
+  "parent": "00e592cea702e0b2caa0dee42489fdb1c22cd845",
+  "task": "Preserve declaration order of help option names",
+  "files": [
+   "src/click/core.py",
+   "tests/test_commands.py"
+  ],
+  "functions": [
+   "src/click/core.py::Command.get_help_option_names"
+  ],
+  "changed_lines": 65
+ },
+ {
+  "repo": "click",
+  "sha": "0585f456baa6eeb2edbaab7c85fa796a004aef86",
+  "parent": "cfa01eeb7894a408af70b29d28c0b24f8680f9fb",
+  "task": "`click.prompt` typing clarifications / improvements",
+  "files": [
+   "src/click/termui.py",
+   "src/click/types.py",
+   "tests/test_imports.py"
+  ],
+  "functions": [
+   "src/click/termui.py::_build_prompt",
+   "src/click/termui.py::_format_default",
+   "src/click/termui.py::prompt",
+   "src/click/types.py::ParamType.__call__",
+   "src/click/types.py::ParamType.convert"
+  ],
+  "changed_lines": 116
+ },
+ {
+  "repo": "click",
+  "sha": "051725fa7e0c69effc9107066d8791c5b99242c3",
+  "parent": "7a0a3447f6ddd2c15438c5d098e289323f9f9556",
+  "task": "Add tests to deprecations. Better deprecate streams.",
+  "files": [
+   "src/click/__init__.py",
+   "src/click/utils.py",
+   "tests/test_testing.py"
+  ],
+  "functions": [
+   "src/click/__init__.py::__getattr__",
+   "src/click/utils.py::_LazyFile",
+   "src/click/utils.py::__getattr__",
+   "src/click/utils.py::_safecall",
+   "src/click/utils.py::get_binary_stream",
+   "src/click/utils.py::get_text_stream",
+   "tests/test_testing.py::test_echo_stdin_stream.test",
+   "tests/test_testing.py::test_runner.test",
+   "tests/test_testing.py::test_runner_with_stream.test"
+  ],
+  "changed_lines": 45
+ },
+ {
+  "repo": "click",
+  "sha": "9f9b149ea30287b4977b800a024ee68144b8c869",
+  "parent": "16fc00e2f4a2717a521084f193709a6058afc693",
+  "task": "Add `@custom_version_option`, freeze `@version_option`\nRefs: https://github.com/pallets/click/discussions/3527",
+  "files": [
+   "src/click/__init__.py",
+   "src/click/decorators.py",
+   "tests/test_basic.py"
+  ],
+  "functions": [
+   "src/click/decorators.py::version_option",
+   "tests/test_basic.py::test_version_option_unknown_package_errors"
+  ],
+  "changed_lines": 76
+ },
+ {
+  "repo": "click",
+  "sha": "93ba0075f4881b858b61f89a753c7c10e330027e",
+  "parent": "240603f240a9ff179d834fede836060d897c6980",
+  "task": "Strip ANSI from `confirm()` and `prompt()` when the stream don't support them",
+  "files": [
+   "src/click/termui.py",
+   "tests/test_termui.py"
+  ],
+  "functions": [
+   "src/click/termui.py::_readline_prompt"
+  ],
+  "changed_lines": 64
+ },
+ {
+  "repo": "click",
+  "sha": "6f85d26dcd50c1745e81040ed4f2b61f8bf293cf",
+  "parent": "df2e5ed8c4e89f51ff4eddb9600d913083613e62",
+  "task": "Do not trigger a `BytesWarning` under `python -bb`",
+  "files": [
+   "src/click/types.py",
+   "tests/test_types.py"
+  ],
+  "functions": [
+   "src/click/types.py::Path.convert"
+  ],
+  "changed_lines": 28
+ },
+ {
+  "repo": "click",
+  "sha": "27b3ee2633f80aeb04d6e15c2fb3c91542efa32b",
+  "parent": "679a7a0eccbdded7a6e85680bdaaf08003765e01",
+  "task": "Add built-in PowerShell shell completion support",
+  "files": [
+   "src/click/shell_completion.py",
+   "tests/test_shell_completion.py"
+  ],
+  "functions": [
+   "tests/test_shell_completion.py::test_fish_format_completion_escapes_help"
+  ],
+  "changed_lines": 126
+ },
+ {
+  "repo": "click",
+  "sha": "c4a6b57bb8a79556ceb6a91b1e756bbaf896ffae",
+  "parent": "748a34d01e0f4f2e5f75e293c1dd8480b16c2068",
+  "task": "type-hint out varibale",
+  "files": [
+   "src/click/shell_completion.py"
+  ],
+  "functions": [
+   "src/click/shell_completion.py::split_arg_string"
+  ],
+  "changed_lines": 2
+ },
+ {
+  "repo": "click",
+  "sha": "748a34d01e0f4f2e5f75e293c1dd8480b16c2068",
+  "parent": "8a1b1a33d739be05b7e91251e3c0dde77c5e152f",
+  "task": "optimize split_arg_string with extend(...) instead of a for loop system.",
+  "files": [
+   "src/click/shell_completion.py"
+  ],
+  "functions": [
+   "src/click/shell_completion.py::split_arg_string"
+  ],
+  "changed_lines": 3
+ },
+ {
+  "repo": "click",
+  "sha": "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+  "parent": "916883afad450c0c9bbc4212817900949131adbd",
+  "task": "Fix `package_name` resolution when top-level module differs from distribution name\nRefs: #1884 #2331 #3125",
+  "files": [
+   "src/click/decorators.py",
+   "tests/test_basic.py"
+  ],
+  "functions": [
+   "src/click/decorators.py::version_option.callback",
+   "tests/test_basic.py::test_help_invalid_default"
+  ],
+  "changed_lines": 115
+ },
+ {
+  "repo": "click",
+  "sha": "762c97eef7c1b3779678992f26a553a2a8c80793",
+  "parent": "8929d392781c8113bc569f388c15c47b94f86581",
+  "task": "Fix double-bracketing of choices in synopsis",
+  "files": [
+   "src/click/core.py",
+   "tests/test_basic.py"
+  ],
+  "functions": [
+   "src/click/core.py::Argument.make_metavar"
+  ],
+  "changed_lines": 47
+ },
+ {
+  "repo": "click",
+  "sha": "051bb0f30b545cf7426deef819811815297c2798",
+  "parent": "cd9bdd96a9dcc8e4ecabd45b5c244dbc70034484",
+  "task": "Do not let the GC close a borrowed `stdout`\nComplete the \"I/O operation on closed file\" fix from #3482, and definitely addresses #3449.",
+  "files": [
+   "src/click/_termui_impl.py",
+   "src/click/utils.py",
+   "tests/test_termui.py"
+  ],
+  "functions": [
+   "src/click/_termui_impl.py::_SkipClose.__getattr__",
+   "src/click/_termui_impl.py::_SkipClose.__init__",
+   "src/click/_termui_impl.py::_SkipClose.buffer",
+   "src/click/_termui_impl.py::_SkipClose.close",
+   "src/click/_termui_impl.py::_nullpager",
+   "src/click/_termui_impl.py::_pipepager",
+   "src/click/_termui_impl.py::_tempfilepager",
+   "src/click/_termui_impl.py::get_pager_file",
+   "src/click/utils.py::KeepOpenFile"
+  ],
+  "changed_lines": 135
+ },
+ {
+  "repo": "click",
+  "sha": "399919f740bfd26cb30d544877fafd03cfcd9091",
+  "parent": "ffcc7494c991c9197902fdf4995e11b2da3e9762",
+  "task": "Support incremental output in the pager",
+  "files": [
+   "src/click/termui.py",
+   "tests/test_termui.py"
+  ],
+  "functions": [
+   "src/click/termui.py::echo_via_pager"
+  ],
+  "changed_lines": 42
+ },
+ {
+  "repo": "click",
+  "sha": "684b3f5b5150761ec1c930bef300eb6169f483d8",
+  "parent": "1a994adbb114d402275a614942e2f838a654e648",
+  "task": "Add help parameter to arguments",
+  "files": [
+   "src/click/core.py",
+   "tests/test_arguments.py",
+   "tests/test_info_dict.py"
+  ],
+  "functions": [
+   "src/click/core.py::Argument.__init__",
+   "src/click/core.py::Command.format_help",
+   "src/click/core.py::Command.format_options",
+   "tests/test_info_dict.py::test_paramtype_no_name"
+  ],
+  "changed_lines": 172
+ },
+ {
+  "repo": "click",
+  "sha": "665736bc85a19a7a2357c071394b4a545617faa3",
+  "parent": "8240d25bdbb8c081b745199620b8f2fe03b10579",
+  "task": "Mark commands as optional in the synopsis",
+  "files": [
+   "src/click/core.py",
+   "tests/test_arguments.py",
+   "tests/test_commands.py"
+  ],
+  "functions": [
+   "src/click/core.py::Group.__init__"
+  ],
+  "changed_lines": 62
+ },
+ {
+  "repo": "click",
+  "sha": "88b8e313f7ec09ddd16f33bded0b4c39d7935f58",
+  "parent": "1050d955ea5a219c72467ad832934ea80682b5fb",
+  "task": "platform-dependent `testing.CaptureMode` type alias",
+  "files": [
+   "src/click/testing.py"
+  ],
+  "functions": [],
+  "changed_lines": 5
+ },
+ {
+  "repo": "click",
+  "sha": "7eb57cff7cd292fbd526eaf861c8f945ddeb07a3",
+  "parent": "1050d955ea5a219c72467ad832934ea80682b5fb",
+  "task": "Fix pager test race by raising before yield\nRefs: #3470 #2899",
+  "files": [
+   "src/click/_compat.py",
+   "tests/test_stream_lifecycle.py",
+   "tests/test_utils.py"
+  ],
+  "functions": [
+   "tests/test_utils.py::_test_gen_func_fails"
+  ],
+  "changed_lines": 84
+ },
+ {
+  "repo": "click",
+  "sha": "9207bdc073181b0699938a7d7b4d0b7dde23fe4f",
+  "parent": "648d7c403829013ade629d63ddbfe808f6b2b770",
+  "task": "Add type annotations for instance attributes in `exceptions`",
+  "files": [
+   "src/click/exceptions.py"
+  ],
+  "functions": [
+   "src/click/exceptions.py::BadOptionUsage",
+   "src/click/exceptions.py::BadParameter",
+   "src/click/exceptions.py::ClickException.__init__",
+   "src/click/exceptions.py::Exit.__init__",
+   "src/click/exceptions.py::FileError.__init__",
+   "src/click/exceptions.py::MissingParameter",
+   "src/click/exceptions.py::NoArgsIsHelpError.__init__",
+   "src/click/exceptions.py::NoSuchCommand.__init__",
+   "src/click/exceptions.py::NoSuchOption.__init__",
+   "src/click/exceptions.py::UsageError.__init__"
+  ],
+  "changed_lines": 53
+ },
+ {
+  "repo": "click",
+  "sha": "ea76281c3f5ad062e9f24eb5deaa961ac6a5c0e7",
+  "parent": "648d7c403829013ade629d63ddbfe808f6b2b770",
+  "task": "Add type annotations for instance attributes in `shell_completion`",
+  "files": [
+   "src/click/shell_completion.py"
+  ],
+  "functions": [
+   "src/click/shell_completion.py::BashComplete",
+   "src/click/shell_completion.py::FishComplete",
+   "src/click/shell_completion.py::ShellComplete",
+   "src/click/shell_completion.py::ZshComplete"
+  ],
+  "changed_lines": 17
+ },
+ {
+  "repo": "click",
+  "sha": "bb0cd175d574a06fb4a5a7276ebe9570bb5c083d",
+  "parent": "648d7c403829013ade629d63ddbfe808f6b2b770",
+  "task": "Static typing improvements in `click.shell_completion`",
+  "files": [
+   "src/click/shell_completion.py"
+  ],
+  "functions": [
+   "src/click/shell_completion.py::BashComplete.format_completion",
+   "src/click/shell_completion.py::CompletionItem.__init__",
+   "src/click/shell_completion.py::FishComplete.format_completion",
+   "src/click/shell_completion.py::ShellComplete.format_completion",
+   "src/click/shell_completion.py::ShellComplete.get_completions",
+   "src/click/shell_completion.py::ShellComplete.source_vars",
+   "src/click/shell_completion.py::ZshComplete.format_completion",
+   "src/click/shell_completion.py::add_completion_class",
+   "src/click/shell_completion.py::shell_complete"
+  ],
+  "changed_lines": 56
+ },
+ {
+  "repo": "click",
+  "sha": "d5da63588cdef9bf16596d40ea39d1e69954e4f5",
+  "parent": "648d7c403829013ade629d63ddbfe808f6b2b770",
+  "task": "Add type annotations for instance attributes in `click.core`",
+  "files": [
+   "src/click/core.py"
+  ],
+  "functions": [
+   "src/click/core.py::Command.__init__",
+   "src/click/core.py::CommandCollection.__init__",
+   "src/click/core.py::Context.__enter__",
+   "src/click/core.py::Context.__init__",
+   "src/click/core.py::Context.scope",
+   "src/click/core.py::Group.__init__",
+   "src/click/core.py::Option.__init__",
+   "src/click/core.py::Parameter.__init__",
+   "src/click/core.py::_check_iter",
+   "src/click/core.py::augment_usage_errors"
+  ],
+  "changed_lines": 164
+ },
+ {
+  "repo": "click",
+  "sha": "e39679ab8d0cf0a8ce203a881c5ae7f44fadaebc",
+  "parent": "648d7c403829013ade629d63ddbfe808f6b2b770",
+  "task": "Add type annotations for instance attributes in `testing`",
+  "files": [
+   "src/click/testing.py"
+  ],
+  "functions": [
+   "src/click/testing.py::BytesIOCopy",
+   "src/click/testing.py::CliRunner.__init__",
+   "src/click/testing.py::CliRunner.isolated_filesystem",
+   "src/click/testing.py::CliRunner.isolation",
+   "src/click/testing.py::EchoingStdin",
+   "src/click/testing.py::Result.__init__",
+   "src/click/testing.py::StreamMixer.__init__",
+   "src/click/testing.py::_FDCapture.__init__",
+   "src/click/testing.py::_NamedTextIOWrapper.__init__",
+   "src/click/testing.py::_pause_echo"
+  ],
+  "changed_lines": 63
+ },
+ {
+  "repo": "click",
+  "sha": "9a2d169fcf5c3cce7b0cd5971ca2786e1f72c210",
+  "parent": "77bd81f3f0c9d7fc8e1ca83f641c41489c508991",
+  "task": "fix generic typed dict `TypeError` on Python 3.10",
+  "files": [
+   "src/click/types.py"
+  ],
+  "functions": [
+   "src/click/types.py::ChoiceInfoDict",
+   "src/click/types.py::FuncParamTypeInfoDict",
+   "src/click/types.py::NumberRangeInfoDict"
+  ],
+  "changed_lines": 51
+ },
+ {
+  "repo": "click",
+  "sha": "b7e5fd4cc7de70280eccd39f2bb956df617e5519",
+  "parent": "5b1aba82745cbde04c75e0bab995e5ddf0804196",
+  "task": "Fix broken fish completion and multiline help string\nFix regression introduced in 8.4.0 by #3126 and properly fix #3043 and #3502",
+  "files": [
+   "src/click/shell_completion.py",
+   "tests/test_shell_completion.py"
+  ],
+  "functions": [
+   "src/click/shell_completion.py::FishComplete.format_completion",
+   "tests/test_shell_completion.py::test_fish_multiline_help_complete"
+  ],
+  "changed_lines": 79
+ }
+]
