@@ -168,10 +168,6 @@ Agent runs spend real API credit; `run_agent.py` reads `MAX_BUDGET_USD`, `TOTAL_
 - Ranking weights are hand-set. A learned ranker over the 120 labelled tasks is the next step.
 - First index of a 2k-symbol repository takes about ten minutes on a CPU. Every re-index afterwards takes seconds.
 
-## Paper
-
-"Token-Efficient Repository Chat Using Dependency-Aware Context Selection", B.Tech major project, ABES Engineering College. LaTeX source in [docs/paper/paper.tex](docs/paper/paper.tex); evaluation write-up in [docs/paper_results_addendum.md](docs/paper_results_addendum.md).
-
 ## License
 
-Choose a license before publishing (MIT is the usual choice for tools like this) and add it as `LICENSE` in the repository root.
+This project is licensed under the MIT License.
