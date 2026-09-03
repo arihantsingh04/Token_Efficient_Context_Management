@@ -99,6 +99,18 @@ def main():
         cb, cw = b.get("cost_usd") or 0, w.get("cost_usd") or 0
         if cb and cw:
             print(f"\ncost change with plan: {100 * (cw / cb - 1):+.0f}%   input-token change: {100 * (tin(w) / max(tin(b), 1) - 1):+.0f}%")
+        # the paper's own run of this task, if we have one, so live and published numbers sit side by side
+        ref = os.path.join(HERE, "results", "agent_runs_small.json")
+        if os.path.exists(ref):
+            runs_ref = json.load(open(ref, encoding="utf-8"))
+            same = [r for r in runs_ref if r.get("model") == MODEL and r.get("task", "").lower() == task.strip().lower()]
+            rb = next((r for r in same if r["condition"] == "baseline"), None)
+            rw = next((r for r in same if r["condition"] == "inject"), None)
+            if rb and rw:
+                print(f"paper (same task, same model): baseline ${rb['cost_usd']:.3f} / with plan ${rw['cost_usd']:.3f} "
+                      f"({100 * (rw['cost_usd'] / rb['cost_usd'] - 1):+.0f}%), input {tin(rb):,} / {tin(rw):,}, "
+                      f"turns {rb['num_turns']} / {rw['num_turns']}")
+                print("cost and turn direction should agree; exact tokens vary run to run because the agent is not deterministic.")
         out = os.path.join(HERE, "results", "demo_last.json")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w", encoding="utf-8") as f:
