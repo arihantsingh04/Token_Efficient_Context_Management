@@ -68,3 +68,19 @@ code + line range and *why*, impacted callers/importers, related signatures, and
 - Python repositories only for now.
 - First start downloads `microsoft/unixcoder-base` (~500 MB) once; indexes are cached in `~/.repo_chat/`.
 - Commit `.repo-context/` if you want teammates' agents to benefit without re-indexing; otherwise add it to `.gitignore`.
+
+## Automatic plan injection (recommended)
+
+The measured saving came from having the plan *in the prompt*, not from offering it as a tool. A Claude Code
+`UserPromptSubmit` hook does that for every prompt without you typing anything:
+
+1. Keep the backend running: `cd backend && venv\Scripts\python.exe main.py` (it indexes the current repo on
+   the first prompt, seconds after the first time thanks to the embedding cache).
+2. Copy `integrations/claude-code/hooks/settings.example.json` into `<repo>/.claude/settings.json` (per project)
+   or merge it into `~/.claude/settings.json` (all projects). Fix the path to `plan_hook.py`.
+3. That is all. On each prompt of four or more words the hook asks the backend for a change plan and attaches it
+   as context: files to edit, code with line numbers, impacted callers, related signatures. Short prompts,
+   questions and slash commands get nothing. If the backend is down the hook stays silent and never blocks.
+
+Tune with `DEPCONTEXT_MIN_WORDS`, `DEPCONTEXT_TOP_K`, `DEPCONTEXT_URL`. Cursor and Windsurf have no prompt hook;
+there, keep the rules file below and paste the brief from the UI's *Copy agent brief* button.

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python D:/Context_Aware_Repo_Chat/integrations/claude-code/hooks/plan_hook.py",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
