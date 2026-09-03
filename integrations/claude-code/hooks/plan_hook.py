@@ -65,7 +65,20 @@ def main():
            f"{st.get('context_tokens', '?')} tokens instead of {st.get('full_files_tokens', '?')} for the files in full). "
            "Edit the listed symbols directly; read other files only if the plan is clearly insufficient. "
            "Ignore it if the request is not a code change.\n\n" + brief)
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": ctx}}))
+    files = plan.get("files_to_edit", [])
+    # visible trace for the user: a status line in the conversation and a file they can open
+    msg = (f"DepContext: change plan injected - {len(plan['edit_targets'])} edit target(s) in "
+           f"{', '.join(files[:3])}{' ...' if len(files) > 3 else ''}; "
+           f"{st.get('context_tokens', '?')} tokens instead of {st.get('full_files_tokens', '?')} "
+           f"({st.get('token_reduction_percent', '?')}% less). Full plan: .repo-context/last_plan.md")
+    try:
+        os.makedirs(os.path.join(cwd, ".repo-context"), exist_ok=True)
+        with open(os.path.join(cwd, ".repo-context", "last_plan.md"), "w", encoding="utf-8") as f:
+            f.write(f"<!-- injected by plan_hook.py for prompt: {prompt[:200]} -->\n\n{brief}\n")
+    except OSError:
+        pass
+    print(json.dumps({"systemMessage": msg,
+                      "hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": ctx}}))
 
 
 if __name__ == "__main__":

@@ -32,3 +32,6 @@ Thumbs.db
 .idea/
 .claude/
 *.swp
+
+# per-user hook output
+.repo-context/last_plan.md
