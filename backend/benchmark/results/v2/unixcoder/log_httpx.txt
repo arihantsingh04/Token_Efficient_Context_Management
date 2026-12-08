@@ -1,0 +1,33 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 13745.48it/s]
+[1/30] Expose `FunctionAuth` in `__all__` (#3699)         idx  2.7s (emb 0) | full fr@5=0.50 | eta 1.9 min
+[2/30] Display proxy protocol scheme on error (#3571)     idx  1.2s (emb 0) | full fr@5=1.00 | eta 1.3 min
+[3/30] Fix `verify=False`, `cert=...` case. (#3442)       idx  0.7s (emb 0) | full fr@5=1.00 | eta 1.0 min
+[4/30] Updating deprecated docstring Client() class (#342 idx  1.2s (emb 0) | full fr@5=1.00 | eta 1.0 min
+[5/30] Fix `extensions` type annotation. (#3380)          idx  1.3s (emb 0) | full fr@5=0.50 | eta 0.9 min
+[6/30] Error on verify as str. (#3418)                    idx  0.8s (emb 0) | full fr@5=0.00 | eta 0.8 min
+[7/30] Handle empty zstd responses (#3412)                idx  1.2s (emb 0) | full fr@5=0.67 | eta 0.8 min
+[8/30] Import ssl on demand (#3401)                       idx  0.9s (emb 0) | full fr@5=1.00 | eta 0.7 min
+[9/30] Move utility functions from _utils.py to _multipar idx  1.0s (emb 0) | full fr@5=0.50 | eta 0.7 min
+[10/30] Move normalize header functions from _utils.py to  idx  1.2s (emb 0) | full fr@5=1.00 | eta 0.6 min
+[11/30] Cleanup `Request` method parameter. (#3378)        idx  0.9s (emb 0) | full fr@5=0.00 | eta 0.6 min
+[12/30] add socks5h proxy support (#3178)                  idx  0.9s (emb 0) | full fr@5=0.00 | eta 0.5 min
+[13/30] Just use default `safe=...` characters for `urlesc idx  1.3s (emb 0) | full fr@5=0.00 | eta 0.5 min
+[14/30] Review urlescape percent-safe set, and use + behav idx  1.0s (emb 0) | full fr@5=0.67 | eta 0.5 min
+[15/30] Review URL percent escaping sets, from whatwg. (#3 idx  1.1s (emb 0) | full fr@5=1.00 | eta 0.4 min
+[16/30] Concise URL instantiation. (#3364)                 idx  1.6s (emb 0) | full fr@5=0.00 | eta 0.4 min
+[17/30] Clarified error when header value is None (#3312)  idx  1.3s (emb 0) | full fr@5=0.50 | eta 0.4 min
+[18/30] Reintroduce `URLTypes`. (#3288)                    idx  1.3s (emb 0) | full fr@5=0.00 | eta 0.4 min
+[19/30] Improve InvalidURL error message. (#3250)          idx  0.9s (emb 0) | full fr@5=0.50 | eta 0.3 min
+[20/30] Add URL parsing tests from WHATWG (#3188)          idx  0.9s (emb 0) | full fr@5=0.50 | eta 0.3 min
+[21/30] Update asgi.py docstring (#3210)                   idx  1.0s (emb 0) | full fr@5=0.00 | eta 0.3 min
+[22/30] Fast path returns for normalize_path cases (#3189) idx  0.7s (emb 0) | full fr@5=1.00 | eta 0.2 min
+[23/30] Resolve queryparam quoting (#3187)                 idx  1.1s (emb 0) | full fr@5=0.00 | eta 0.2 min
+[24/30] Keep clients in sync (#3120)                       idx  1.2s (emb 0) | full fr@5=1.00 | eta 0.2 min
+[25/30] Update /advanced/#<anchor> links -> /advanced/clie idx  0.8s (emb 0) | full fr@5=0.00 | eta 0.1 min
+[26/30] Fix client.send() timeout new Request instance (#3 idx  0.8s (emb 0) | full fr@5=0.50 | eta 0.1 min
+[27/30] Use more permissible types in ASGIApp  (#3109)     idx  0.8s (emb 0) | full fr@5=0.00 | eta 0.1 min
+[28/30] Deprecate `app=...` in favor of explicit `WSGITran idx  1.8s (emb 0) | full fr@5=0.33 | eta 0.1 min
+[29/30] test `parse_header_links` via public api (#3061)   idx  1.4s (emb 0) | full fr@5=1.00 | eta 0.0 min
+[30/30] Fix RFC 2069 mode digest authentication (#3045)    idx  1.0s (emb 0) | full fr@5=0.50 | eta 0.0 min
+wrote results/v2/unixcoder/retrieval_httpx_rows.csv

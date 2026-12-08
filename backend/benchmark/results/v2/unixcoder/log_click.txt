@@ -1,0 +1,33 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 8090.83it/s]
+[1/30] Add support of `pathlib.Path` to `edit`            idx  2.9s (emb 0) | full fr@5=0.33 | eta 2.3 min
+[2/30] Forwards all user's parameters set in `PAGER`      idx  2.3s (emb 0) | full fr@5=1.00 | eta 2.0 min
+[3/30] Resolve the pager command once, in `_pager_context idx  1.8s (emb 0) | full fr@5=1.00 | eta 1.7 min
+[4/30] Close the pager temp file before unlinking it      idx  2.2s (emb 0) | full fr@5=1.00 | eta 1.6 min
+[5/30] Land the progress bar on its final position        idx  2.3s (emb 0) | full fr@5=0.50 | eta 1.5 min
+[6/30] Open the pager temp file in text mode              idx  2.4s (emb 0) | full fr@5=1.00 | eta 1.4 min
+[7/30] Preserve declaration order of help option names    idx  2.2s (emb 0) | full fr@5=0.50 | eta 1.4 min
+[8/30] `click.prompt` typing clarifications / improvement idx  2.2s (emb 0) | full fr@5=0.00 | eta 1.3 min
+[9/30] Add tests to deprecations. Better deprecate stream idx  2.2s (emb 0) | full fr@5=0.00 | eta 1.2 min
+[10/30] Add `@custom_version_option`, freeze `@version_opt idx  2.4s (emb 0) | full fr@5=0.33 | eta 1.2 min
+[11/30] Strip ANSI from `confirm()` and `prompt()` when th idx  2.3s (emb 0) | full fr@5=1.00 | eta 1.1 min
+[12/30] Do not trigger a `BytesWarning` under `python -bb` idx  2.1s (emb 0) | full fr@5=0.00 | eta 1.1 min
+[13/30] Add built-in PowerShell shell completion support   idx  2.2s (emb 0) | full fr@5=1.00 | eta 1.0 min
+[14/30] type-hint out varibale                             idx  1.9s (emb 0) | full fr@5=0.00 | eta 0.9 min
+[15/30] optimize split_arg_string with extend(...) instead idx  2.0s (emb 0) | full fr@5=1.00 | eta 0.9 min
+[16/30] Fix `package_name` resolution when top-level modul idx  2.5s (emb 0) | full fr@5=0.50 | eta 0.8 min
+[17/30] Fix double-bracketing of choices in synopsis       idx  2.1s (emb 0) | full fr@5=0.00 | eta 0.8 min
+[18/30] Do not let the GC close a borrowed `stdout`        idx  2.0s (emb 0) | full fr@5=0.67 | eta 0.7 min
+[19/30] Support incremental output in the pager            idx  2.1s (emb 0) | full fr@5=0.50 | eta 0.6 min
+[20/30] Add help parameter to arguments                    idx  2.0s (emb 0) | full fr@5=0.33 | eta 0.6 min
+[21/30] Mark commands as optional in the synopsis          idx  2.0s (emb 0) | full fr@5=0.33 | eta 0.5 min
+[22/30] platform-dependent `testing.CaptureMode` type alia idx  2.1s (emb 0) | full fr@5=1.00 | eta 0.5 min
+[23/30] Fix pager test race by raising before yield        idx  1.9s (emb 0) | full fr@5=0.00 | eta 0.4 min
+[24/30] Add type annotations for instance attributes in `e idx  2.2s (emb 0) | full fr@5=1.00 | eta 0.3 min
+[25/30] Add type annotations for instance attributes in `s idx  1.8s (emb 0) | full fr@5=0.00 | eta 0.3 min
+[26/30] Static typing improvements in `click.shell_complet idx  2.0s (emb 0) | full fr@5=1.00 | eta 0.2 min
+[27/30] Add type annotations for instance attributes in `c idx  1.9s (emb 0) | full fr@5=1.00 | eta 0.2 min
+[28/30] Add type annotations for instance attributes in `t idx  2.0s (emb 0) | full fr@5=0.00 | eta 0.1 min
+[29/30] fix generic typed dict `TypeError` on Python 3.10  idx  1.9s (emb 0) | full fr@5=1.00 | eta 0.1 min
+[30/30] Fix broken fish completion and multiline help stri idx  2.0s (emb 0) | full fr@5=1.00 | eta 0.0 min
+wrote results/v2/unixcoder/retrieval_click_rows.csv

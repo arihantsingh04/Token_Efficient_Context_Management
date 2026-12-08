@@ -1,0 +1,33 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 17603.80it/s]
+[1/30] Substitute URL path parameters in a single pass (# idx  3.5s (emb 0) | full fr@5=1.00 | eta 2.3 min
+[2/30] Finalize URL-encoded form parsing at stream exhaus idx  2.5s (emb 0) | full fr@5=1.00 | eta 2.0 min
+[3/30] Build URL-encoded form fields in parser callbacks  idx  2.1s (emb 0) | full fr@5=1.00 | eta 1.7 min
+[4/30] Compare `FormData` with repeated uploads without r idx  2.4s (emb 0) | full fr@5=1.00 | eta 1.6 min
+[5/30] Compare remaining `Match` members by identity in r idx  2.5s (emb 0) | full fr@5=1.00 | eta 1.6 min
+[6/30] Compare `Match` members by identity in `Router.app idx  2.1s (emb 0) | full fr@5=1.00 | eta 1.5 min
+[7/30] Clear exc.__traceback__ after handled exceptions t idx  2.5s (emb 0) | full fr@5=0.50 | eta 1.4 min
+[8/30] Strip only matching outer quotes from `Config` env idx  2.2s (emb 0) | full fr@5=1.00 | eta 1.3 min
+[9/30] Strip `root_path` from `PATH_INFO` only at a segme idx  2.5s (emb 0) | full fr@5=1.00 | eta 1.3 min
+[10/30] Check NaN and infinity before sign in `FloatConver idx  2.6s (emb 0) | full fr@5=1.00 | eta 1.2 min
+[11/30] Ignore `Range` on non-GET/HEAD requests in `FileRe idx  2.2s (emb 0) | full fr@5=0.50 | eta 1.1 min
+[12/30] Preserve all `Vary` headers in `MutableHeaders.add idx  2.4s (emb 0) | full fr@5=0.50 | eta 1.1 min
+[13/30] Include `HEAD` in the `Allow` header of `HTTPEndpo idx  2.6s (emb 0) | full fr@5=1.00 | eta 1.0 min
+[14/30] Use byte length for typed `memoryview` response bo idx  2.3s (emb 0) | full fr@5=1.00 | eta 0.9 min
+[15/30] Escape path delimiters and leading `//` when build idx  2.5s (emb 0) | full fr@5=0.67 | eta 0.9 min
+[16/30] Send response start immediately when GZipMiddlewar idx  2.3s (emb 0) | full fr@5=1.00 | eta 0.8 min
+[17/30] Emit `Max-Age=0` on session cookie when `max_age=0 idx  2.4s (emb 0) | full fr@5=1.00 | eta 0.8 min
+[18/30] Include allowed methods in StaticFiles 405 respons idx  2.3s (emb 0) | full fr@5=0.50 | eta 0.7 min
+[19/30] Close `Request.stream()` generators with `aclosing idx  2.4s (emb 0) | full fr@5=0.33 | eta 0.7 min
+[20/30] Mark sessions as accessed when popping existing ke idx  2.2s (emb 0) | full fr@5=0.50 | eta 0.6 min
+[21/30] Bracket IPv6 hostnames in `URL.replace()` (#3617)  idx  2.7s (emb 0) | full fr@5=1.00 | eta 0.5 min
+[22/30] Resolve multipart charset before parsing fields (# idx  2.1s (emb 0) | full fr@5=1.00 | eta 0.5 min
+[23/30] Preserve response trailers through GZipMiddleware  idx  2.6s (emb 0) | full fr@5=0.50 | eta 0.4 min
+[24/30] Stop file transfers when HTTP clients disconnect ( idx  2.1s (emb 0) | full fr@5=0.50 | eta 0.4 min
+[25/30] Ignore Range when If-Range contains a weak ETag (# idx  2.3s (emb 0) | full fr@5=1.00 | eta 0.3 min
+[26/30] Stop multipart range responses on unexpected EOF ( idx  2.2s (emb 0) | full fr@5=0.50 | eta 0.2 min
+[27/30] Preserve `FileResponse` status for range requests  idx  2.5s (emb 0) | full fr@5=0.50 | eta 0.2 min
+[28/30] Mark OpenTelemetryMiddleware as experimental (#357 idx  2.0s (emb 0) | full fr@5=1.00 | eta 0.1 min
+[29/30] Support HTTP response trailers in TestClient (#356 idx  2.4s (emb 0) | full fr@5=0.00 | eta 0.1 min
+[30/30] Allow HTTPException to use non-standard status cod idx  2.5s (emb 0) | full fr@5=0.50 | eta 0.0 min
+wrote results/v2/unixcoder/heldout_retrieval_starlette_rows.csv

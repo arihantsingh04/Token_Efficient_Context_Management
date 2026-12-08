@@ -1,0 +1,181 @@
+repo,sha,task,variant,brief_tokens,embedded,file_recall@10,file_recall@5,full_files_tokens,func_recall@10,func_recall@5,graph_only_gold,hit@10,hit@5,index_s,latency_ms,mrr,n_gold_files,n_gold_funcs,plan_code_recall,plan_file_recall,plan_func_recall,repo_tokens,symbols
+requests,6f66281a1d,Add hasattr checks for remaining protocol isinstance checks (#7505),bm25,,0,0.3333333333333333,0.3333333333333333,,0.25,0.25,,1,1,1.5,7.0,0.3333333333333333,3,4,,,,,816
+requests,6f66281a1d,Add hasattr checks for remaining protocol isinstance checks (#7505),dense,,0,0.6666666666666666,0.0,,0.0,0.0,,0,0,1.5,287.5,0.0,3,4,,,,,816
+requests,6f66281a1d,Add hasattr checks for remaining protocol isinstance checks (#7505),hybrid,,0,0.6666666666666666,0.6666666666666666,,0.5,0.0,,1,0,1.5,117.8,0.14285714285714285,3,4,,,,,816
+requests,6f66281a1d,Add hasattr checks for remaining protocol isinstance checks (#7505),hybrid+graph,2756,0,0.6666666666666666,0.6666666666666666,80721,0.5,0.25,0,1,1,1.5,84.1,0.25,3,4,0.0,0.3333333333333333,0.25,94827,816
+requests,6f66281a1d,Add hasattr checks for remaining protocol isinstance checks (#7505),hybrid+graph-blend,,0,0.6666666666666666,0.3333333333333333,,0.25,0.25,,1,1,1.5,51.8,1.0,3,4,,,,,816
+requests,6f66281a1d,Add hasattr checks for remaining protocol isinstance checks (#7505),v1,,0,0.3333333333333333,0.3333333333333333,,0.5,0.25,,1,1,1.5,33.4,0.3333333333333333,3,4,,,,,816
+requests,6f205ff422,Fix `_encode_files` detection for `__getattr__`-based file wrappers (#7502),bm25,,0,1.0,1.0,,0.5,0.5,,1,1,0.6,3.5,0.3333333333333333,2,2,,,,,815
+requests,6f205ff422,Fix `_encode_files` detection for `__getattr__`-based file wrappers (#7502),dense,,0,1.0,0.5,,0.0,0.0,,0,0,0.6,31.9,0.0,2,2,,,,,815
+requests,6f205ff422,Fix `_encode_files` detection for `__getattr__`-based file wrappers (#7502),hybrid,,0,1.0,1.0,,0.5,0.5,,1,1,0.6,30.3,0.5,2,2,,,,,815
+requests,6f205ff422,Fix `_encode_files` detection for `__getattr__`-based file wrappers (#7502),hybrid+graph,2663,0,1.0,1.0,77690,0.5,0.5,0,1,1,0.6,28.6,0.5,2,2,0.5,0.5,0.5,94720,815
+requests,6f205ff422,Fix `_encode_files` detection for `__getattr__`-based file wrappers (#7502),hybrid+graph-blend,,0,1.0,1.0,,0.5,0.5,,1,1,0.6,33.1,0.25,2,2,,,,,815
+requests,6f205ff422,Fix `_encode_files` detection for `__getattr__`-based file wrappers (#7502),v1,,0,1.0,1.0,,0.5,0.5,,1,1,0.6,33.2,0.5,2,2,,,,,815
+requests,84d10f0be8,Move Request.headers back to Mapping (#7441),bm25,,0,0.5,0.5,,1.0,0.0,,1,0,0.8,3.9,0.14285714285714285,2,1,,,,,815
+requests,84d10f0be8,Move Request.headers back to Mapping (#7441),dense,,0,0.0,0.0,,0.0,0.0,,0,0,0.8,30.4,0.0,2,1,,,,,815
+requests,84d10f0be8,Move Request.headers back to Mapping (#7441),hybrid,,0,0.5,0.5,,1.0,0.0,,1,0,0.8,31.7,0.16666666666666666,2,1,,,,,815
+requests,84d10f0be8,Move Request.headers back to Mapping (#7441),hybrid+graph,2211,0,0.5,0.5,78013,1.0,1.0,0,1,1,0.8,32.3,0.2,2,1,0.0,0.5,0.0,95072,815
+requests,84d10f0be8,Move Request.headers back to Mapping (#7441),hybrid+graph-blend,,0,0.5,0.5,,1.0,1.0,,1,1,0.8,32.3,0.25,2,1,,,,,815
+requests,84d10f0be8,Move Request.headers back to Mapping (#7441),v1,,0,0.5,0.5,,0.0,0.0,,0,0,0.8,29.7,0.0,2,1,,,,,815
+requests,e511bc7277,Fix mutability issues with headers input types (#7431),bm25,,0,0.3333333333333333,0.3333333333333333,,0.3333333333333333,0.3333333333333333,,1,1,0.7,6.1,0.3333333333333333,3,3,,,,,815
+requests,e511bc7277,Fix mutability issues with headers input types (#7431),dense,,0,0.6666666666666666,0.0,,0.0,0.0,,0,0,0.7,64.4,0.0,3,3,,,,,815
+requests,e511bc7277,Fix mutability issues with headers input types (#7431),hybrid,,0,0.6666666666666666,0.3333333333333333,,0.6666666666666666,0.3333333333333333,,1,1,0.7,56.2,0.5,3,3,,,,,815
+requests,e511bc7277,Fix mutability issues with headers input types (#7431),hybrid+graph,2764,0,0.6666666666666666,0.3333333333333333,75684,0.6666666666666666,0.3333333333333333,0,1,1,0.7,72.0,0.5,3,3,0.6666666666666666,0.3333333333333333,0.3333333333333333,95107,815
+requests,e511bc7277,Fix mutability issues with headers input types (#7431),hybrid+graph-blend,,0,1.0,0.3333333333333333,,0.6666666666666666,0.3333333333333333,,1,1,0.7,113.5,0.25,3,3,,,,,815
+requests,e511bc7277,Fix mutability issues with headers input types (#7431),v1,,0,0.6666666666666666,0.3333333333333333,,0.3333333333333333,0.0,,1,0,0.7,67.9,0.14285714285714285,3,3,,,,,815
+requests,5691f59613,Update JsonType containers to read-based collections (#7436),bm25,,0,0.0,0.0,,,,,,,0.9,4.6,,1,0,,,,,815
+requests,5691f59613,Update JsonType containers to read-based collections (#7436),dense,,0,1.0,1.0,,,,,,,0.9,48.6,,1,0,,,,,815
+requests,5691f59613,Update JsonType containers to read-based collections (#7436),hybrid,,0,1.0,1.0,,,,,,,0.9,35.9,,1,0,,,,,815
+requests,5691f59613,Update JsonType containers to read-based collections (#7436),hybrid+graph,2760,0,1.0,1.0,78119,,,0,,,0.9,37.1,,1,0,,0.0,,95094,815
+requests,5691f59613,Update JsonType containers to read-based collections (#7436),hybrid+graph-blend,,0,0.0,0.0,,,,,,,0.9,30.4,,1,0,,,,,815
+requests,5691f59613,Update JsonType containers to read-based collections (#7436),v1,,0,0.0,0.0,,,,,,,0.9,29.1,,1,0,,,,,815
+requests,2144213c30,Constrain Response.reason to str (#7437),bm25,,0,1.0,1.0,,1.0,0.0,,1,0,0.5,4.5,0.16666666666666666,1,1,,,,,815
+requests,2144213c30,Constrain Response.reason to str (#7437),dense,,0,1.0,1.0,,0.0,0.0,,0,0,0.5,39.7,0.0,1,1,,,,,815
+requests,2144213c30,Constrain Response.reason to str (#7437),hybrid,,0,1.0,1.0,,1.0,0.0,,1,0,0.5,32.4,0.16666666666666666,1,1,,,,,815
+requests,2144213c30,Constrain Response.reason to str (#7437),hybrid+graph,2480,0,1.0,1.0,70171,1.0,0.0,0,1,0,0.5,31.4,0.16666666666666666,1,1,0.0,1.0,1.0,95089,815
+requests,2144213c30,Constrain Response.reason to str (#7437),hybrid+graph-blend,,0,1.0,1.0,,0.0,0.0,,0,0,0.5,31.9,0.0,1,1,,,,,815
+requests,2144213c30,Constrain Response.reason to str (#7437),v1,,0,1.0,1.0,,0.0,0.0,,0,0,0.5,51.6,0.0,1,1,,,,,815
+requests,6404f345e5,Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433,bm25,,0,1.0,1.0,,0.5,0.5,,1,1,0.7,4.5,0.25,2,2,,,,,811
+requests,6404f345e5,Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433,dense,,0,1.0,1.0,,0.0,0.0,,0,0,0.7,41.3,0.0,2,2,,,,,811
+requests,6404f345e5,Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433,hybrid,,0,1.0,1.0,,0.5,0.5,,1,1,0.7,42.4,0.2,2,2,,,,,811
+requests,6404f345e5,Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433,hybrid+graph,2174,0,1.0,1.0,77894,0.5,0.5,0,1,1,0.7,37.9,0.25,2,2,0.0,0.5,1.0,94953,811
+requests,6404f345e5,Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433,hybrid+graph-blend,,0,1.0,1.0,,0.5,0.5,,1,1,0.7,67.6,1.0,2,2,,,,,811
+requests,6404f345e5,Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433,v1,,0,1.0,0.5,,0.5,0.0,,1,0,0.7,38.6,0.14285714285714285,2,2,,,,,811
+requests,86b378d3f6,Align Session.get parameters with requests.get (#7429),bm25,,0,1.0,0.0,,0.0,0.0,,0,0,0.8,6.9,0.0,1,1,,,,,811
+requests,86b378d3f6,Align Session.get parameters with requests.get (#7429),dense,,0,1.0,1.0,,1.0,1.0,,1,1,0.8,97.5,0.25,1,1,,,,,811
+requests,86b378d3f6,Align Session.get parameters with requests.get (#7429),hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,0.8,184.2,0.25,1,1,,,,,811
+requests,86b378d3f6,Align Session.get parameters with requests.get (#7429),hybrid+graph,1680,0,1.0,1.0,40744,1.0,1.0,0,1,1,0.8,182.4,0.3333333333333333,1,1,1.0,1.0,1.0,94906,811
+requests,86b378d3f6,Align Session.get parameters with requests.get (#7429),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,0.8,170.3,0.25,1,1,,,,,811
+requests,86b378d3f6,Align Session.get parameters with requests.get (#7429),v1,,0,1.0,1.0,,1.0,1.0,,1,1,0.8,284.4,0.25,1,1,,,,,811
+requests,a4f9a5999b,Port bpo-39057 to Requests (#7427),bm25,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,9.2,0.0,2,1,,,,,810
+requests,a4f9a5999b,Port bpo-39057 to Requests (#7427),dense,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,83.7,0.0,2,1,,,,,810
+requests,a4f9a5999b,Port bpo-39057 to Requests (#7427),hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,100.8,0.0,2,1,,,,,810
+requests,a4f9a5999b,Port bpo-39057 to Requests (#7427),hybrid+graph,2710,0,0.0,0.0,75107,0.0,0.0,0,0,0,0.9,73.7,0.0,2,1,0.0,0.0,0.0,94692,810
+requests,a4f9a5999b,Port bpo-39057 to Requests (#7427),hybrid+graph-blend,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,138.1,0.0,2,1,,,,,810
+requests,a4f9a5999b,Port bpo-39057 to Requests (#7427),v1,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,77.8,0.0,2,1,,,,,810
+requests,3816cfa1ab,Parameterize SupportsItems to handle Mapping key invariance (#7426),bm25,,0,1.0,1.0,,1.0,0.5,,1,1,1.1,4.0,1.0,2,4,,,,,810
+requests,3816cfa1ab,Parameterize SupportsItems to handle Mapping key invariance (#7426),dense,,0,1.0,1.0,,0.5,0.5,,1,1,1.1,167.9,0.5,2,4,,,,,810
+requests,3816cfa1ab,Parameterize SupportsItems to handle Mapping key invariance (#7426),hybrid,,0,1.0,1.0,,1.0,0.75,,1,1,1.1,144.9,1.0,2,4,,,,,810
+requests,3816cfa1ab,Parameterize SupportsItems to handle Mapping key invariance (#7426),hybrid+graph,2454,0,1.0,1.0,78958,1.0,0.75,0,1,1,1.1,93.0,1.0,2,4,1.0,1.0,0.75,94639,810
+requests,3816cfa1ab,Parameterize SupportsItems to handle Mapping key invariance (#7426),hybrid+graph-blend,,0,1.0,1.0,,0.75,0.75,,1,1,1.1,107.9,1.0,2,4,,,,,810
+requests,3816cfa1ab,Parameterize SupportsItems to handle Mapping key invariance (#7426),v1,,0,1.0,1.0,,0.75,0.75,,1,1,1.1,191.2,1.0,2,4,,,,,810
+requests,b684dcb9bb,sessions: fix hooks type (#7425),bm25,,0,1.0,0.5,,0.5,0.0,,1,0,0.9,9.3,0.1111111111111111,2,2,,,,,810
+requests,b684dcb9bb,sessions: fix hooks type (#7425),dense,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,54.8,0.0,2,2,,,,,810
+requests,b684dcb9bb,sessions: fix hooks type (#7425),hybrid,,0,0.5,0.5,,0.0,0.0,,0,0,0.9,78.7,0.0,2,2,,,,,810
+requests,b684dcb9bb,sessions: fix hooks type (#7425),hybrid+graph,2503,0,0.5,0.5,72865,0.0,0.0,0,0,0,0.9,74.7,0.0,2,2,0.0,0.5,0.0,94633,810
+requests,b684dcb9bb,sessions: fix hooks type (#7425),hybrid+graph-blend,,0,0.5,0.5,,0.0,0.0,,0,0,0.9,123.5,0.0,2,2,,,,,810
+requests,b684dcb9bb,sessions: fix hooks type (#7425),v1,,0,0.5,0.5,,0.0,0.0,,0,0,0.9,117.0,0.0,2,2,,,,,810
+requests,fd628095d7,Preserve leading slashes in request path_url (#7315),bm25,,0,0.5,0.5,,0.5,0.5,,1,1,0.9,8.9,1.0,2,2,,,,,809
+requests,fd628095d7,Preserve leading slashes in request path_url (#7315),dense,,0,1.0,0.5,,1.0,0.5,,1,1,0.9,73.6,0.3333333333333333,2,2,,,,,809
+requests,fd628095d7,Preserve leading slashes in request path_url (#7315),hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,0.9,173.3,1.0,2,2,,,,,809
+requests,fd628095d7,Preserve leading slashes in request path_url (#7315),hybrid+graph,2624,0,1.0,1.0,84339,1.0,1.0,0,1,1,0.9,129.2,1.0,2,2,0.5,0.5,1.0,94581,809
+requests,fd628095d7,Preserve leading slashes in request path_url (#7315),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,0.9,139.6,1.0,2,2,,,,,809
+requests,fd628095d7,Preserve leading slashes in request path_url (#7315),v1,,0,1.0,1.0,,1.0,1.0,,1,1,0.9,160.9,1.0,2,2,,,,,809
+requests,27e0981962,Fix remaining typos (#7395),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,1.3,6.8,0.0,2,2,,,,,771
+requests,27e0981962,Fix remaining typos (#7395),dense,,0,0.0,0.0,,0.0,0.0,,0,0,1.3,142.9,0.0,2,2,,,,,771
+requests,27e0981962,Fix remaining typos (#7395),hybrid,,0,0.5,0.5,,0.0,0.0,,0,0,1.3,70.7,0.0,2,2,,,,,771
+requests,27e0981962,Fix remaining typos (#7395),hybrid+graph,2587,0,0.5,0.5,68388,0.0,0.0,0,0,0,1.3,106.7,0.0,2,2,0.0,0.0,0.0,86310,771
+requests,27e0981962,Fix remaining typos (#7395),hybrid+graph-blend,,0,0.5,0.5,,0.0,0.0,,0,0,1.3,141.6,0.0,2,2,,,,,771
+requests,27e0981962,Fix remaining typos (#7395),v1,,0,0.5,0.5,,0.0,0.0,,0,0,1.3,122.5,0.0,2,2,,,,,771
+requests,d2f6bdecc8,"Clarify decode_unicode behaviour in iter_{content,lines} docstrings (#7365)",bm25,,0,1.0,1.0,,1.0,1.0,,1,1,0.8,7.7,1.0,1,2,,,,,771
+requests,d2f6bdecc8,"Clarify decode_unicode behaviour in iter_{content,lines} docstrings (#7365)",dense,,0,0.0,0.0,,0.0,0.0,,0,0,0.8,95.1,0.0,1,2,,,,,771
+requests,d2f6bdecc8,"Clarify decode_unicode behaviour in iter_{content,lines} docstrings (#7365)",hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,0.8,165.3,0.5,1,2,,,,,771
+requests,d2f6bdecc8,"Clarify decode_unicode behaviour in iter_{content,lines} docstrings (#7365)",hybrid+graph,1973,0,1.0,1.0,67871,1.0,1.0,0,1,1,0.8,183.1,1.0,1,2,0.5,1.0,1.0,86261,771
+requests,d2f6bdecc8,"Clarify decode_unicode behaviour in iter_{content,lines} docstrings (#7365)",hybrid+graph-blend,,0,1.0,1.0,,1.0,0.5,,1,1,0.8,159.7,0.5,1,2,,,,,771
+requests,d2f6bdecc8,"Clarify decode_unicode behaviour in iter_{content,lines} docstrings (#7365)",v1,,0,1.0,1.0,,1.0,1.0,,1,1,0.8,146.3,0.25,1,2,,,,,771
+requests,a044b020de,Move DigestAuth hash algorithms to use usedforsecurity=False (#7310),bm25,,0,1.0,1.0,,0.0,0.0,,0,0,1.0,7.4,0.0,1,4,,,,,771
+requests,a044b020de,Move DigestAuth hash algorithms to use usedforsecurity=False (#7310),dense,,0,0.0,0.0,,0.0,0.0,,0,0,1.0,145.6,0.0,1,4,,,,,771
+requests,a044b020de,Move DigestAuth hash algorithms to use usedforsecurity=False (#7310),hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,1.0,122.4,0.0,1,4,,,,,771
+requests,a044b020de,Move DigestAuth hash algorithms to use usedforsecurity=False (#7310),hybrid+graph,1894,0,1.0,1.0,58057,0.0,0.0,0,0,0,1.0,177.9,0.0,1,4,0.75,1.0,0.25,86236,771
+requests,a044b020de,Move DigestAuth hash algorithms to use usedforsecurity=False (#7310),hybrid+graph-blend,,0,1.0,0.0,,0.0,0.0,,0,0,1.0,117.1,0.0,1,4,,,,,771
+requests,a044b020de,Move DigestAuth hash algorithms to use usedforsecurity=False (#7310),v1,,0,1.0,1.0,,0.0,0.0,,0,0,1.0,76.8,0.0,1,4,,,,,771
+requests,ef439eb779,Prevent Response self-reference in redirect history (#7328),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,0.9,5.4,0.0,2,2,,,,,775
+requests,ef439eb779,Prevent Response self-reference in redirect history (#7328),dense,,0,1.0,0.5,,0.5,0.0,,1,0,0.9,113.7,0.14285714285714285,2,2,,,,,775
+requests,ef439eb779,Prevent Response self-reference in redirect history (#7328),hybrid,,0,0.5,0.5,,0.0,0.0,,0,0,0.9,132.6,0.0,2,2,,,,,775
+requests,ef439eb779,Prevent Response self-reference in redirect history (#7328),hybrid+graph,2509,0,0.5,0.5,50790,0.0,0.0,0,0,0,0.9,138.1,0.0,2,2,0.0,0.5,1.0,87963,775
+requests,ef439eb779,Prevent Response self-reference in redirect history (#7328),hybrid+graph-blend,,0,0.5,0.5,,0.0,0.0,,0,0,0.9,194.5,0.0,2,2,,,,,775
+requests,ef439eb779,Prevent Response self-reference in redirect history (#7328),v1,,0,1.0,0.5,,0.5,0.0,,1,0,0.9,124.1,0.1111111111111111,2,2,,,,,775
+requests,f0198e6dfc,Fix malformed value parsing for Content-Type (#7309),bm25,,0,1.0,1.0,,1.0,1.0,,1,1,0.9,11.4,0.5,2,1,,,,,775
+requests,f0198e6dfc,Fix malformed value parsing for Content-Type (#7309),dense,,0,1.0,1.0,,1.0,0.0,,1,0,0.9,134.4,0.1111111111111111,2,1,,,,,775
+requests,f0198e6dfc,Fix malformed value parsing for Content-Type (#7309),hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,0.9,194.0,0.5,2,1,,,,,775
+requests,f0198e6dfc,Fix malformed value parsing for Content-Type (#7309),hybrid+graph,2571,0,1.0,1.0,73461,1.0,1.0,0,1,1,0.9,87.5,0.5,2,1,1.0,0.5,1.0,87987,775
+requests,f0198e6dfc,Fix malformed value parsing for Content-Type (#7309),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,0.9,284.0,0.3333333333333333,2,1,,,,,775
+requests,f0198e6dfc,Fix malformed value parsing for Content-Type (#7309),v1,,0,1.0,1.0,,1.0,1.0,,1,1,0.9,234.6,0.3333333333333333,2,1,,,,,775
+requests,bc7dd0fc4d,Fix cosmetic header validity parsing regex (#7308),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,1.0,8.2,0.0,2,1,,,,,775
+requests,bc7dd0fc4d,Fix cosmetic header validity parsing regex (#7308),dense,,0,0.0,0.0,,0.0,0.0,,0,0,1.0,60.3,0.0,2,1,,,,,775
+requests,bc7dd0fc4d,Fix cosmetic header validity parsing regex (#7308),hybrid,,0,0.5,0.5,,0.0,0.0,,0,0,1.0,104.3,0.0,2,1,,,,,775
+requests,bc7dd0fc4d,Fix cosmetic header validity parsing regex (#7308),hybrid+graph,2429,0,0.5,0.5,68255,0.0,0.0,0,0,0,1.0,75.8,0.0,2,1,0.0,0.0,0.0,87938,775
+requests,bc7dd0fc4d,Fix cosmetic header validity parsing regex (#7308),hybrid+graph-blend,,0,0.5,0.5,,0.0,0.0,,0,0,1.0,157.7,0.0,2,1,,,,,775
+requests,bc7dd0fc4d,Fix cosmetic header validity parsing regex (#7308),v1,,0,0.5,0.5,,0.0,0.0,,0,0,1.0,151.4,0.0,2,1,,,,,775
+requests,e331a288f3,Remove unused extraction call (#7292),bm25,,0,0.5,0.0,,0.0,0.0,,0,0,0.9,6.8,0.0,2,1,,,,,775
+requests,e331a288f3,Remove unused extraction call (#7292),dense,,0,0.0,0.0,,0.0,0.0,,0,0,0.9,66.6,0.0,2,1,,,,,775
+requests,e331a288f3,Remove unused extraction call (#7292),hybrid,,0,0.5,0.5,,0.0,0.0,,0,0,0.9,56.6,0.0,2,1,,,,,775
+requests,e331a288f3,Remove unused extraction call (#7292),hybrid+graph,2592,0,0.5,0.5,68299,0.0,0.0,0,0,0,0.9,64.4,0.0,2,1,0.0,0.5,0.0,87955,775
+requests,e331a288f3,Remove unused extraction call (#7292),hybrid+graph-blend,,0,0.5,0.5,,0.0,0.0,,0,0,0.9,62.4,0.0,2,1,,,,,775
+requests,e331a288f3,Remove unused extraction call (#7292),v1,,0,0.5,0.0,,0.0,0.0,,0,0,0.9,59.7,0.0,2,1,,,,,775
+requests,5f338446f9,Update docstring for Session.verify to include string support (#6859) (#6865),bm25,,0,1.0,1.0,,1.0,1.0,,1,1,1.1,5.7,0.2,1,1,,,,,775
+requests,5f338446f9,Update docstring for Session.verify to include string support (#6859) (#6865),dense,,0,0.0,0.0,,0.0,0.0,,0,0,1.1,67.9,0.0,1,1,,,,,775
+requests,5f338446f9,Update docstring for Session.verify to include string support (#6859) (#6865),hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,1.1,96.9,0.25,1,1,,,,,775
+requests,5f338446f9,Update docstring for Session.verify to include string support (#6859) (#6865),hybrid+graph,2468,0,1.0,1.0,56296,1.0,0.0,0,1,0,1.1,204.5,0.16666666666666666,1,1,0.0,1.0,0.0,87920,775
+requests,5f338446f9,Update docstring for Session.verify to include string support (#6859) (#6865),hybrid+graph-blend,,0,1.0,1.0,,0.0,0.0,,0,0,1.1,96.9,0.0,1,1,,,,,775
+requests,5f338446f9,Update docstring for Session.verify to include string support (#6859) (#6865),v1,,0,1.0,1.0,,1.0,0.0,,1,0,1.1,119.3,0.14285714285714285,1,1,,,,,775
+requests,47914226c2,Fix empty netrc entry usage (#7205),bm25,,0,1.0,1.0,,1.0,1.0,,1,1,0.8,6.1,0.5,2,1,,,,,774
+requests,47914226c2,Fix empty netrc entry usage (#7205),dense,,0,1.0,0.5,,1.0,1.0,,1,1,0.8,65.6,1.0,2,1,,,,,774
+requests,47914226c2,Fix empty netrc entry usage (#7205),hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,0.8,95.0,1.0,2,1,,,,,774
+requests,47914226c2,Fix empty netrc entry usage (#7205),hybrid+graph,2062,0,1.0,1.0,66747,1.0,1.0,0,1,1,0.8,73.8,1.0,2,1,1.0,0.5,1.0,87814,774
+requests,47914226c2,Fix empty netrc entry usage (#7205),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,0.8,91.2,0.25,2,1,,,,,774
+requests,47914226c2,Fix empty netrc entry usage (#7205),v1,,0,1.0,1.0,,1.0,1.0,,1,1,0.8,100.8,0.25,2,1,,,,,774
+requests,90fee0876a,Revert caching a default SSLContext (#6767),bm25,,0,1.0,1.0,,0.5,0.0,,1,0,1.2,5.2,0.125,1,2,,,,,775
+requests,90fee0876a,Revert caching a default SSLContext (#6767),dense,,0,1.0,1.0,,0.5,0.5,,1,1,1.2,78.5,0.3333333333333333,1,2,,,,,775
+requests,90fee0876a,Revert caching a default SSLContext (#6767),hybrid,,0,1.0,1.0,,0.5,0.5,,1,1,1.2,112.4,1.0,1,2,,,,,775
+requests,90fee0876a,Revert caching a default SSLContext (#6767),hybrid+graph,2602,0,1.0,1.0,74453,0.5,0.5,0,1,1,1.2,92.1,0.2,1,2,0.5,1.0,0.5,88868,775
+requests,90fee0876a,Revert caching a default SSLContext (#6767),hybrid+graph-blend,,0,1.0,1.0,,0.5,0.0,,1,0,1.2,152.8,0.1,1,2,,,,,775
+requests,90fee0876a,Revert caching a default SSLContext (#6767),v1,,0,1.0,1.0,,0.5,0.5,,1,1,1.2,87.5,0.3333333333333333,1,2,,,,,775
+requests,5b4b64c346,Add more tests to prevent regression of CVE 2024 47081,bm25,,0,0.5,0.5,,1.0,1.0,,1,1,1.0,9.6,1.0,2,1,,,,,772
+requests,5b4b64c346,Add more tests to prevent regression of CVE 2024 47081,dense,,0,1.0,0.5,,1.0,1.0,,1,1,1.0,137.1,0.3333333333333333,2,1,,,,,772
+requests,5b4b64c346,Add more tests to prevent regression of CVE 2024 47081,hybrid,,0,0.5,0.5,,1.0,1.0,,1,1,1.0,201.8,1.0,2,1,,,,,772
+requests,5b4b64c346,Add more tests to prevent regression of CVE 2024 47081,hybrid+graph,2601,0,0.5,0.5,46119,1.0,1.0,0,1,1,1.0,192.4,1.0,2,1,1.0,0.5,1.0,88726,772
+requests,5b4b64c346,Add more tests to prevent regression of CVE 2024 47081,hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,1.0,192.7,0.5,2,1,,,,,772
+requests,5b4b64c346,Add more tests to prevent regression of CVE 2024 47081,v1,,0,1.0,1.0,,1.0,1.0,,1,1,1.0,313.8,1.0,2,1,,,,,772
+requests,96ba401c12,Only use hostname to do netrc lookup instead of netloc,bm25,,0,1.0,1.0,,1.0,1.0,,1,1,1.0,10.0,1.0,1,1,,,,,771
+requests,96ba401c12,Only use hostname to do netrc lookup instead of netloc,dense,,0,1.0,1.0,,1.0,1.0,,1,1,1.0,122.3,1.0,1,1,,,,,771
+requests,96ba401c12,Only use hostname to do netrc lookup instead of netloc,hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,1.0,193.3,1.0,1,1,,,,,771
+requests,96ba401c12,Only use hostname to do netrc lookup instead of netloc,hybrid+graph,2617,0,1.0,1.0,64179,1.0,1.0,0,1,1,1.0,131.8,1.0,1,1,1.0,1.0,1.0,88542,771
+requests,96ba401c12,Only use hostname to do netrc lookup instead of netloc,hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,1.0,131.7,0.3333333333333333,1,1,,,,,771
+requests,96ba401c12,Only use hostname to do netrc lookup instead of netloc,v1,,0,1.0,1.0,,1.0,1.0,,1,1,1.0,93.5,0.3333333333333333,1,1,,,,,771
+requests,a2fd25ff34,Update models.py,bm25,,0,1.0,1.0,,0.0,0.0,,0,0,1.0,7.9,0.0,1,1,,,,,769
+requests,a2fd25ff34,Update models.py,dense,,0,0.0,0.0,,0.0,0.0,,0,0,1.0,103.5,0.0,1,1,,,,,769
+requests,a2fd25ff34,Update models.py,hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,1.0,156.1,0.0,1,1,,,,,769
+requests,a2fd25ff34,Update models.py,hybrid+graph,1245,0,1.0,1.0,71809,0.0,0.0,0,0,0,1.0,227.7,0.0,1,1,0.0,1.0,0.0,88336,769
+requests,a2fd25ff34,Update models.py,hybrid+graph-blend,,0,1.0,1.0,,0.0,0.0,,0,0,1.0,81.9,0.0,1,1,,,,,769
+requests,a2fd25ff34,Update models.py,v1,,0,1.0,1.0,,0.0,0.0,,0,0,1.0,35.6,0.0,1,1,,,,,769
+requests,d96f9982a2,Update src/requests/models.py,bm25,,0,1.0,1.0,,0.0,0.0,,0,0,0.7,6.0,0.0,1,1,,,,,769
+requests,d96f9982a2,Update src/requests/models.py,dense,,0,1.0,1.0,,0.0,0.0,,0,0,0.7,30.1,0.0,1,1,,,,,769
+requests,d96f9982a2,Update src/requests/models.py,hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,0.7,32.2,0.0,1,1,,,,,769
+requests,d96f9982a2,Update src/requests/models.py,hybrid+graph,1689,0,1.0,1.0,58572,0.0,0.0,0,0,0,0.7,26.4,0.0,1,1,0.0,1.0,0.0,88315,769
+requests,d96f9982a2,Update src/requests/models.py,hybrid+graph-blend,,0,1.0,1.0,,0.0,0.0,,0,0,0.7,29.4,0.0,1,1,,,,,769
+requests,d96f9982a2,Update src/requests/models.py,v1,,0,1.0,1.0,,0.0,0.0,,0,0,0.7,23.9,0.0,1,1,,,,,769
+requests,e188799322,Don't create default SSLContext if ssl module isn't present (#6724),bm25,,0,1.0,1.0,,0.0,0.0,,0,0,0.6,4.5,0.0,1,1,,,,,771
+requests,e188799322,Don't create default SSLContext if ssl module isn't present (#6724),dense,,0,1.0,1.0,,1.0,1.0,,1,1,0.6,33.9,0.25,1,1,,,,,771
+requests,e188799322,Don't create default SSLContext if ssl module isn't present (#6724),hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,0.6,29.7,0.0,1,1,,,,,771
+requests,e188799322,Don't create default SSLContext if ssl module isn't present (#6724),hybrid+graph,2365,0,1.0,1.0,51643,1.0,0.0,1,1,0,0.6,28.4,0.125,1,1,0.0,1.0,1.0,88182,771
+requests,e188799322,Don't create default SSLContext if ssl module isn't present (#6724),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,0.6,29.2,0.3333333333333333,1,1,,,,,771
+requests,e188799322,Don't create default SSLContext if ssl module isn't present (#6724),v1,,0,1.0,1.0,,1.0,0.0,,1,0,0.6,26.3,0.1,1,1,,,,,771
+requests,b1d73ddb50,Don't use default SSLContext with custom poolmanager kwargs,bm25,,0,1.0,1.0,,0.5,0.0,,1,0,0.6,3.9,0.1111111111111111,1,2,,,,,771
+requests,b1d73ddb50,Don't use default SSLContext with custom poolmanager kwargs,dense,,0,1.0,1.0,,1.0,0.5,,1,1,0.6,27.4,1.0,1,2,,,,,771
+requests,b1d73ddb50,Don't use default SSLContext with custom poolmanager kwargs,hybrid,,0,1.0,1.0,,1.0,0.5,,1,1,0.6,26.5,0.2,1,2,,,,,771
+requests,b1d73ddb50,Don't use default SSLContext with custom poolmanager kwargs,hybrid+graph,2422,0,1.0,1.0,37410,1.0,0.0,0,1,0,0.6,26.0,0.16666666666666666,1,2,0.0,1.0,0.0,88133,771
+requests,b1d73ddb50,Don't use default SSLContext with custom poolmanager kwargs,hybrid+graph-blend,,0,1.0,1.0,,1.0,0.0,,1,0,0.6,30.5,0.16666666666666666,1,2,,,,,771
+requests,b1d73ddb50,Don't use default SSLContext with custom poolmanager kwargs,v1,,0,1.0,1.0,,1.0,0.5,,1,1,0.6,30.0,0.25,1,2,,,,,771
+requests,a62a2d35d9,Allow for overriding of specific pool key params,bm25,,0,1.0,1.0,,1.0,0.0,,1,0,0.7,7.4,0.1,1,1,,,,,770
+requests,a62a2d35d9,Allow for overriding of specific pool key params,dense,,0,1.0,1.0,,0.0,0.0,,0,0,0.7,98.8,0.0,1,1,,,,,770
+requests,a62a2d35d9,Allow for overriding of specific pool key params,hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,0.7,113.6,0.3333333333333333,1,1,,,,,770
+requests,a62a2d35d9,Allow for overriding of specific pool key params,hybrid+graph,2709,0,1.0,1.0,45117,1.0,1.0,0,1,1,0.7,102.0,0.3333333333333333,1,1,1.0,1.0,1.0,87522,770
+requests,a62a2d35d9,Allow for overriding of specific pool key params,hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,0.7,231.6,0.3333333333333333,1,1,,,,,770
+requests,a62a2d35d9,Allow for overriding of specific pool key params,v1,,0,1.0,1.0,,1.0,1.0,,1,1,0.7,283.5,0.2,1,1,,,,,770
+requests,92075b330a,Add deprecation warning,bm25,,0,0.0,0.0,,0.0,0.0,,0,0,1.0,5.5,0.0,1,1,,,,,770
+requests,92075b330a,Add deprecation warning,dense,,0,0.0,0.0,,0.0,0.0,,0,0,1.0,138.5,0.0,1,1,,,,,770
+requests,92075b330a,Add deprecation warning,hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,1.0,133.3,0.0,1,1,,,,,770
+requests,92075b330a,Add deprecation warning,hybrid+graph,2421,0,0.0,0.0,69880,0.0,0.0,0,0,0,1.0,62.9,0.0,1,1,0.0,0.0,0.0,87440,770
+requests,92075b330a,Add deprecation warning,hybrid+graph-blend,,0,0.0,0.0,,0.0,0.0,,0,0,1.0,51.6,0.0,1,1,,,,,770
+requests,92075b330a,Add deprecation warning,v1,,0,0.0,0.0,,0.0,0.0,,0,0,1.0,148.8,0.0,1,1,,,,,770

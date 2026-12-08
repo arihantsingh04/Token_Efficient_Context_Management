@@ -1,0 +1,91 @@
+
+=== starlette[3] baseline: Compare `FormData` with repeated uploads without raising `TypeError` (
+   cost $0.00  turns 5  wall 18.9s  in=10 cache_read=149647 cache_new=8745 out=2116
+   tools {'Grep': 1, 'Read': 2, 'Edit': 1}
+   edited ['starlette/datastructures.py'] file_hit=1 func_hit=1
+
+=== starlette[3] gated: Compare `FormData` with repeated uploads without raising `TypeError` (
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 3722.35it/s]
+   cost $0.01  turns 7  wall 24.5s  in=10 cache_read=171088 cache_new=7920 out=3330
+   tools {'Grep': 2, 'Read': 2, 'Edit': 2}
+   edited ['starlette/datastructures.py'] file_hit=1 func_hit=0
+
+=== starlette[6] baseline: Clear exc.__traceback__ after handled exceptions to prevent memory lea
+   cost $0.00  turns 8  wall 16.7s  in=8 cache_read=118436 cache_new=8633 out=2370
+   tools {'Read': 4, 'Grep': 1, 'Edit': 2}
+   edited ['starlette/_exception_handler.py', 'starlette/middleware/authentication.py'] file_hit=1 func_hit=1
+
+=== starlette[6] gated: Clear exc.__traceback__ after handled exceptions to prevent memory lea
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 10323.77it/s]
+   cost $0.00  turns 4  wall 11.3s  in=6 cache_read=92104 cache_new=7023 out=1149
+   tools {'Read': 2, 'Edit': 1}
+   edited ['starlette/_exception_handler.py'] file_hit=1 func_hit=1
+
+=== starlette[12] baseline: Include `HEAD` in the `Allow` header of `HTTPEndpoint` 405 responses (
+   cost $0.00  turns 5  wall 14.6s  in=8 cache_read=120046 cache_new=8717 out=1915
+   tools {'Grep': 2, 'Read': 1, 'Edit': 1}
+   edited ['starlette/endpoints.py'] file_hit=1 func_hit=1
+
+=== starlette[12] gated: Include `HEAD` in the `Allow` header of `HTTPEndpoint` 405 responses (
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 10718.72it/s]
+   cost $0.01  turns 7  wall 21.6s  in=8 cache_read=141566 cache_new=10802 out=3289
+   tools {'Read': 3, 'Edit': 3}
+   edited ['starlette/endpoints.py', 'tests/test_endpoints.py'] file_hit=1 func_hit=1
+
+=== starlette[14] baseline: Escape path delimiters and leading `//` when building URLs (#3671)
+   cost $0.01  turns 8  wall 33.1s  in=14 cache_read=232518 cache_new=16255 out=5325
+   tools {'Grep': 3, 'Read': 3, 'Edit': 1}
+   edited ['starlette/routing.py'] file_hit=0 func_hit=0
+
+=== starlette[14] gated: Escape path delimiters and leading `//` when building URLs (#3671)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 10540.05it/s]
+   cost $0.01  turns 8  wall 25.9s  in=12 cache_read=193933 cache_new=10955 out=3732
+   tools {'Grep': 1, 'Read': 5, 'Edit': 1}
+   edited ['starlette/routing.py'] file_hit=0 func_hit=0
+
+=== starlette[15] baseline: Send response start immediately when GZipMiddleware cannot compress (#
+   cost $0.00  turns 3  wall 14.2s  in=6 cache_read=88297 cache_new=9412 out=1955
+   tools {'Read': 1, 'Edit': 1}
+   edited ['starlette/middleware/gzip.py'] file_hit=1 func_hit=1
+
+=== starlette[15] gated: Send response start immediately when GZipMiddleware cannot compress (#
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 10446.91it/s]
+   cost $0.00  turns 2  wall 21.2s  in=4 cache_read=61648 cache_new=7686 out=2741
+   tools {'Read': 1}
+   edited [] file_hit=0 func_hit=0
+
+=== starlette[20] baseline: Bracket IPv6 hostnames in `URL.replace()` (#3617)
+   cost $0.00  turns 4  wall 13.2s  in=8 cache_read=116047 cache_new=6169 out=1258
+   tools {'Grep': 1, 'Read': 1, 'Edit': 1}
+   edited ['starlette/datastructures.py'] file_hit=1 func_hit=1
+
+=== starlette[20] gated: Bracket IPv6 hostnames in `URL.replace()` (#3617)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 14697.68it/s]
+   cost $0.00  turns 3  wall 11.5s  in=6 cache_read=90538 cache_new=6899 out=1208
+   tools {'Read': 1, 'Edit': 1}
+   edited ['starlette/datastructures.py'] file_hit=1 func_hit=1
+
+=== starlette[24] baseline: Ignore Range when If-Range contains a weak ETag (#3567)
+   cost $0.00  turns 5  wall 11.8s  in=8 cache_read=115783 cache_new=6094 out=1157
+   tools {'Grep': 1, 'Read': 2, 'Edit': 1}
+   edited ['starlette/responses.py'] file_hit=1 func_hit=1
+
+=== starlette[24] gated: Ignore Range when If-Range contains a weak ETag (#3567)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 14193.32it/s]
+   cost $0.00  turns 3  wall 10.2s  in=6 cache_read=101040 cache_new=7785 out=1077
+   tools {'Read': 1, 'Edit': 1}
+   edited ['starlette/responses.py'] file_hit=1 func_hit=1
+
+=== starlette[27] baseline: Mark OpenTelemetryMiddleware as experimental (#3574)
+   cost $0.00  turns 7  wall 12.3s  in=8 cache_read=121754 cache_new=10219 out=1378
+   tools {'Grep': 2, 'Read': 2, 'Edit': 2}
+   edited ['docs/middleware.md', 'starlette/middleware/opentelemetry.py'] file_hit=1 func_hit=1
+
+=== starlette[27] gated: Mark OpenTelemetryMiddleware as experimental (#3574)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 8897.79it/s]
+   cost $0.00  turns 4  wall 14.6s  in=8 cache_read=131664 cache_new=5517 out=820
+   tools {'Read': 1, 'Grep': 1, 'Edit': 1}
+   edited ['starlette/middleware/opentelemetry.py'] file_hit=1 func_hit=1
+
+Total spent: $0.16

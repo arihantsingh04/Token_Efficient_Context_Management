@@ -1,0 +1,3 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 41391.84it/s]
+{"repo": "wt_starlette", "files": 88, "symbols": 2030, "loc_chars": 772445, "cold_s": 493.0, "warm_s": 1.3, "load_s": 0.38, "incr_s": 1.26, "incr_embedded": 1, "bm25_ms": 1.1, "bm25_scan_ms": 1.73, "dense_ms": 22.34, "plan_ms": 34.87, "peak_mb": 1219}

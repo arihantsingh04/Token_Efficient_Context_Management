@@ -1,0 +1,91 @@
+
+=== click[1] baseline: Forwards all user's parameters set in `PAGER`
+   cost $0.01  turns 9  wall 28.7s  in=10 cache_read=156862 cache_new=14018 out=5073
+   tools {'Grep': 2, 'Read': 1, 'Edit': 5}
+   edited ['src/click/_termui_impl.py'] file_hit=1 func_hit=1
+
+=== click[1] gated: Forwards all user's parameters set in `PAGER`
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 11981.66it/s]
+   cost $0.01  turns 7  wall 21.6s  in=8 cache_read=135092 cache_new=15690 out=3823
+   tools {'Read': 1, 'Edit': 5}
+   edited ['src/click/_termui_impl.py'] file_hit=1 func_hit=1
+
+=== click[6] baseline: Preserve declaration order of help option names
+   cost $0.00  turns 5  wall 12.2s  in=8 cache_read=120053 cache_new=8141 out=1035
+   tools {'Grep': 2, 'Read': 1, 'Edit': 1}
+   edited ['src/click/core.py'] file_hit=1 func_hit=1
+
+=== click[6] gated: Preserve declaration order of help option names
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 9765.84it/s]
+   cost $0.00  turns 3  wall 8.8s  in=6 cache_read=90004 cache_new=8657 out=633
+   tools {'Read': 1, 'Edit': 1}
+   edited ['src/click/core.py'] file_hit=1 func_hit=1
+
+=== click[11] baseline: Do not trigger a `BytesWarning` under `python -bb`
+   cost $0.00  turns 5  wall 14.0s  in=8 cache_read=114872 cache_new=5945 out=1661
+   tools {'Grep': 2, 'Read': 1, 'Edit': 1}
+   edited ['src/click/types.py'] file_hit=1 func_hit=1
+
+=== click[11] gated: Do not trigger a `BytesWarning` under `python -bb`
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 12031.75it/s]
+   cost $0.01  turns 5  wall 18.5s  in=10 cache_read=184275 cache_new=19931 out=2235
+   tools {'Read': 2, 'Grep': 1, 'Edit': 1}
+   edited ['src/click/types.py'] file_hit=1 func_hit=1
+
+=== click[14] baseline: optimize split_arg_string with extend(...) instead of a for loop syste
+   cost $0.00  turns 4  wall 12.5s  in=8 cache_read=113207 cache_new=4871 out=743
+   tools {'Grep': 1, 'Read': 1, 'Edit': 1}
+   edited ['src/click/shell_completion.py'] file_hit=1 func_hit=1
+
+=== click[14] gated: optimize split_arg_string with extend(...) instead of a for loop syste
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 7273.21it/s]
+   cost $0.00  turns 3  wall 9.6s  in=6 cache_read=90812 cache_new=8920 out=765
+   tools {'Read': 1, 'Edit': 1}
+   edited ['src/click/shell_completion.py'] file_hit=1 func_hit=1
+
+=== click[15] baseline: Fix `package_name` resolution when top-level module differs from distr
+   cost $0.00  turns 5  wall 20.3s  in=10 cache_read=149722 cache_new=8370 out=2735
+   tools {'Grep': 2, 'Read': 1, 'Edit': 1}
+   edited ['src/click/decorators.py'] file_hit=1 func_hit=1
+
+=== click[15] gated: Fix `package_name` resolution when top-level module differs from distr
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 12688.76it/s]
+   cost $0.00  turns 6  wall 19.8s  in=10 cache_read=154157 cache_new=9974 out=2325
+   tools {'Read': 3, 'Grep': 1, 'Edit': 1}
+   edited ['src/click/decorators.py'] file_hit=1 func_hit=1
+
+=== click[16] baseline: Fix double-bracketing of choices in synopsis
+   cost $0.00  turns 7  wall 21.0s  in=12 cache_read=176784 cache_new=8115 out=2661
+   tools {'Grep': 2, 'Read': 3, 'Edit': 1}
+   edited ['src/click/types.py'] file_hit=0 func_hit=0
+
+=== click[16] gated: Fix double-bracketing of choices in synopsis
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 6489.85it/s]
+   cost $0.01  turns 6  wall 22.4s  in=12 cache_read=191644 cache_new=11901 out=3073
+   tools {'Read': 2, 'Grep': 2, 'Edit': 1}
+   edited ['src/click/types.py'] file_hit=0 func_hit=0
+
+=== click[18] baseline: Support incremental output in the pager
+   cost $0.00  turns 7  wall 18.3s  in=10 cache_read=152781 cache_new=10624 out=2279
+   tools {'Grep': 1, 'Read': 3, 'Edit': 2}
+   edited ['CHANGES.rst', 'src/click/termui.py'] file_hit=1 func_hit=1
+
+=== click[18] gated: Support incremental output in the pager
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 5874.54it/s]
+   cost $0.00  turns 4  wall 12.0s  in=6 cache_read=91239 cache_new=10021 out=941
+   tools {'Read': 2, 'Edit': 1}
+   edited ['src/click/termui.py'] file_hit=1 func_hit=1
+
+=== click[29] baseline: Fix broken fish completion and multiline help string
+   cost $0.01  turns 16  wall 56.8s  in=18 cache_read=310698 cache_new=19627 out=9266
+   tools {'Grep': 4, 'Read': 6, 'Edit': 5}
+   edited ['CHANGES.rst', 'src/click/shell_completion.py', 'tests/test_shell_completion.py'] file_hit=1 func_hit=1
+
+=== click[29] gated: Fix broken fish completion and multiline help string
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 4545.42it/s]
+   cost $0.01  turns 5  wall 19.1s  in=8 cache_read=126281 cache_new=11325 out=2525
+   tools {'Read': 2, 'Grep': 1, 'Edit': 1}
+   edited ['src/click/shell_completion.py'] file_hit=1 func_hit=1
+
+Total spent: $0.18

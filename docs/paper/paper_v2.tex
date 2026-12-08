@@ -1,0 +1,460 @@
+\documentclass[conference,9pt]{IEEEtran}
+\IEEEoverridecommandlockouts
+% IEEE conference template, US letter, 9pt, two columns.
+% Abstract text in normal weight instead of the conference-mode bold default.
+\def\abstracttextfont{\normalfont}
+\usepackage{cite}
+\usepackage{amsmath}
+% Times New Roman everywhere: text (newtxtext) and math (newtxmath).
+% newtxmath already provides the AMS symbols, so amssymb/amsfonts are not loaded.
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{microtype}
+\usepackage{stfloats}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+% Tighter page margins and column gap than the IEEEtran defaults to save space.
+\usepackage[letterpaper,top=0.6in,bottom=0.7in,left=0.6in,right=0.6in,columnsep=0.2in]{geometry}
+
+% One author cell: name, college, city, email, centred and top-aligned.
+\newcommand{\authorcell}[2]{%
+\begin{tabular}[t]{@{}c@{}}
+{\large #1}\\[2pt]
+{\small\itshape ABES Engineering College (AKTU)}\\
+{\small Ghaziabad, India}\\
+{\small #2}
+\end{tabular}}
+
+% Page-safe formatting: preserve IEEEtran content while improving wrapping and spacing.
+\emergencystretch=1.5em
+\setlength{\tabcolsep}{3pt}
+\setlength{\floatsep}{6pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{7pt plus 1pt minus 1pt}
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{8pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlist{nosep,leftmargin=*}
+\setlist[itemize]{leftmargin=*}
+\setlist[enumerate]{leftmargin=*}
+\renewcommand{\arraystretch}{1.08}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,breakatwhitespace=false,
+breakautoindent=true,postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},frame=single,
+  keywordstyle=\color{blue},commentstyle=\color{gray},language=Python,
+  columns=fullflexible,numbers=left,numberstyle=\tiny,xleftmargin=1.5em}
+
+\begin{document}
+
+\title{Adaptive Context Compression and Confidence-Gated Plan Injection for Token-Efficient Coding Agents}
+
+\author{%
+\begin{tabular}{@{}c@{}}
+% Row 1: three authors, centred, equal gaps
+\begin{tabular}{@{}c@{\hspace{2.5em}}c@{\hspace{2.5em}}c@{}}
+\authorcell{Aayush Verma}{Aayush04082004@gmail.com} &
+\authorcell{Amit Kumar Yadav}{kumaramityadav214@gmail.com} &
+\authorcell{Andliv Shukla}{andlivshukla72@gmail.com}
+\end{tabular}\\[6pt]
+% Row 2: two authors, centred under row 1, same gap
+\begin{tabular}{@{}c@{\hspace{2.5em}}c@{}}
+\authorcell{Arihant Singh}{arihants2004@gmail.com} &
+\authorcell{Deepak Aneja}{deepak.aneja@abes.ac.in}
+\end{tabular}
+\end{tabular}}
+
+\maketitle
+
+\begin{abstract}\normalsize\mdseries
+Our earlier system turned a coding task into a compact ``change plan'' built from a repository's dependency graph, but it left three things open. Its compression was a fixed rule with no budget. It was evaluated only on the repositories we developed it on. And when a frontier agent was given the plan as a tool, the agent did not get cheaper. This paper closes those gaps. We add an adaptive compressor that solves a multiple-choice knapsack: every candidate symbol is shown as full code, a query-focused skeleton, a signature line or not at all, according to a measured rank prior and its real token cost. We also add a confidence gate that decides whether the plan is presented as a directive or as unverified leads. We evaluated on 120 development tasks and 60 held-out tasks mined from six Python projects, with all tuned parameters chosen leave-one-repository-out and frozen before the held-out repositories were scored. At a 2,000-token budget on the held-out tasks, the compressor shows the model 15.0 points more of the code it needs than top-$k$ truncation (16 tasks better, none worse, $p=0.0004$), with the same full-code coverage. With the gated plan in the prompt, Claude Code needed 25--27\% fewer turns, made 34--43\% fewer file reads and used 17\% fewer input tokens on two model tiers (all $p\le0.004$, 256 runs), without a significant change in correctness. Dollar cost barely moved, and ranking changes that helped the development repositories did not transfer. We report those results too.
+\end{abstract}
+
+\begin{IEEEkeywords}\normalsize
+AI Coding Agents, Context Compression, Knapsack Optimization, Hybrid Retrieval, Dependency Graph, Held-out Evaluation, Model Context Protocol, Token Optimization
+\end{IEEEkeywords}
+
+\section{Introduction}
+Coding agents such as Claude Code, Cursor and Antigravity spend most of their tokens finding code, not writing it. Our earlier system~\cite{verma2026v1} attacked that cost. It parses a repository with tree-sitter~\cite{treesitter} into a graph of functions, classes, imports and calls, retrieves the symbols relevant to a plain-English task with UniXcoder~\cite{guo2022unixcoder} and BM25~\cite{robertson2009bm25}, and writes a change plan: what to edit, what calls it, and related signatures. On 120 commit-derived tasks the plan was 95.8\% smaller than the files it drew from.
+
+That work ended with three open problems, and they became the objectives of this one. First, the compression was a fixed rule: the top three symbols in full and the rest as signatures. It had no notion of a budget and no notion of size, so one long function could take the whole brief. Second, every number came from the four repositories the system was built on, so we could not tell real improvements from tuning. Third, given the plan as a Model Context Protocol (MCP)~\cite{anthropic2024mcp} tool, Claude Opus 5 called it in three of eight runs and spent 35\% \emph{more}. A small pilot suggested that pasting the plan into the prompt works better, but only when the plan is precise.
+
+\subsection{Objectives}
+\begin{enumerate}
+\item \textbf{Adaptive Context Compression.} Fit the context to a token budget, deciding per symbol how much code to show from how likely it is to matter and how much it costs.
+\item \textbf{Performance Evaluation and Comparative Analysis.} Compare retrievers, compressors and agent integrations against baselines on held-out repositories, with paired statistics and negative results reported.
+\item \textbf{Framework Optimization and Scalability.} Remove bottlenecks found by profiling and measure behaviour from 770 to 45,000 symbols.
+\end{enumerate}
+
+\subsection{Key Contributions}
+\begin{itemize}
+\item A budgeted, multiple-choice-knapsack compressor with four rendering levels and a rank prior measured from data (Section~\ref{sec:compress}).
+\item A confidence gate for plan injection, motivated by a measured failure mode: confident wrong plans stop agents exploring (Section~\ref{sec:gate}).
+\item A graph \emph{corroboration} rule that replaces score inheritance, which was the cause of the rank loss in our earlier system.
+\item Three engineering fixes found while benchmarking: a cache race that lost 90\% of vectors, quadratic import resolution, and full-scan BM25 (Section~\ref{sec:opt}).
+\item An evaluation on 180 tasks from six repositories (60 held-out) and 256 agent runs on two models. It shows what transferred and what did not.
+\end{itemize}
+
+\section{Related Work}
+\subsection{Code Context Compression}
+LongCodeZip~\cite{shi2025longcodezip} ranks function-level chunks by conditional perplexity under a small language model, then fills a budget with a knapsack over blocks. It reports up to 5.6$\times$ compression without loss in task performance. We borrow the knapsack framing but need no language model: our value comes from retrieval rank and our cost from the tokenizer~\cite{tiktoken}. Agentless~\cite{xia2024agentless} localises with file skeletons before editing. Our skeleton level is a query-focused version of that idea.
+
+\subsection{Graphs for Repository Context}
+Aider ranks a tree-sitter tag graph with PageRank~\cite{aider2024}. RepoGraph~\cite{ouyang2025repograph} adds a line-level code graph to SWE-bench agents~\cite{jimenez2024swebench} and finds that 1-hop context helps, while broader 2-hop context lowers resolution below the baseline. That matches what we saw when graph neighbours were allowed to outrank direct matches.
+
+\subsection{Context for Coding Agents}
+Gloaguen et al.~\cite{gloaguen2026agentsmd} found that repository-level context files often lower agent success and raise cost by over 20\%, because agents follow unnecessary instructions. Lulla et al.~\cite{lulla2026agentsmd} report lower median runtime and fewer output tokens with concise, developer-written files. Anthropic's guidance on context engineering~\cite{anthropic2025context} recommends a hybrid: some context up front and the rest fetched just in time. Our results agree with all three, and the confidence gate is our answer to the first.
+
+\subsection{Code Retrieval}
+BM25 over identifiers is a strong baseline for code search~\cite{jimenez2024swebench}. Gandhi et al.~\cite{gandhi2025repo} retrieve over commit history. Recent code embedding models derived from code generators~\cite{kryvosheieva2025jina} outperform encoder-only models such as UniXcoder.
+
+\section{System Overview and Changes}
+Fig.~\ref{fig:pipe} shows the new pipeline. Indexing is as in~\cite{verma2026v1}: tree-sitter symbols, a NetworkX~\cite{hagberg2008networkx} graph with \texttt{contains}/\texttt{imports}/\texttt{calls} edges, FAISS~\cite{johnson2021faiss} embeddings, BM25 over split identifiers, and a content-hash embedding cache. The query path changes in four places.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    box/.style={draw=black!60, rounded corners=2pt, minimum width=20mm, minimum height=7.5mm,
+        align=center, font=\scriptsize, inner sep=1.5pt},
+    arr/.style={-{Latex[length=1.8mm]}, thick}]
+  \node[box, fill=teal!12] (q) {Task\\(plain English)};
+  \node[box, fill=orange!20, right=5mm of q] (r) {Hybrid search\\pool 100 each};
+  \node[box, fill=red!12, right=5mm of r] (g) {Graph\\corroboration};
+  \node[box, fill=red!12, below=6mm of g] (k) {Knapsack packer\\budget $B$};
+  \node[box, fill=blue!10, left=5mm of k] (c) {Confidence\\gate};
+  \node[box, fill=green!15, left=5mm of c] (b) {Plan or leads\\in the prompt};
+  \draw[arr] (q) -- (r); \draw[arr] (r) -- (g); \draw[arr] (g) -- (k);
+  \draw[arr] (k) -- (c); \draw[arr] (c) -- (b);
+\end{tikzpicture}}
+\caption{The new query path: ranked candidates are packed into a token budget, then presented as a directive plan or as low-confidence leads.}
+\label{fig:pipe}
+\end{figure}
+
+\textbf{Deeper candidate pools.} Each retriever now returns 100 candidates instead of $3k=18$. With a shallow pool, a symbol ranked 19th by one retriever received zero from it in the fusion $S=0.6\cos+0.4\,\widehat{\mathrm{BM25}}$.
+
+\textbf{Graph corroboration.} Our earlier system let callers inherit $0.9\,S$ and callees $0.6\,S$ from each seed, so a caller could outrank the true target. Now a retrieved candidate $d$ that calls or is called by $k_d$ of the top-6 seeds gets
+\begin{equation}
+S'(d)=S(d)\,(1+\gamma k_d),\qquad \gamma=0.1,
+\label{eq:corr}
+\end{equation}
+and symbols reached only through the graph are listed after every retrieved candidate.
+
+\textbf{Precision-first plans.} At most three edit targets, never a test file, and the whole brief fitted to a budget (default 2,500 tokens) by the packer of Section~\ref{sec:compress}.
+
+\textbf{Optional embedder.} \texttt{jina-code-embeddings-0.5b}~\cite{kryvosheieva2025jina} is a Qwen2.5-Coder-based retriever with last-token pooling and instruction prefixes. It runs as a standard \texttt{transformers} architecture, so no repository code is executed at load time.
+
+\section{Adaptive Context Compression}
+\label{sec:compress}
+Each of the $N=20$ best candidates $i$ can be rendered at a level $l\in\{0,1,2,3\}$: omitted; a signature line with path and line range; a \emph{skeleton}; or full code. The skeleton keeps the header lines, the first docstring line and every line that shares an identifier token with the task, and collapses gaps to ``\ldots''. Let $c_i(l)$ be the real cl100k token count of rendering $l$ and $u(l)$ its utility. The packer solves
+\begin{equation}
+\max_{l_1..l_N}\ \sum_i w_i\,u(l_i)\quad\text{s.t.}\quad \sum_i c_i(l_i)\le B .
+\label{eq:knap}
+\end{equation}
+
+\textbf{Where the weights come from.} Fused retrieval scores are flat (most candidates sit between 0.4 and 0.9), so they say little about how likely rank 8 is to matter. We measured that directly instead. On the development tasks, the share of gold symbols at rank $r$ falls from 0.24 at rank 1 roughly as $r^{-0.8}$. We therefore set $w_i=r_i^{-\alpha}$. A score-confidence factor $(s_i/s_1)^\beta$ was also tried. Leave-one-repository-out (LORO) tuning chose $\alpha=0.8$, $\beta=0$ and $u=(0,0.3,0.4,1)$ in every fold, so the confidence factor is off. The top ten candidates are first given a signature floor, because pointers are cheap and keep breadth. Algorithm~\ref{alg:pack} then upgrades greedily by value per token, which is the standard approximation for this problem.
+
+\begin{algorithm}[!t]
+\caption{Budgeted Multi-Level Packing}
+\label{alg:pack}
+\begin{algorithmic}[1]
+\Require ranked candidates $1..N$, costs $c_i(l)$, budget $B$
+\Ensure rendering level $l_i$ for every candidate
+\State $l_i \gets 1$ for $i\le10$ if it fits, else $0$;\ \ $U \gets \sum_i c_i(l_i)$
+\Loop
+    \State $(i^*,l^*) \gets \arg\max_{i,\,l>l_i,\,U+\Delta c\le B}\ \frac{w_i\,(u(l)-u(l_i))}{c_i(l)-c_i(l_i)}$
+    \If{no upgrade fits}
+        \State \Return $l$
+    \EndIf
+    \State $U \gets U + c_{i^*}(l^*) - c_{i^*}(l_{i^*})$;\ \ $l_{i^*} \gets l^*$
+\EndLoop
+\end{algorithmic}
+\end{algorithm}
+
+The packer is used both by \texttt{plan\_change(token\_budget)} and by Q\&A context (\texttt{compress\_context(budget)}). Unlike the fixed rule, the packed candidates always fit the budget they are given, and a large function that is unlikely to matter no longer pushes out several small likely ones.
+
+\section{Confidence-Gated Plan Injection}
+\label{sec:gate}
+A 16-task pilot with Claude Haiku 5.5 put the new plan into the prompt with our earlier directive wording (``trust it; read other files only if the plan is clearly insufficient''). Input tokens fell by 30\%, but the share of runs that edited the gold function fell from 91\% to 81\%. In every miss the plan was off target, and the agent had stopped exploring because the plan sounded certain.
+
+We looked for a signal that predicts a wrong plan. On the development tasks, the top fused score predicts whether a gold function is among the plan's first three targets with AUC 0.73. This is better than the score gap (0.65) or agreement between the two retrievers (0.64--0.69). With threshold $\tau=0.6$, 51\% of plans above it are right, against 14\% below. On the held-out repositories, which played no part in choosing it, the same threshold separates 72\% from 17\% (AUC 0.78). Plans above $\tau$ are injected as a directive. Plans below are cut to about 600 tokens and introduced as ``leads with LOW confidence: use them only as starting points and explore the repository as you normally would''. The same wording is used by our Claude Code hook and by the benchmark harness.
+
+\section{Framework Optimization}
+\label{sec:opt}
+Benchmarking at scale exposed three defects. Each fix is checked by a test.
+
+\textbf{Shared embedding cache.} Every indexer rewrote one shared cache file. With four concurrent writers the old code kept 40 of 400 vectors. The fix takes a cross-process lock, re-reads and merges under the lock, and replaces the file atomically; all 400 are kept.
+
+\textbf{Import resolution.} Resolving a module suffix scanned every file for every import, which took 186 million \texttt{str.endswith} calls on django. A segment-suffix index built once resolves all 29,483 django imports \emph{identically} in 0.37\,s instead of 14.5\,s ($39\times$), and cuts django's re-index from 43.7\,s to 27.9\,s.
+
+\textbf{BM25.} The scorer visited every document, and \texttt{add} recomputed the mean length from scratch, which made indexing quadratic. An inverted index and a running total return identical scores on 200 random queries over 3,000 documents. Ties now break by symbol id, so runs are reproducible.
+
+\section{Evaluation}
+\label{sec:eval}
+\subsection{Setup}
+\label{sec:setup}
+\textbf{Tasks.} The development set is our earlier 120 tasks from click, flask, httpx and requests. The commit message is the task, and the symbols in the parent version that overlap the diff are the gold answer. We mined 60 held-out tasks the same way from werkzeug and starlette (58 with function-level gold). They were scored once, after every parameter had been frozen. Tuned parameters ($\gamma$, $\alpha$, $\beta$, $u$) were chosen leave-one-repository-out on the development set.
+
+\textbf{Statistics.} All comparisons are paired per task. We report the mean difference, a 10,000-sample bootstrap 95\% CI, the number of tasks better and worse, and the Wilcoxon signed-rank $p$. Hardware is a 16\,GB laptop CPU with no GPU, and tokens are counted with cl100k.
+
+\subsection{Retrieval: What Transferred and What Did Not}
+Table~\ref{tab:retr} shows engine-level results. On the development set the new configuration improves every metric. MRR rises by 0.092 (CI $[0.048,0.139]$, 39 tasks better and 13 worse, $p=0.0001$), and File-R@5, File-R@10 and Func-R@5 are also significant. On the held-out set the same configuration changes nothing significantly (MRR $+0.008$, $p=0.66$; Func-R@10 $-4.3$, $p=0.17$). The pool size was chosen while looking at development data, and the held-out repositories start far higher (v1 MRR 0.43 against 0.25), so the development gain was largely fitted. One diagnosis does hold on both sets: blending inherited graph scores lowers MRR relative to the same pool without the graph (0.307$\to$0.282 on development, 0.433$\to$0.375 held-out), and corroboration (Eq.~\ref{eq:corr}) does not.
+
+\begin{table}[htbp]
+\caption{Localisation, Development (120 Tasks) and Held-out (60 Tasks); Recall and Hit in \%}
+\label{tab:retr}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\hline
+\textbf{Set} & \textbf{System} & \textbf{File} & \textbf{File} & \textbf{Func} & \textbf{Func} & \textbf{Hit} & \textbf{MRR} \\
+ & & \textbf{R@5} & \textbf{R@10} & \textbf{R@5} & \textbf{R@10} & \textbf{@10} & \\
+\hline
+Dev & v1 & 58.8 & 67.9 & 30.0 & 41.3 & 54.0 & 0.246 \\
+Dev & v2 & \textbf{67.8} & \textbf{75.6} & \textbf{36.9} & \textbf{45.5} & \textbf{60.2} & \textbf{0.338} \\
+\hline
+Held-out & v1 & 68.9 & 75.8 & 38.1 & 46.9 & 63.8 & 0.427 \\
+Held-out & v2 & 67.2 & 76.4 & 36.4 & 42.7 & 63.8 & 0.435 \\
+Held-out & v2 + jina & \textbf{73.6} & \textbf{80.3} & \textbf{40.0} & \textbf{49.3} & \textbf{67.2} & \textbf{0.478} \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+The change that did transfer was the embedder. Replacing UniXcoder with jina-code-0.5b, with every other setting frozen, is the best system on all six held-out metrics. Against v2 with UniXcoder, Func-R@10 rises 6.6 points (bootstrap CI $[0.2,13.7]$, Wilcoxon $p=0.07$). Dense retrieval alone gains 11.2 points (22 tasks better and 8 worse, $p=0.05$). No single metric is significant at $n=60$, so we report a consistent direction rather than a proven gain. We also tried and rejected, on the development set and LORO-tuned: a commit-history file prior~\cite{gandhi2025repo} ($+0.7$ Func-R@10), whole-identifier BM25 tokens (MRR $-0.011$) and reciprocal rank fusion (no gain once the pool is deep).
+
+\subsection{Adaptive Compression}
+For each task we rendered the top 20 candidates at every level and compared three strategies at the same token spend:
+\begin{itemize}
+\item \emph{fixed}, our earlier rule: top-$n$ in full plus signatures for the rest of the top 10, with $n=0..6$;
+\item \emph{truncate}: full code in rank order until the budget is full;
+\item \emph{adaptive}: the packer of Section~\ref{sec:compress}.
+\end{itemize}
+``Gold shown'' is the share of gold functions present at any level; ``gold in full'' is the share present as full code. Fig.~\ref{fig:comp} and Table~\ref{tab:comp} give the results.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=4cm, xmin=0, xmax=3700, ymin=15, ymax=66,
+  xlabel={tokens in the context (cl100k)}, ylabel={gold symbols shown (\%)},
+  legend style={at={(0.5,1.02)},anchor=south,legend columns=3,font=\scriptsize,draw=none},
+  ymajorgrids, grid style={gray!30}, tick label style={font=\scriptsize}, label style={font=\scriptsize}]
+\addplot[blue!70!black, thick, mark=*, mark size=1.6pt] coordinates {(490,46.1) (989,49.9) (1471,56.8) (1914,61.5) (2589,61.5) (2984,61.5) (3454,61.5)};
+\addplot[teal, thick, mark=square*, mark size=1.5pt] coordinates {(382,26.5) (847,34.4) (1312,45.0) (1768,46.5) (2451,52.2) (2929,56.8) (3495,60.6)};
+\addplot[orange!90!black, only marks, mark=diamond*, mark size=2pt] coordinates {(368,44.9) (493,44.9) (690,44.9) (854,44.9) (976,44.9) (1133,44.9) (1265,44.9)};
+\legend{adaptive (ours), truncate, fixed top-$n$ (v1)}
+\end{axis}
+\end{tikzpicture}
+\caption{Held-out tasks: share of the needed symbols that reach the model, by context size.}
+\label{fig:comp}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Adaptive Packer vs. Truncation at the Same Budget (Points; Tasks Better/Worse; Wilcoxon $p$)}
+\label{tab:comp}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrlll}
+\hline
+\textbf{Set} & \textbf{Budget} & \textbf{Gold shown} & \textbf{Gold in full} & \textbf{File coverage} \\
+\hline
+Dev & 2,000 & $+16.6$, 31/0, $<$.0001 & $+2.9$, n.s. & $+12.4$, 23/0, $<$.0001 \\
+Held-out & 1,500 & $+11.7$, 14/0, .0009 & $-5.0$, n.s. & $+6.1$, 7/0, .016 \\
+Held-out & 2,000 & $\mathbf{+15.0}$, 16/0, .0004 & $-0.3$, n.s. & $+5.6$, 6/0, .031 \\
+Held-out & 3,000 & $+9.3$, 10/0, .002 & $+3.2$, n.s. & $+3.9$, 4/0, .13 \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+At the budgets a plan uses, the packer shows the agent far more of the code it will need. Breadth is never lower on any task, and full-code coverage is statistically unchanged. The fixed rule cannot use more budget, and truncation needs about 3.5k tokens to match what the packer shows at 1.9k. Against the fixed rule at that rule's own spend (about 1,000 tokens), gold shown is higher by 3.3 points on development and 2.3 points held-out, again with no task worse. The packer always stays within its budget, which the fixed rule cannot. A whole plan adds caller and file lists on top of the packed code, so it can pass its 2,500-token target: 43\% of plans did, by at most 30\% (largest 3,254 tokens). Plans became 19\% smaller than v1's (2,385 against 2,943 tokens on development) while containing more gold functions (43.6\% against 38.8\%). On held-out repositories the plan is 2,057 tokens against 96,622 for the files it draws from. The cost is at very small budgets: at about 850 tokens, truncation puts 7.2 points more gold functions in full ($p=0.04$), because the packer spends those tokens on breadth.
+
+\subsection{Agents with the Plan in the Prompt}
+\label{sec:agent}
+We ran Claude Code headless with shell, web and sub-agents disabled and a 25-turn cap. The 32 tasks are the 8 from our Opus study, 8 more from click and flask, and 16 from the held-out repositories, the extra tasks chosen by seed. The two conditions are \emph{baseline} (task only) and \emph{gated} (gated plan, then the task). Claude Haiku 5.5 ran 3 times per task and condition (192 runs, \$1.02) and Claude Sonnet 5.5 once (64 runs, \$3.70)~\cite{anthropic2026models}. Correctness means that the diff edits a gold function. Table~\ref{tab:agent} and Fig.~\ref{fig:agent} give the paired results.
+
+\begin{table}[htbp]
+\caption{Gated Plan in the Prompt vs. Baseline, 32 Tasks (16 Held-out); Paired Change and Wilcoxon $p$}
+\label{tab:agent}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\hline
+\textbf{Metric} & \multicolumn{2}{c}{\textbf{Haiku 5.5} (3 runs)} & \multicolumn{2}{c}{\textbf{Sonnet 5.5} (1 run)} \\
+ & change & $p$ & change & $p$ \\
+\hline
+turns & $\mathbf{-25\%}$ & .0003 & $\mathbf{-27\%}$ & $<$.0001 \\
+Read/Grep/Glob calls & $\mathbf{-34\%}$ & .0003 & $\mathbf{-43\%}$ & .0001 \\
+input tokens (incl.\ cache) & $\mathbf{-17\%}$ & .0002 & $\mathbf{-17\%}$ & .0003 \\
+wall time & $\mathbf{-16\%}$ & .0003 & $\mathbf{-23\%}$ & .004 \\
+cost (USD) & $-10\%$ & .09 & $+5\%$ & .17 \\
+gold function edited & 89$\to$85\% & .59 & 97$\to$88\% & .38 \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, bar width=4pt, width=\columnwidth, height=4.2cm, xmin=-60, xmax=20,
+  xlabel={change vs.\ baseline (\%), 95\% bootstrap CI},
+  symbolic y coords={cost,wall,tokens,reads,turns}, ytick={cost,wall,tokens,reads,turns},
+  yticklabels={cost (USD),wall time,input tokens,file reads,turns},
+  legend style={at={(0.5,1.02)},anchor=south,legend columns=2,font=\scriptsize,draw=none},
+  xmajorgrids, grid style={gray!30}, tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  enlarge y limits=0.15]
+\addplot[fill=blue!25, draw=blue!60, error bars/.cd, x dir=both, x explicit]
+  coordinates {(-24.8,turns) += (9.6,0) -= (8.2,0) (-33.8,reads) += (13.0,0) -= (11.7,0)
+    (-16.6,tokens) += (8.4,0) -= (8.4,0) (-16.3,wall) += (6.9,0) -= (6.6,0)
+    (-10.0,cost) += (8.2,0) -= (7.2,0)};
+\addplot[fill=red!35, draw=red!70!black, error bars/.cd, x dir=both, x explicit]
+  coordinates {(-27.0,turns) += (5.6,0) -= (5.6,0) (-42.9,reads) += (11.9,0) -= (11.6,0)
+    (-17.4,tokens) += (8.2,0) -= (7.7,0) (-23.4,wall) += (15.2,0) -= (14.1,0)
+    (5.2,cost) += (7.7,0) -= (6.7,0)};
+\legend{Haiku 5.5, Sonnet 5.5}
+\end{axis}
+\end{tikzpicture}
+\caption{Effect of the gated plan on agent work: paired change per task (32 tasks).}
+\label{fig:agent}
+\end{figure}
+
+The plan reliably reduces the agent's work. Both models need about a quarter fewer turns and a third or more fewer searches and reads, and finish 16--23\% faster. This includes the held-out repositories: on werkzeug, Haiku's file reads fell by 45\% (8 of 8 tasks). Correctness changed by an amount the study cannot distinguish from noise. Three of Sonnet's four gated misses are plausible alternative fixes in the gold file or a neighbouring class, which a test run would settle and our edit-location measure cannot. Among Haiku's gated runs, plans marked confident led to the gold function in 88\% of runs and low-confidence ones in 79\%, so the gate orders plans in the right direction. It does not remove the harm. On the held-out task ``clean up on client disconnect'', a confident plan led Haiku away from the gold function in 3 of 3 runs, while the baseline found it in 3 of 3. We also did not run gated and ungated wording side by side on all tasks, so we cannot claim that the gate itself restores correctness.
+
+Dollar cost is where we expected more. The brief is new prompt text, billed at the cache-write rate on the first turn and the cache-read rate afterwards. The searches it replaces were mostly cache reads, which are already cheap. So the agent does less work and finishes sooner at about the same price: $-10\%$ for Haiku (CI excludes zero) and $+5\%$ for Sonnet (not significant).
+
+\subsection{Scalability}
+Table~\ref{tab:scale} measures seven repositories, each in a fresh process with an empty cache. Embedding django on a CPU would take hours, so that row uses synthetic vectors of the same dimension. Parsing, graph, BM25, FAISS search over 45k vectors and \texttt{plan\_change} are real, and the first-index time is estimated from the measured per-symbol cost of the other repositories (0.24\,s).
+
+\begin{table}[htbp]
+\caption{Scalability (UniXcoder, Laptop CPU); Incr.\ = Re-index After Editing One File}
+\label{tab:scale}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\hline
+\textbf{Repo} & \textbf{Symbols} & \textbf{First} & \textbf{Load} & \textbf{Incr.} & \textbf{BM25 ms} & \textbf{Plan} & \textbf{Peak} \\
+ & & \textbf{index} & & & \textbf{inv./scan} & \textbf{ms} & \textbf{MB} \\
+\hline
+requests & 770 & 188\,s & 0.34\,s & 1.0\,s & 0.7/1.1 & 31 & 1,184 \\
+httpx & 1,243 & 295\,s & 0.17\,s & 0.7\,s & 0.9/1.4 & 33 & 1,220 \\
+flask & 1,602 & 364\,s & 0.12\,s & 1.0\,s & 1.2/1.5 & 30 & 1,184 \\
+click & 1,803 & 471\,s & 0.12\,s & 1.1\,s & 1.3/2.2 & 39 & 1,199 \\
+starlette & 2,030 & 493\,s & 0.38\,s & 1.3\,s & 1.1/1.7 & 35 & 1,219 \\
+werkzeug & 2,587 & 748\,s & 0.22\,s & 2.1\,s & 1.0/2.4 & 39 & 1,194 \\
+django & 45,073 & $\sim$3.2\,h$^*$ & 3.8\,s & 27.9\,s & 55/74 & 98 & 1,471 \\
+\hline
+\multicolumn{8}{l}{\scriptsize $^*$estimated; 28\,s without the embedding step.}
+\end{tabular}
+}
+\end{table}
+
+Queries scale well. From 770 to 45,073 symbols ($58\times$), \texttt{plan\_change} goes from 31 to 98\,ms and peak memory from 1.2 to 1.5\,GB, and an agent restart that loads the cache stays under 4\,s. The first index does not scale well. It is bound by CPU embedding at about four minutes per thousand symbols with UniXcoder, and about $5\times$ that with jina. Django's 28\,s incremental re-index is now dominated by re-parsing every file even though only one symbol is re-embedded.
+
+\subsection{Threats to Validity}
+Gold answers are the original author's change, so valid alternative fixes count as misses. Agents could not run tests, so correctness is a localisation proxy. The held-out set has 60 tasks, enough to detect large effects but not the 3--6 point differences we see for the embedder. All timings are from one machine, and the django first-index time is an estimate.
+
+\section{Comparison with Existing Approaches}
+Table~\ref{tab:compare} places the compressor among other ways of filling a context budget with code. The features of the other approaches are taken from their own descriptions~\cite{aider2024,shi2025longcodezip}; we did not re-measure them. LongCodeZip~\cite{shi2025longcodezip} is the closest in spirit. It also packs a budget at more than one granularity, but it scores chunks with a language model. Ours needs only retrieval ranks and a tokenizer, so it adds no model call and runs in milliseconds.
+
+\begin{table}[htbp]
+\caption{Context Selection Approaches Under a Token Budget}
+\label{tab:compare}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\hline
+\textbf{Feature} & \textbf{v1 fixed} & \textbf{Top-$k$} & \textbf{Aider} & \textbf{Long-} & \textbf{Ours} \\
+ & \textbf{rule} & \textbf{RAG} & \textbf{map} & \textbf{CodeZip} & \textbf{(v2)} \\
+\hline
+Token budget enforced & $\times$ & \checkmark & \checkmark & \checkmark & \checkmark \\
+Several detail levels per symbol & Partial & $\times$ & $\times$ & \checkmark & \checkmark \\
+Selection without an LLM call & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark \\
+Dependency graph & \checkmark & $\times$ & \checkmark & $\times$ & \checkmark \\
+Confidence-aware hand-off to agent & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark \\
+Held-out repos and agent runs & $\times$ & n/a & n/a & n/a & \checkmark \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+\section{Implementation Details}
+The system remains Python with a FastAPI~\cite{ramirez2023fastapi} backend, a React UI and an MCP server. Listing~\ref{lst:usage} shows the new interface. The returned plan carries its confidence and the wording to introduce it with, so the Claude Code hook, the benchmark harness and a user pasting into a chat window all present it the same way. The React plan view shows a confidence badge and the level each target was packed at. Every number in this paper can be regenerated from scripts in \texttt{backend/benchmark/} (\texttt{run\_retrieval}, \texttt{run\_compression}, \texttt{run\_agent}, \texttt{agent\_stats}, \texttt{run\_scale}), which are kept in the project repository together with the mined tasks and per-task result rows.
+
+\begin{lstlisting}[caption={Budgeted plan and gated injection},label={lst:usage}]
+engine = RepoEngine()
+engine.index("D:/YourRepository")
+plan = engine.plan_change(task, token_budget=2500)
+print(plan["confident"], plan["confidence"])
+# True 0.77  -> directive plan, else short leads
+prompt = (plan["preamble"] + "\n\n"
+          + plan["agent_brief"] + "\n\n" + task)
+ctx = engine.compress_context(
+    engine.retrieve(q), budget=1500, query=q)
+\end{lstlisting}
+
+\section{Lessons Learned}
+\textbf{Held-out data changed our conclusions.} Without the two held-out repositories, we would have reported a 37\% MRR improvement from ranking changes that do not generalise. The development numbers looked as convincing as the real ones.
+
+\textbf{A better model beat better heuristics.} All of our fusion and graph tuning moved held-out retrieval less than swapping in a stronger code embedder with no tuning at all.
+
+\textbf{For agents, placement and precision matter more than size.} Offered as a tool, the plan was often ignored and raised Opus 5's cost; placed in the prompt, it reliably cut the work of Haiku 5.5 and Sonnet 5.5. These used different models and plan versions, so they are not a controlled comparison. A long plan with tests in it widened the change, and a confident wrong plan stopped exploration. Telling the agent how much to trust the context mattered as much as the context itself.
+
+\textbf{Measure work, not only dollars.} Prompt caching makes reading cheap, so a large cut in turns, reads and latency can leave the bill nearly flat. Both should be reported.
+
+\textbf{Benchmarks find engineering bugs.} The cache race appeared only when two indexers ran at once, and the quadratic resolver only at 45k symbols. Neither showed up in unit tests on small fixtures.
+
+\section{Limitations and Future Work}
+\label{sec:limits}
+\textbf{Ranking.} Ranking is still the bottleneck: Function-Recall@10 is 43--49\%. A learned reranker over the labelled tasks, and a jina fusion weight tuned on the full development set, are the next experiments.
+
+\textbf{Confidence calibration.} The threshold was calibrated on commit titles with UniXcoder, so vague prompts can score as confident, and another embedder needs its own threshold.
+
+\textbf{Indexing cost.} A per-file parse cache would remove most of the large-repository re-index time, and a GPU or a smaller embedder would cut first indexing.
+
+\textbf{Correctness.} Agent correctness is measured by edit location; a test-based check is needed before claiming that correctness is preserved.
+
+\textbf{Language coverage.} The parser handles fourteen programming languages, but the benchmark covers Python only; running the same study on the other languages is the next step.
+
+\section{Conclusion}
+This work met its three objectives, but not every idea worked. The adaptive compressor shows the agent substantially more of the code it needs within the same budget, and that result held on repositories never used for tuning. Placing a confidence-gated plan in the prompt cut agent turns by a quarter and reads by a third on two model tiers, with no statistically significant change in correctness. Profiling-driven fixes made the framework correct under concurrency and usable at 45k symbols. Equally, ranking changes that looked strong on our own repositories did not transfer, and lower token use did not become lower cost. The broader lesson is that a context system for agents should be judged on held-out code and on what the agent actually does, not on the size of the context alone.
+
+\balance
+\begin{thebibliography}{00}
+\bibitem{verma2026v1} A. Verma, A. K. Yadav, A. Shukla, A. Singh, and D. Aneja, ``Enhancing coding agent performance and cost efficiency using dependency awareness,'' manuscript, ABES Engineering College, Ghaziabad, 2026.
+\bibitem{treesitter} M. Brunsfeld et al., ``Tree-sitter: An incremental parsing system for programming tools,'' GitHub repository, 2024.
+\bibitem{guo2022unixcoder} D. Guo, S. Lu, N. Duan, Y. Wang, M. Zhou, and J. Yin, ``UniXcoder: Unified cross-modal pre-training for code representation,'' in \emph{Proc. ACL}, 2022, pp. 7212--7225.
+\bibitem{robertson2009bm25} S. Robertson and H. Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \emph{Found. Trends Inf. Retr.}, vol. 3, no. 4, pp. 333--389, 2009.
+\bibitem{anthropic2024mcp} Anthropic, ``Model Context Protocol specification,'' Technical documentation, 2024.
+\bibitem{shi2025longcodezip} Y. Shi, Y. Qian, H. Zhang, B. Shen, and X. Gu, ``LongCodeZip: Compress long context for code language models,'' in \emph{Proc. ASE}, 2025, arXiv:2510.00446.
+\bibitem{tiktoken} OpenAI, ``tiktoken: A fast BPE tokeniser for use with OpenAI's models,'' GitHub repository, 2023.
+\bibitem{xia2024agentless} C. S. Xia, Y. Deng, S. Dunn, and L. Zhang, ``Agentless: Demystifying LLM-based software engineering agents,'' arXiv preprint arXiv:2407.01489, 2024.
+\bibitem{aider2024} P. Gauthier, ``Repository map,'' Aider documentation, \url{https://aider.chat/docs/repomap.html}, 2024.
+\bibitem{ouyang2025repograph} S. Ouyang, W. Yu, K. Ma, Z. Xiao, Z. Zhang, M. Jia, J. Han, H. Zhang, and D. Yu, ``RepoGraph: Enhancing AI software engineering with repository-level code graph,'' in \emph{Proc. ICLR}, 2025.
+\bibitem{jimenez2024swebench} C. E. Jim\'enez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan, ``SWE-bench: Can language models resolve real-world GitHub issues?'' in \emph{Proc. ICLR}, 2024.
+\bibitem{gloaguen2026agentsmd} T. Gloaguen, N. M\"undler-Sasahara, M. N. M\"uller, V. Raychev, and M. Vechev, ``Evaluating AGENTS.md: Are repository-level context files helpful for coding agents?'' arXiv preprint arXiv:2602.11988, 2026.
+\bibitem{lulla2026agentsmd} J. L. Lulla, S. Mohsenimofidi, M. Galster, J. M. Zhang, S. Baltes, and C. Treude, ``On the impact of AGENTS.md files on the efficiency of AI coding agents,'' arXiv preprint arXiv:2601.20404, 2026.
+\bibitem{anthropic2025context} Anthropic, ``Effective context engineering for AI agents,'' Anthropic Engineering, \url{https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents}, 2025.
+\bibitem{gandhi2025repo} S. Gandhi, L. Gao, and J. Callan, ``Repository-level code search with neural retrieval methods,'' arXiv preprint arXiv:2502.07067, 2025.
+\bibitem{kryvosheieva2025jina} D. Kryvosheieva, S. Sturua, M. G\"unther, and H. Xiao, ``Efficient code embeddings from code generation models,'' in \emph{NeurIPS Workshop on Deep Learning for Code}, 2025, arXiv:2508.21290.
+\bibitem{hagberg2008networkx} A. A. Hagberg, D. A. Schult, and P. J. Swart, ``Exploring network structure, dynamics, and function using NetworkX,'' in \emph{Proc. SciPy}, 2008, pp. 11--15.
+\bibitem{johnson2021faiss} J. Johnson, M. Douze, and H. J\'egou, ``Billion-scale similarity search with GPUs,'' \emph{IEEE Trans. Big Data}, vol. 7, no. 3, pp. 535--547, 2021.
+\bibitem{anthropic2026models} Anthropic, ``Claude models overview,'' Technical documentation, 2026.
+\bibitem{ramirez2023fastapi} S. Ram\'irez, ``FastAPI: Modern, fast web framework for building APIs with Python,'' Official documentation, 2023.
+\end{thebibliography}
+
+\end{document}

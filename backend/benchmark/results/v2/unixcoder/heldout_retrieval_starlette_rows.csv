@@ -1,0 +1,181 @@
+repo,sha,task,variant,brief_tokens,embedded,file_recall@10,file_recall@5,full_files_tokens,func_recall@10,func_recall@5,graph_only_gold,hit@10,hit@5,index_s,latency_ms,mrr,n_gold_files,n_gold_funcs,plan_code_recall,plan_file_recall,plan_func_recall,repo_tokens,symbols
+starlette,a85a5c36d7,Substitute URL path parameters in a single pass (#3725),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,3.5,14.8,0.0,2,1,,,,,2151
+starlette,a85a5c36d7,Substitute URL path parameters in a single pass (#3725),dense,,0,0.5,0.5,,1.0,0.0,,1,0,3.5,183.1,0.16666666666666666,2,1,,,,,2151
+starlette,a85a5c36d7,Substitute URL path parameters in a single pass (#3725),hybrid,,0,0.5,0.5,,0.0,0.0,,0,0,3.5,196.0,0.0,2,1,,,,,2151
+starlette,a85a5c36d7,Substitute URL path parameters in a single pass (#3725),hybrid+graph,2511,0,0.5,0.5,106383,0.0,0.0,0,0,0,3.5,92.8,0.0,2,1,1.0,0.5,0.0,186806,2151
+starlette,a85a5c36d7,Substitute URL path parameters in a single pass (#3725),hybrid+graph-blend,,0,0.5,0.5,,0.0,0.0,,0,0,3.5,50.6,0.0,2,1,,,,,2151
+starlette,a85a5c36d7,Substitute URL path parameters in a single pass (#3725),v1,,0,1.0,1.0,,0.0,0.0,,0,0,3.5,71.3,0.0,2,1,,,,,2151
+starlette,6b8b6126b8,Finalize URL-encoded form parsing at stream exhaustion (#3599),bm25,,0,1.0,1.0,,0.5,0.5,,1,1,2.5,14.5,1.0,2,2,,,,,2149
+starlette,6b8b6126b8,Finalize URL-encoded form parsing at stream exhaustion (#3599),dense,,0,0.5,0.5,,0.0,0.0,,0,0,2.5,125.8,0.0,2,2,,,,,2149
+starlette,6b8b6126b8,Finalize URL-encoded form parsing at stream exhaustion (#3599),hybrid,,0,1.0,1.0,,0.5,0.0,,1,0,2.5,107.8,0.125,2,2,,,,,2149
+starlette,6b8b6126b8,Finalize URL-encoded form parsing at stream exhaustion (#3599),hybrid+graph,2560,0,1.0,1.0,135256,0.5,0.5,0,1,1,2.5,151.1,0.3333333333333333,2,2,0.5,0.5,0.5,186724,2149
+starlette,6b8b6126b8,Finalize URL-encoded form parsing at stream exhaustion (#3599),hybrid+graph-blend,,0,1.0,1.0,,0.5,0.5,,1,1,2.5,174.4,0.2,2,2,,,,,2149
+starlette,6b8b6126b8,Finalize URL-encoded form parsing at stream exhaustion (#3599),v1,,0,1.0,1.0,,0.5,0.5,,1,1,2.5,76.6,0.25,2,2,,,,,2149
+starlette,b973efd615,Build URL-encoded form fields in parser callbacks (#3724),bm25,,0,1.0,1.0,,0.4444444444444444,0.3333333333333333,,1,1,2.1,13.0,1.0,2,9,,,,,2149
+starlette,b973efd615,Build URL-encoded form fields in parser callbacks (#3724),dense,,0,1.0,0.5,,0.6666666666666666,0.3333333333333333,,1,1,2.1,78.6,1.0,2,9,,,,,2149
+starlette,b973efd615,Build URL-encoded form fields in parser callbacks (#3724),hybrid,,0,1.0,1.0,,0.5555555555555556,0.3333333333333333,,1,1,2.1,57.3,1.0,2,9,,,,,2149
+starlette,b973efd615,Build URL-encoded form fields in parser callbacks (#3724),hybrid+graph,2570,0,1.0,1.0,135301,0.4444444444444444,0.2222222222222222,0,1,1,2.1,76.9,1.0,2,9,0.5555555555555556,0.5,0.2222222222222222,186769,2149
+starlette,b973efd615,Build URL-encoded form fields in parser callbacks (#3724),hybrid+graph-blend,,0,1.0,1.0,,0.3333333333333333,0.2222222222222222,,1,1,2.1,108.8,0.5,2,9,,,,,2149
+starlette,b973efd615,Build URL-encoded form fields in parser callbacks (#3724),v1,,0,1.0,1.0,,0.4444444444444444,0.3333333333333333,,1,1,2.1,82.7,0.5,2,9,,,,,2149
+starlette,d7731e02c1,Compare `FormData` with repeated uploads without raising `TypeError` (#3619),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,2.4,17.3,0.0,2,1,,,,,2148
+starlette,d7731e02c1,Compare `FormData` with repeated uploads without raising `TypeError` (#3619),dense,,0,0.5,0.5,,0.0,0.0,,0,0,2.4,116.8,0.0,2,1,,,,,2148
+starlette,d7731e02c1,Compare `FormData` with repeated uploads without raising `TypeError` (#3619),hybrid,,0,0.5,0.5,,0.0,0.0,,0,0,2.4,102.9,0.0,2,1,,,,,2148
+starlette,d7731e02c1,Compare `FormData` with repeated uploads without raising `TypeError` (#3619),hybrid+graph,2713,0,1.0,0.5,158381,0.0,0.0,0,0,0,2.4,85.7,0.0,2,1,0.0,0.5,0.0,186606,2148
+starlette,d7731e02c1,Compare `FormData` with repeated uploads without raising `TypeError` (#3619),hybrid+graph-blend,,0,1.0,1.0,,0.0,0.0,,0,0,2.4,124.7,0.0,2,1,,,,,2148
+starlette,d7731e02c1,Compare `FormData` with repeated uploads without raising `TypeError` (#3619),v1,,0,1.0,1.0,,0.0,0.0,,0,0,2.4,103.1,0.0,2,1,,,,,2148
+starlette,fb3e818178,Compare remaining `Match` members by identity in routing (#3722),bm25,,0,1.0,1.0,,0.0,0.0,,0,0,2.5,15.5,0.0,1,2,,,,,2148
+starlette,fb3e818178,Compare remaining `Match` members by identity in routing (#3722),dense,,0,1.0,1.0,,0.0,0.0,,0,0,2.5,89.4,0.0,1,2,,,,,2148
+starlette,fb3e818178,Compare remaining `Match` members by identity in routing (#3722),hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,2.5,84.3,0.0,1,2,,,,,2148
+starlette,fb3e818178,Compare remaining `Match` members by identity in routing (#3722),hybrid+graph,877,0,1.0,1.0,99312,0.0,0.0,0,0,0,2.5,91.0,0.0,1,2,0.0,1.0,0.0,186605,2148
+starlette,fb3e818178,Compare remaining `Match` members by identity in routing (#3722),hybrid+graph-blend,,0,1.0,1.0,,0.0,0.0,,0,0,2.5,172.3,0.0,1,2,,,,,2148
+starlette,fb3e818178,Compare remaining `Match` members by identity in routing (#3722),v1,,0,1.0,1.0,,0.0,0.0,,0,0,2.5,212.8,0.0,1,2,,,,,2148
+starlette,fc23aa1bca,Compare `Match` members by identity in `Router.app` (#3665),bm25,,0,1.0,1.0,,1.0,1.0,,1,1,2.1,14.6,1.0,1,1,,,,,2148
+starlette,fc23aa1bca,Compare `Match` members by identity in `Router.app` (#3665),dense,,0,0.0,0.0,,0.0,0.0,,0,0,2.1,154.2,0.0,1,1,,,,,2148
+starlette,fc23aa1bca,Compare `Match` members by identity in `Router.app` (#3665),hybrid,,0,1.0,0.0,,1.0,0.0,,1,0,2.1,124.3,0.1,1,1,,,,,2148
+starlette,fc23aa1bca,Compare `Match` members by identity in `Router.app` (#3665),hybrid+graph,696,0,0.0,0.0,25098,0.0,0.0,0,0,0,2.1,108.1,0.0,1,1,0.0,0.0,0.0,186605,2148
+starlette,fc23aa1bca,Compare `Match` members by identity in `Router.app` (#3665),hybrid+graph-blend,,0,1.0,1.0,,0.0,0.0,,0,0,2.1,68.6,0.0,1,1,,,,,2148
+starlette,fc23aa1bca,Compare `Match` members by identity in `Router.app` (#3665),v1,,0,1.0,1.0,,1.0,1.0,,1,1,2.1,53.6,0.5,1,1,,,,,2148
+starlette,1a01a023dc,Clear exc.__traceback__ after handled exceptions to prevent memory leak (#3205),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,2.5,13.6,0.0,2,2,,,,,2143
+starlette,1a01a023dc,Clear exc.__traceback__ after handled exceptions to prevent memory leak (#3205),dense,,0,1.0,0.5,,0.0,0.0,,0,0,2.5,122.5,0.0,2,2,,,,,2143
+starlette,1a01a023dc,Clear exc.__traceback__ after handled exceptions to prevent memory leak (#3205),hybrid,,0,1.0,0.5,,0.0,0.0,,0,0,2.5,61.8,0.0,2,2,,,,,2143
+starlette,1a01a023dc,Clear exc.__traceback__ after handled exceptions to prevent memory leak (#3205),hybrid+graph,973,0,1.0,0.5,102087,0.0,0.0,0,0,0,2.5,86.8,0.0,2,2,0.0,0.0,0.0,186182,2143
+starlette,1a01a023dc,Clear exc.__traceback__ after handled exceptions to prevent memory leak (#3205),hybrid+graph-blend,,0,0.5,0.5,,0.0,0.0,,0,0,2.5,84.3,0.0,2,2,,,,,2143
+starlette,1a01a023dc,Clear exc.__traceback__ after handled exceptions to prevent memory leak (#3205),v1,,0,1.0,0.5,,0.0,0.0,,0,0,2.5,81.9,0.0,2,2,,,,,2143
+starlette,8ec9638ffc,Strip only matching outer quotes from `Config` env file values (#3720),bm25,,0,1.0,1.0,,1.0,0.5,,1,1,2.2,10.3,0.3333333333333333,2,2,,,,,2142
+starlette,8ec9638ffc,Strip only matching outer quotes from `Config` env file values (#3720),dense,,0,1.0,1.0,,1.0,0.5,,1,1,2.2,103.5,0.25,2,2,,,,,2142
+starlette,8ec9638ffc,Strip only matching outer quotes from `Config` env file values (#3720),hybrid,,0,1.0,1.0,,1.0,0.5,,1,1,2.2,85.6,0.3333333333333333,2,2,,,,,2142
+starlette,8ec9638ffc,Strip only matching outer quotes from `Config` env file values (#3720),hybrid+graph,2353,0,1.0,1.0,147475,1.0,0.5,0,1,1,2.2,107.4,0.5,2,2,0.5,0.5,1.0,186015,2142
+starlette,8ec9638ffc,Strip only matching outer quotes from `Config` env file values (#3720),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,2.2,65.0,0.5,2,2,,,,,2142
+starlette,8ec9638ffc,Strip only matching outer quotes from `Config` env file values (#3720),v1,,0,1.0,1.0,,1.0,1.0,,1,1,2.2,86.0,0.5,2,2,,,,,2142
+starlette,438cbeda1a,Strip `root_path` from `PATH_INFO` only at a segment boundary in `WSGIMiddleware,bm25,,0,0.5,0.5,,0.5,0.5,,1,1,2.5,18.8,0.25,2,2,,,,,2141
+starlette,438cbeda1a,Strip `root_path` from `PATH_INFO` only at a segment boundary in `WSGIMiddleware,dense,,0,0.5,0.5,,0.0,0.0,,0,0,2.5,123.5,0.0,2,2,,,,,2141
+starlette,438cbeda1a,Strip `root_path` from `PATH_INFO` only at a segment boundary in `WSGIMiddleware,hybrid,,0,1.0,0.5,,1.0,0.5,,1,1,2.5,96.6,0.3333333333333333,2,2,,,,,2141
+starlette,438cbeda1a,Strip `root_path` from `PATH_INFO` only at a segment boundary in `WSGIMiddleware,hybrid+graph,2887,0,1.0,1.0,140620,1.0,1.0,0,1,1,2.5,222.5,0.3333333333333333,2,2,0.0,0.5,1.0,185852,2141
+starlette,438cbeda1a,Strip `root_path` from `PATH_INFO` only at a segment boundary in `WSGIMiddleware,hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,2.5,185.3,0.3333333333333333,2,2,,,,,2141
+starlette,438cbeda1a,Strip `root_path` from `PATH_INFO` only at a segment boundary in `WSGIMiddleware,v1,,0,1.0,1.0,,1.0,1.0,,1,1,2.5,192.9,1.0,2,2,,,,,2141
+starlette,61123a5c76,Check NaN and infinity before sign in `FloatConvertor.to_string` (#3716),bm25,,0,1.0,1.0,,1.0,1.0,,1,1,2.6,20.8,1.0,1,1,,,,,2141
+starlette,61123a5c76,Check NaN and infinity before sign in `FloatConvertor.to_string` (#3716),dense,,0,1.0,1.0,,1.0,1.0,,1,1,2.6,114.9,1.0,1,1,,,,,2141
+starlette,61123a5c76,Check NaN and infinity before sign in `FloatConvertor.to_string` (#3716),hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,2.6,115.3,1.0,1,1,,,,,2141
+starlette,61123a5c76,Check NaN and infinity before sign in `FloatConvertor.to_string` (#3716),hybrid+graph,1973,0,1.0,1.0,17497,1.0,1.0,0,1,1,2.6,318.4,1.0,1,1,1.0,1.0,1.0,185852,2141
+starlette,61123a5c76,Check NaN and infinity before sign in `FloatConvertor.to_string` (#3716),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,2.6,173.1,1.0,1,1,,,,,2141
+starlette,61123a5c76,Check NaN and infinity before sign in `FloatConvertor.to_string` (#3716),v1,,0,1.0,1.0,,1.0,1.0,,1,1,2.6,101.2,1.0,1,1,,,,,2141
+starlette,dc20b216f0,Ignore `Range` on non-GET/HEAD requests in `FileResponse` (#3679),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,2.2,22.5,0.0,2,1,,,,,2140
+starlette,dc20b216f0,Ignore `Range` on non-GET/HEAD requests in `FileResponse` (#3679),dense,,0,1.0,0.5,,0.0,0.0,,0,0,2.2,57.5,0.0,2,1,,,,,2140
+starlette,dc20b216f0,Ignore `Range` on non-GET/HEAD requests in `FileResponse` (#3679),hybrid,,0,0.5,0.5,,0.0,0.0,,0,0,2.2,122.0,0.0,2,1,,,,,2140
+starlette,dc20b216f0,Ignore `Range` on non-GET/HEAD requests in `FileResponse` (#3679),hybrid+graph,2195,0,0.5,0.5,11398,0.0,0.0,0,0,0,2.2,162.1,0.0,2,1,0.0,0.0,0.0,185742,2140
+starlette,dc20b216f0,Ignore `Range` on non-GET/HEAD requests in `FileResponse` (#3679),hybrid+graph-blend,,0,0.5,0.5,,0.0,0.0,,0,0,2.2,76.6,0.0,2,1,,,,,2140
+starlette,dc20b216f0,Ignore `Range` on non-GET/HEAD requests in `FileResponse` (#3679),v1,,0,0.5,0.5,,0.0,0.0,,0,0,2.2,95.8,0.0,2,1,,,,,2140
+starlette,750dc33efe,Preserve all `Vary` headers in `MutableHeaders.add_vary_header` (#3675),bm25,,0,0.5,0.5,,1.0,1.0,,1,1,2.4,13.4,1.0,2,1,,,,,2138
+starlette,750dc33efe,Preserve all `Vary` headers in `MutableHeaders.add_vary_header` (#3675),dense,,0,0.5,0.5,,1.0,1.0,,1,1,2.4,69.5,1.0,2,1,,,,,2138
+starlette,750dc33efe,Preserve all `Vary` headers in `MutableHeaders.add_vary_header` (#3675),hybrid,,0,0.5,0.5,,1.0,1.0,,1,1,2.4,97.3,1.0,2,1,,,,,2138
+starlette,750dc33efe,Preserve all `Vary` headers in `MutableHeaders.add_vary_header` (#3675),hybrid+graph,2893,0,0.5,0.5,85839,1.0,1.0,0,1,1,2.4,76.1,1.0,2,1,1.0,0.5,1.0,185608,2138
+starlette,750dc33efe,Preserve all `Vary` headers in `MutableHeaders.add_vary_header` (#3675),hybrid+graph-blend,,0,0.5,0.5,,1.0,1.0,,1,1,2.4,272.1,1.0,2,1,,,,,2138
+starlette,750dc33efe,Preserve all `Vary` headers in `MutableHeaders.add_vary_header` (#3675),v1,,0,0.5,0.5,,1.0,1.0,,1,1,2.4,65.3,1.0,2,1,,,,,2138
+starlette,a579222b16,Include `HEAD` in the `Allow` header of `HTTPEndpoint` 405 responses (#3585),bm25,,0,0.5,0.5,,0.25,0.0,,1,0,2.6,17.0,0.1111111111111111,2,4,,,,,2132
+starlette,a579222b16,Include `HEAD` in the `Allow` header of `HTTPEndpoint` 405 responses (#3585),dense,,0,0.5,0.5,,0.25,0.25,,1,1,2.6,209.7,1.0,2,4,,,,,2132
+starlette,a579222b16,Include `HEAD` in the `Allow` header of `HTTPEndpoint` 405 responses (#3585),hybrid,,0,1.0,1.0,,0.5,0.25,,1,1,2.6,51.3,0.5,2,4,,,,,2132
+starlette,a579222b16,Include `HEAD` in the `Allow` header of `HTTPEndpoint` 405 responses (#3585),hybrid+graph,2745,0,1.0,1.0,112792,0.25,0.25,0,1,1,2.6,117.2,0.5,2,4,0.75,0.5,0.0,185263,2132
+starlette,a579222b16,Include `HEAD` in the `Allow` header of `HTTPEndpoint` 405 responses (#3585),hybrid+graph-blend,,0,1.0,1.0,,0.25,0.25,,1,1,2.6,98.5,0.25,2,4,,,,,2132
+starlette,a579222b16,Include `HEAD` in the `Allow` header of `HTTPEndpoint` 405 responses (#3585),v1,,0,1.0,1.0,,0.5,0.5,,1,1,2.6,127.9,0.25,2,4,,,,,2132
+starlette,b7901fb908,Use byte length for typed `memoryview` response bodies (#3622),bm25,,0,1.0,1.0,,1.0,1.0,,1,1,2.3,17.4,0.25,2,1,,,,,2092
+starlette,b7901fb908,Use byte length for typed `memoryview` response bodies (#3622),dense,,0,1.0,1.0,,1.0,1.0,,1,1,2.3,109.3,0.5,2,1,,,,,2092
+starlette,b7901fb908,Use byte length for typed `memoryview` response bodies (#3622),hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,2.3,87.8,0.3333333333333333,2,1,,,,,2092
+starlette,b7901fb908,Use byte length for typed `memoryview` response bodies (#3622),hybrid+graph,3084,0,1.0,1.0,139430,1.0,1.0,0,1,1,2.3,101.8,0.5,2,1,1.0,0.5,1.0,182809,2092
+starlette,b7901fb908,Use byte length for typed `memoryview` response bodies (#3622),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,2.3,107.9,0.5,2,1,,,,,2092
+starlette,b7901fb908,Use byte length for typed `memoryview` response bodies (#3622),v1,,0,1.0,1.0,,1.0,1.0,,1,1,2.3,80.4,0.5,2,1,,,,,2092
+starlette,3214cd069e,Escape path delimiters and leading `//` when building URLs (#3671),bm25,,0,0.3333333333333333,0.3333333333333333,,0.0,0.0,,0,0,2.5,13.0,0.0,3,2,,,,,2089
+starlette,3214cd069e,Escape path delimiters and leading `//` when building URLs (#3671),dense,,0,0.6666666666666666,0.3333333333333333,,0.5,0.5,,1,1,2.5,76.2,0.25,3,2,,,,,2089
+starlette,3214cd069e,Escape path delimiters and leading `//` when building URLs (#3671),hybrid,,0,0.6666666666666666,0.3333333333333333,,0.0,0.0,,0,0,2.5,98.7,0.0,3,2,,,,,2089
+starlette,3214cd069e,Escape path delimiters and leading `//` when building URLs (#3671),hybrid+graph,789,0,0.3333333333333333,0.3333333333333333,27802,0.0,0.0,0,0,0,2.5,184.7,0.0,3,2,0.0,0.0,0.0,182430,2089
+starlette,3214cd069e,Escape path delimiters and leading `//` when building URLs (#3671),hybrid+graph-blend,,0,0.3333333333333333,0.3333333333333333,,0.0,0.0,,0,0,2.5,191.9,0.0,3,2,,,,,2089
+starlette,3214cd069e,Escape path delimiters and leading `//` when building URLs (#3671),v1,,0,0.6666666666666666,0.6666666666666666,,0.0,0.0,,0,0,2.5,49.4,0.0,3,2,,,,,2089
+starlette,5b544ced73,Send response start immediately when GZipMiddleware cannot compress (#3631),bm25,,0,1.0,0.5,,0.5,0.0,,1,0,2.3,17.3,0.1,2,2,,,,,2085
+starlette,5b544ced73,Send response start immediately when GZipMiddleware cannot compress (#3631),dense,,0,1.0,0.5,,0.0,0.0,,0,0,2.3,75.4,0.0,2,2,,,,,2085
+starlette,5b544ced73,Send response start immediately when GZipMiddleware cannot compress (#3631),hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,2.3,84.3,0.0,2,2,,,,,2085
+starlette,5b544ced73,Send response start immediately when GZipMiddleware cannot compress (#3631),hybrid+graph,2118,0,1.0,0.5,14965,0.0,0.0,0,0,0,2.3,156.4,0.0,2,2,0.0,0.5,0.5,182178,2085
+starlette,5b544ced73,Send response start immediately when GZipMiddleware cannot compress (#3631),hybrid+graph-blend,,0,1.0,1.0,,0.0,0.0,,0,0,2.3,78.9,0.0,2,2,,,,,2085
+starlette,5b544ced73,Send response start immediately when GZipMiddleware cannot compress (#3631),v1,,0,1.0,1.0,,0.0,0.0,,0,0,2.3,218.7,0.0,2,2,,,,,2085
+starlette,96d5023c55,Emit `Max-Age=0` on session cookie when `max_age=0` (#3651),bm25,,0,1.0,1.0,,1.0,1.0,,1,1,2.4,16.2,0.3333333333333333,2,1,,,,,2084
+starlette,96d5023c55,Emit `Max-Age=0` on session cookie when `max_age=0` (#3651),dense,,0,1.0,1.0,,1.0,1.0,,1,1,2.4,168.0,1.0,2,1,,,,,2084
+starlette,96d5023c55,Emit `Max-Age=0` on session cookie when `max_age=0` (#3651),hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,2.4,245.4,1.0,2,1,,,,,2084
+starlette,96d5023c55,Emit `Max-Age=0` on session cookie when `max_age=0` (#3651),hybrid+graph,2418,0,1.0,1.0,25845,1.0,1.0,0,1,1,2.4,292.3,1.0,2,1,1.0,0.5,1.0,182073,2084
+starlette,96d5023c55,Emit `Max-Age=0` on session cookie when `max_age=0` (#3651),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,2.4,169.8,1.0,2,1,,,,,2084
+starlette,96d5023c55,Emit `Max-Age=0` on session cookie when `max_age=0` (#3651),v1,,0,1.0,1.0,,1.0,1.0,,1,1,2.4,299.9,1.0,2,1,,,,,2084
+starlette,0a15da395d,Include allowed methods in StaticFiles 405 responses (#3640),bm25,,0,0.5,0.5,,0.5,0.5,,1,1,2.3,13.7,0.3333333333333333,2,2,,,,,2084
+starlette,0a15da395d,Include allowed methods in StaticFiles 405 responses (#3640),dense,,0,1.0,0.5,,0.0,0.0,,0,0,2.3,139.5,0.0,2,2,,,,,2084
+starlette,0a15da395d,Include allowed methods in StaticFiles 405 responses (#3640),hybrid,,0,1.0,0.5,,0.5,0.5,,1,1,2.3,149.8,0.3333333333333333,2,2,,,,,2084
+starlette,0a15da395d,Include allowed methods in StaticFiles 405 responses (#3640),hybrid+graph,2757,0,1.0,0.5,99466,0.5,0.5,0,1,1,2.3,118.4,0.3333333333333333,2,2,0.5,0.0,0.0,182050,2084
+starlette,0a15da395d,Include allowed methods in StaticFiles 405 responses (#3640),hybrid+graph-blend,,0,1.0,0.5,,0.5,0.5,,1,1,2.3,70.8,0.3333333333333333,2,2,,,,,2084
+starlette,0a15da395d,Include allowed methods in StaticFiles 405 responses (#3640),v1,,0,0.5,0.5,,0.5,0.5,,1,1,2.3,65.5,0.2,2,2,,,,,2084
+starlette,ff5b4df55a,Close `Request.stream()` generators with `aclosing` (#3628),bm25,,0,0.3333333333333333,0.3333333333333333,,0.0,0.0,,0,0,2.4,11.1,0.0,3,8,,,,,2084
+starlette,ff5b4df55a,Close `Request.stream()` generators with `aclosing` (#3628),dense,,0,0.6666666666666666,0.6666666666666666,,0.0,0.0,,0,0,2.4,38.9,0.0,3,8,,,,,2084
+starlette,ff5b4df55a,Close `Request.stream()` generators with `aclosing` (#3628),hybrid,,0,0.6666666666666666,0.6666666666666666,,0.0,0.0,,0,0,2.4,92.9,0.0,3,8,,,,,2084
+starlette,ff5b4df55a,Close `Request.stream()` generators with `aclosing` (#3628),hybrid+graph,808,0,0.6666666666666666,0.6666666666666666,129328,0.0,0.0,0,0,0,2.4,121.1,0.0,3,8,0.0,0.3333333333333333,0.75,181961,2084
+starlette,ff5b4df55a,Close `Request.stream()` generators with `aclosing` (#3628),hybrid+graph-blend,,0,0.6666666666666666,0.3333333333333333,,0.0,0.0,,0,0,2.4,118.4,0.0,3,8,,,,,2084
+starlette,ff5b4df55a,Close `Request.stream()` generators with `aclosing` (#3628),v1,,0,0.3333333333333333,0.3333333333333333,,0.0,0.0,,0,0,2.4,152.1,0.0,3,8,,,,,2084
+starlette,7cb2f09c18,Mark sessions as accessed when popping existing keys (#3186),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,2.2,15.8,0.0,2,2,,,,,2084
+starlette,7cb2f09c18,Mark sessions as accessed when popping existing keys (#3186),dense,,0,0.5,0.5,,0.5,0.5,,1,1,2.2,159.0,1.0,2,2,,,,,2084
+starlette,7cb2f09c18,Mark sessions as accessed when popping existing keys (#3186),hybrid,,0,0.5,0.5,,0.5,0.0,,1,0,2.2,165.5,0.1111111111111111,2,2,,,,,2084
+starlette,7cb2f09c18,Mark sessions as accessed when popping existing keys (#3186),hybrid+graph,892,0,0.5,0.5,12423,0.5,0.0,0,1,0,2.2,97.1,0.1111111111111111,2,2,0.0,0.5,0.5,181948,2084
+starlette,7cb2f09c18,Mark sessions as accessed when popping existing keys (#3186),hybrid+graph-blend,,0,0.5,0.5,,0.5,0.0,,1,0,2.2,110.3,0.125,2,2,,,,,2084
+starlette,7cb2f09c18,Mark sessions as accessed when popping existing keys (#3186),v1,,0,0.5,0.5,,0.0,0.0,,0,0,2.2,93.4,0.0,2,2,,,,,2084
+starlette,b2e8750b4a,Bracket IPv6 hostnames in `URL.replace()` (#3617),bm25,,0,1.0,1.0,,1.0,1.0,,1,1,2.7,14.3,1.0,2,2,,,,,2065
+starlette,b2e8750b4a,Bracket IPv6 hostnames in `URL.replace()` (#3617),dense,,0,1.0,0.5,,0.0,0.0,,0,0,2.7,88.2,0.0,2,2,,,,,2065
+starlette,b2e8750b4a,Bracket IPv6 hostnames in `URL.replace()` (#3617),hybrid,,0,1.0,1.0,,1.0,0.5,,1,1,2.7,84.6,1.0,2,2,,,,,2065
+starlette,b2e8750b4a,Bracket IPv6 hostnames in `URL.replace()` (#3617),hybrid+graph,830,0,1.0,1.0,80064,1.0,1.0,0,1,1,2.7,88.7,1.0,2,2,0.0,0.5,1.0,180460,2065
+starlette,b2e8750b4a,Bracket IPv6 hostnames in `URL.replace()` (#3617),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,2.7,54.4,1.0,2,2,,,,,2065
+starlette,b2e8750b4a,Bracket IPv6 hostnames in `URL.replace()` (#3617),v1,,0,1.0,1.0,,1.0,0.5,,1,1,2.7,73.8,1.0,2,2,,,,,2065
+starlette,48e657ab0c,Resolve multipart charset before parsing fields (#3618),bm25,,0,1.0,1.0,,0.0,0.0,,0,0,2.1,13.7,0.0,2,1,,,,,2063
+starlette,48e657ab0c,Resolve multipart charset before parsing fields (#3618),dense,,0,1.0,0.5,,0.0,0.0,,0,0,2.1,82.4,0.0,2,1,,,,,2063
+starlette,48e657ab0c,Resolve multipart charset before parsing fields (#3618),hybrid,,0,1.0,1.0,,1.0,0.0,,1,0,2.1,90.7,0.1,2,1,,,,,2063
+starlette,48e657ab0c,Resolve multipart charset before parsing fields (#3618),hybrid+graph,1074,0,1.0,1.0,130004,1.0,0.0,0,1,0,2.1,96.0,0.14285714285714285,2,1,0.0,0.5,0.0,180197,2063
+starlette,48e657ab0c,Resolve multipart charset before parsing fields (#3618),hybrid+graph-blend,,0,1.0,1.0,,1.0,0.0,,1,0,2.1,194.9,0.14285714285714285,2,1,,,,,2063
+starlette,48e657ab0c,Resolve multipart charset before parsing fields (#3618),v1,,0,1.0,1.0,,1.0,0.0,,1,0,2.1,56.6,0.125,2,1,,,,,2063
+starlette,6beaa2e39d,Preserve response trailers through GZipMiddleware (#3565),bm25,,0,0.5,0.0,,0.0,0.0,,0,0,2.6,17.1,0.0,2,3,,,,,2059
+starlette,6beaa2e39d,Preserve response trailers through GZipMiddleware (#3565),dense,,0,1.0,1.0,,0.0,0.0,,0,0,2.6,102.0,0.0,2,3,,,,,2059
+starlette,6beaa2e39d,Preserve response trailers through GZipMiddleware (#3565),hybrid,,0,0.5,0.5,,0.0,0.0,,0,0,2.6,98.3,0.0,2,3,,,,,2059
+starlette,6beaa2e39d,Preserve response trailers through GZipMiddleware (#3565),hybrid+graph,742,0,1.0,1.0,18909,0.0,0.0,0,0,0,2.6,72.8,0.0,2,3,0.0,0.5,0.0,179613,2059
+starlette,6beaa2e39d,Preserve response trailers through GZipMiddleware (#3565),hybrid+graph-blend,,0,1.0,1.0,,0.0,0.0,,0,0,2.6,58.8,0.0,2,3,,,,,2059
+starlette,6beaa2e39d,Preserve response trailers through GZipMiddleware (#3565),v1,,0,0.5,0.5,,0.0,0.0,,0,0,2.6,36.8,0.0,2,3,,,,,2059
+starlette,2284ff008c,Stop file transfers when HTTP clients disconnect (#3523),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,2.1,15.9,0.0,2,5,,,,,2043
+starlette,2284ff008c,Stop file transfers when HTTP clients disconnect (#3523),dense,,0,0.0,0.0,,0.0,0.0,,0,0,2.1,82.3,0.0,2,5,,,,,2043
+starlette,2284ff008c,Stop file transfers when HTTP clients disconnect (#3523),hybrid,,0,1.0,0.5,,0.0,0.0,,0,0,2.1,65.2,0.0,2,5,,,,,2043
+starlette,2284ff008c,Stop file transfers when HTTP clients disconnect (#3523),hybrid+graph,3019,0,1.0,0.5,144126,0.0,0.0,0,0,0,2.1,50.9,0.0,2,5,0.0,0.5,0.0,178266,2043
+starlette,2284ff008c,Stop file transfers when HTTP clients disconnect (#3523),hybrid+graph-blend,,0,1.0,0.5,,0.0,0.0,,0,0,2.1,51.8,0.0,2,5,,,,,2043
+starlette,2284ff008c,Stop file transfers when HTTP clients disconnect (#3523),v1,,0,0.5,0.5,,0.0,0.0,,0,0,2.1,87.8,0.0,2,5,,,,,2043
+starlette,85c3b7434f,Ignore Range when If-Range contains a weak ETag (#3567),bm25,,0,1.0,1.0,,1.0,1.0,,1,1,2.3,13.9,1.0,2,1,,,,,2042
+starlette,85c3b7434f,Ignore Range when If-Range contains a weak ETag (#3567),dense,,0,1.0,1.0,,1.0,1.0,,1,1,2.3,104.1,1.0,2,1,,,,,2042
+starlette,85c3b7434f,Ignore Range when If-Range contains a weak ETag (#3567),hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,2.3,88.1,1.0,2,1,,,,,2042
+starlette,85c3b7434f,Ignore Range when If-Range contains a weak ETag (#3567),hybrid+graph,2864,0,1.0,1.0,130098,1.0,1.0,0,1,1,2.3,55.2,1.0,2,1,1.0,0.5,1.0,178113,2042
+starlette,85c3b7434f,Ignore Range when If-Range contains a weak ETag (#3567),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,2.3,87.0,1.0,2,1,,,,,2042
+starlette,85c3b7434f,Ignore Range when If-Range contains a weak ETag (#3567),v1,,0,1.0,1.0,,1.0,1.0,,1,1,2.3,83.8,1.0,2,1,,,,,2042
+starlette,9774b08ef4,Stop multipart range responses on unexpected EOF (#3583),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,2.2,15.7,0.0,2,2,,,,,2041
+starlette,9774b08ef4,Stop multipart range responses on unexpected EOF (#3583),dense,,0,1.0,0.5,,0.0,0.0,,0,0,2.2,110.9,0.0,2,2,,,,,2041
+starlette,9774b08ef4,Stop multipart range responses on unexpected EOF (#3583),hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,2.2,187.9,0.0,2,2,,,,,2041
+starlette,9774b08ef4,Stop multipart range responses on unexpected EOF (#3583),hybrid+graph,1106,0,1.0,1.0,129996,0.0,0.0,0,0,0,2.2,115.8,0.0,2,2,0.0,0.5,0.0,178112,2041
+starlette,9774b08ef4,Stop multipart range responses on unexpected EOF (#3583),hybrid+graph-blend,,0,1.0,1.0,,0.0,0.0,,0,0,2.2,88.4,0.0,2,2,,,,,2041
+starlette,9774b08ef4,Stop multipart range responses on unexpected EOF (#3583),v1,,0,0.5,0.5,,0.0,0.0,,0,0,2.2,132.6,0.0,2,2,,,,,2041
+starlette,4fe55eb264,Preserve `FileResponse` status for range requests (#3568),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,2.5,12.5,0.0,2,1,,,,,2040
+starlette,4fe55eb264,Preserve `FileResponse` status for range requests (#3568),dense,,0,1.0,1.0,,1.0,1.0,,1,1,2.5,41.0,0.3333333333333333,2,1,,,,,2040
+starlette,4fe55eb264,Preserve `FileResponse` status for range requests (#3568),hybrid,,0,0.5,0.5,,0.0,0.0,,0,0,2.5,96.3,0.0,2,1,,,,,2040
+starlette,4fe55eb264,Preserve `FileResponse` status for range requests (#3568),hybrid+graph,2805,0,0.5,0.5,129795,0.0,0.0,0,0,0,2.5,79.2,0.0,2,1,0.0,0.5,1.0,177862,2040
+starlette,4fe55eb264,Preserve `FileResponse` status for range requests (#3568),hybrid+graph-blend,,0,0.5,0.5,,0.0,0.0,,0,0,2.5,74.6,0.0,2,1,,,,,2040
+starlette,4fe55eb264,Preserve `FileResponse` status for range requests (#3568),v1,,0,0.5,0.5,,0.0,0.0,,0,0,2.5,105.6,0.0,2,1,,,,,2040
+starlette,1f08daf162,Mark OpenTelemetryMiddleware as experimental (#3574),bm25,,0,1.0,1.0,,1.0,0.0,,1,0,2.0,20.4,0.1111111111111111,1,1,,,,,2040
+starlette,1f08daf162,Mark OpenTelemetryMiddleware as experimental (#3574),dense,,0,1.0,1.0,,1.0,1.0,,1,1,2.0,64.0,0.2,1,1,,,,,2040
+starlette,1f08daf162,Mark OpenTelemetryMiddleware as experimental (#3574),hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,2.0,119.0,0.3333333333333333,1,1,,,,,2040
+starlette,1f08daf162,Mark OpenTelemetryMiddleware as experimental (#3574),hybrid+graph,2191,0,1.0,1.0,5559,1.0,1.0,0,1,1,2.0,157.5,1.0,1,1,1.0,1.0,1.0,177838,2040
+starlette,1f08daf162,Mark OpenTelemetryMiddleware as experimental (#3574),hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,2.0,245.5,0.5,1,1,,,,,2040
+starlette,1f08daf162,Mark OpenTelemetryMiddleware as experimental (#3574),v1,,0,1.0,1.0,,1.0,1.0,,1,1,2.0,54.9,0.5,1,1,,,,,2040
+starlette,57de5fa9c2,Support HTTP response trailers in TestClient (#3563),bm25,,0,0.5,0.5,,0.0,0.0,,0,0,2.4,18.8,0.0,2,2,,,,,2032
+starlette,57de5fa9c2,Support HTTP response trailers in TestClient (#3563),dense,,0,0.5,0.5,,0.0,0.0,,0,0,2.4,163.0,0.0,2,2,,,,,2032
+starlette,57de5fa9c2,Support HTTP response trailers in TestClient (#3563),hybrid,,0,0.5,0.5,,0.0,0.0,,0,0,2.4,78.9,0.0,2,2,,,,,2032
+starlette,57de5fa9c2,Support HTTP response trailers in TestClient (#3563),hybrid+graph,2476,0,0.5,0.5,82917,0.0,0.0,0,0,0,2.4,59.2,0.0,2,2,0.0,0.0,0.0,176685,2032
+starlette,57de5fa9c2,Support HTTP response trailers in TestClient (#3563),hybrid+graph-blend,,0,0.5,0.5,,0.0,0.0,,0,0,2.4,163.1,0.0,2,2,,,,,2032
+starlette,57de5fa9c2,Support HTTP response trailers in TestClient (#3563),v1,,0,0.5,0.0,,0.0,0.0,,0,0,2.4,61.8,0.0,2,2,,,,,2032
+starlette,03f12b7fcf,Allow HTTPException to use non-standard status codes (#3545),bm25,,0,0.5,0.0,,0.0,0.0,,0,0,2.5,14.1,0.0,2,1,,,,,2030
+starlette,03f12b7fcf,Allow HTTPException to use non-standard status codes (#3545),dense,,0,1.0,0.5,,1.0,0.0,,1,0,2.5,109.7,0.1111111111111111,2,1,,,,,2030
+starlette,03f12b7fcf,Allow HTTPException to use non-standard status codes (#3545),hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,2.5,145.9,0.0,2,1,,,,,2030
+starlette,03f12b7fcf,Allow HTTPException to use non-standard status codes (#3545),hybrid+graph,1722,0,1.0,1.0,80137,0.0,0.0,0,0,0,2.5,80.9,0.0,2,1,1.0,0.5,0.0,176607,2030
+starlette,03f12b7fcf,Allow HTTPException to use non-standard status codes (#3545),hybrid+graph-blend,,0,1.0,0.5,,0.0,0.0,,0,0,2.5,41.0,0.0,2,1,,,,,2030
+starlette,03f12b7fcf,Allow HTTPException to use non-standard status codes (#3545),v1,,0,1.0,0.5,,0.0,0.0,,0,0,2.5,62.0,0.0,2,1,,,,,2030

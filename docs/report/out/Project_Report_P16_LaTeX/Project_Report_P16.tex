@@ -1,0 +1,1235 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\renewcommand{\ttdefault}{pcr}
+\usepackage[a4paper,left=1.5in,right=1in,top=1in,bottom=1in,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array,longtable,colortbl}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{needspace}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\definecolor{hdr}{HTML}{D9E2F3}
+\definecolor{hdrgrey}{HTML}{595959}
+\setstretch{1.42}% Word's 1.5 lines for 12pt Times (20.7pt)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\JustifyingParindent}{0pt}\AtBeginDocument{\justifying}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{label=\textbullet,leftmargin=0.5in,itemsep=1pt,topsep=2pt}
+\setlength{\tabcolsep}{4pt}\setlength{\LTpre}{2pt}\setlength{\LTpost}{8pt}
+\renewcommand{\arraystretch}{1.15}
+\newenvironment{tablefont}{\par\singlespacing\fontsize{11}{13}\selectfont}{\par}
+\newenvironment{tocfont}{\par\singlespacing\fontsize{12}{14}\selectfont}{\par}
+\DefineVerbatimEnvironment{codeblock}{Verbatim}{fontsize=\fontsize{10}{11.5}\selectfont,xleftmargin=0.25in,baselinestretch=1}
+\fancypagestyle{front}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\fontsize{11}{13}\selectfont\thepage}}
+\fancypagestyle{main}{\fancyhf{}%
+  \fancyhead[R]{\fontsize{9}{11}\selectfont\color{hdrgrey}ABES Engineering College, Ghaziabad $|$ Dept. of Information Technology $|$ Major Project Report}%
+  \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{{\color{hdrgrey!60}\hrule width\headwidth height\headrulewidth}}%
+  \fancyfoot[C]{\fontsize{11}{13}\selectfont\thepage}}
+\newcommand{\chapterhead}[2]{\clearpage\phantomsection\label{#2}%
+  \begin{center}\fontsize{16}{19}\selectfont\bfseries #1\end{center}\vspace{9pt}}
+\newcommand{\fronthead}[2]{\clearpage\phantomsection\label{#2}%
+  \begin{center}\fontsize{16}{19}\selectfont\bfseries #1\end{center}\vspace{9pt}}
+\newcommand{\hsec}[2]{\Needspace{4\baselineskip}\vspace{6pt}\phantomsection\label{#2}%
+  {\fontsize{14}{17}\selectfont\bfseries #1\par}\vspace{0pt}}
+\newcommand{\hsub}[2]{\Needspace{3\baselineskip}\vspace{3pt}\phantomsection\label{#2}%
+  {\fontsize{12}{15}\selectfont\bfseries #1\par}\vspace{-2pt}}
+\newcommand{\figblock}[4]{\par\Needspace{6\baselineskip}\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=#2]{#1}\par\vspace{4pt}{\bfseries #3\par}\phantomsection\label{#4}\end{minipage}\par\vspace{6pt}}
+\newcommand{\tabcap}[2]{\par\Needspace{6\baselineskip}\phantomsection\label{#2}{\centering\bfseries #1\par}\nopagebreak}
+\newenvironment{refs}{\begin{list}{}{\leftmargin=0.45in\labelwidth=0.4in\labelsep=0.05in\itemsep=4pt\parsep=0pt}\justifying}{\end{list}}
+\begin{document}
+\pagenumbering{gobble}
+\newgeometry{left=1in,right=1in,top=0.59in,bottom=1in}
+\thispagestyle{empty}
+\begin{center}
+\singlespacing
+\vspace*{0.5\baselineskip}
+{\fontsize{14}{17}\selectfont\bfseries Project Report\\[4pt] On\\[6pt]}
+{\fontsize{18}{27}\selectfont\bfseries Token-Efficient Repository Chat using Dependency-Aware Context Selection\par}
+\vspace{8pt}
+{\fontsize{14}{17}\selectfont\bfseries Submitted in partial fulfilment of the requirement for the degree of\\[4pt]
+BACHELOR OF TECHNOLOGY\\[4pt] in\\[4pt] Information Technology\\[4pt] Session-2026-27\par}
+\vspace{10pt}
+{\fontsize{16}{24}\selectfont\bfseries Submitted by:\par}
+\vspace{4pt}
+{\fontsize{14}{17}\selectfont\bfseries Aayush Verma (2300320130003)\\
+Amit Kumar Yadav (2300320130037)\\
+Andliv Shukla (2300320130044)\\
+Arihant Singh (2300320130063)\par}
+\vspace{18pt}
+{\fontsize{14}{17}\selectfont\bfseries Under the Supervision of:\\ Mr. Deepak Aneja\\ Sr. Assistant Professor, Department of Data Science\par}
+\vspace{18pt}
+{\fontsize{16}{32}\selectfont\bfseries Department of Information Technology\par}
+\vspace{6pt}
+\includegraphics[width=66.35pt,height=86.4pt]{images/cover_logo.png}\par
+\vspace{8pt}
+{\fontsize{16}{19}\selectfont\bfseries ABES Engineering College\par}
+\vspace{12pt}
+{\fontsize{16}{19}\selectfont\bfseries 19th Km Stone, NH-09, Ghaziabad (U.P)\par}
+\end{center}
+\restoregeometry
+\clearpage
+\pagenumbering{roman}\setcounter{page}{1}\pagestyle{front}
+
+\fronthead{CERTIFICATE}{toc:0}
+This is to certify that the Major Project Report entitled ``Token-Efficient Repository Chat using Dependency-Aware Context Selection'' submitted by Aayush Verma (2300320130003), Amit Kumar Yadav (2300320130037), Andliv Shukla (2300320130044) and Arihant Singh (2300320130063) in partial fulfilment of
+the requirements for the award of the degree of Bachelor of Technology in Information Technology of Dr. A.P.J.
+Abdul Kalam Technical University, Lucknow, is a record of the students' own work carried out under my
+supervision during the academic session 2026-27.
+
+\vspace{1.4in}
+\noindent\begin{tabular}{@{}p{2.9in}@{}r@{}}
+\textbf{Mr. Deepak Aneja} & \textbf{Mr. Prabhat Singh}\\
+Project Guide & Head of Department
+\end{tabular}
+
+\vspace{0.9in}
+\noindent Date: \rule{1in}{0.4pt}\hspace{0.6in}Place: Ghaziabad
+
+
+\fronthead{DECLARATION}{toc:1}
+We hereby declare that the work presented in this Major Project Report entitled ``Token-Efficient Repository Chat using Dependency-Aware Context Selection'', submitted to the
+Department of Information Technology, ABES Engineering College, Ghaziabad, is an authentic record of our own
+work carried out under the guidance of Mr. Deepak Aneja.
+
+We further declare that this report has not been copied from any other source, and wherever the work or words
+of others have been used, they have been properly cited and referenced. The plagiarism percentage of this
+report is [\_\_]\%.
+
+\vspace{0.6in}
+\noindent\begin{tabular}{@{}p{3.0in}p{2.6in}@{}}
+\textit{Signature:} & \textit{Signature:}\\
+\textit{Name: Aayush Verma} & \textit{Name: Amit Kumar Yadav}\\
+\textit{Roll number: 2300320130003} & \textit{Roll number: 2300320130037}
+\end{tabular}\par\vspace{24pt}
+\noindent\begin{tabular}{@{}p{3.0in}p{2.6in}@{}}
+\textit{Signature:} & \textit{Signature:}\\
+\textit{Name: Andliv Shukla} & \textit{Name: Arihant Singh}\\
+\textit{Roll number: 2300320130044} & \textit{Roll number: 2300320130063}
+\end{tabular}\par\vspace{24pt}
+
+\vspace{0.3in}
+\noindent Date: \rule{1in}{0.4pt}\hspace{0.6in}Place: Ghaziabad
+
+
+\fronthead{ACKNOWLEDGEMENT}{toc:2}
+We express our sincere gratitude to our project guide, Mr. Deepak Aneja, for the valuable guidance, constant
+encouragement and support throughout the course of this project.
+
+We are thankful to Mr. Prabhat Singh, Head of the Department, and the faculty members of the department for providing
+the facilities and a supportive environment. We also thank the Project Evaluation Panel for their constructive
+feedback during the reviews.
+
+Finally, we thank our parents and friends for their constant motivation and support.
+
+\vspace{0.6in}
+\noindent\begin{tabular}{@{}p{3.0in}p{2.6in}@{}}
+\textit{Signature:} & \textit{Signature:}\\
+\textit{Name: Aayush Verma} & \textit{Name: Amit Kumar Yadav}\\
+\textit{Roll number: 2300320130003} & \textit{Roll number: 2300320130037}
+\end{tabular}\par\vspace{24pt}
+\noindent\begin{tabular}{@{}p{3.0in}p{2.6in}@{}}
+\textit{Signature:} & \textit{Signature:}\\
+\textit{Name: Andliv Shukla} & \textit{Name: Arihant Singh}\\
+\textit{Roll number: 2300320130044} & \textit{Roll number: 2300320130063}
+\end{tabular}\par\vspace{24pt}
+
+
+\fronthead{ABSTRACT}{toc:3}
+AI coding agents such as Claude Code and Cursor spend most of their effort finding the right code rather than writing it. Pasting whole files into the prompt wastes the context window, and ordinary text retrieval cuts functions in half and cannot see which function calls which. This project builds a repository chat system and context middleware that selects context from the dependency structure of the code. A repository is parsed with tree-sitter into a graph of functions, classes, imports and calls; a hybrid search combining UniXcoder embeddings with BM25 over split identifiers finds the symbols a plain-English task needs; and an adaptive compressor packs them into a token budget, showing each symbol as full code, a skeleton or a signature line. A confidence score decides whether the result reaches the agent as a directive change plan or as unverified leads. The system is built with Python, FastAPI, React, FAISS, NetworkX and the Model Context Protocol. We evaluated it on 180 tasks mined from the commit history of six open-source Python projects, 60 of them held out from all tuning. The change plan is 97.9\% smaller than the files it draws from. At a 2,000-token budget the compressor shows 15.0 percentage points more of the needed code than plain truncation, and with the plan in its prompt Claude Code needed 25-27\% fewer turns and 34-43\% fewer file reads on two models. The results show that precise, well-labelled context reduces agent work, although it did not reliably reduce cost.
+
+\noindent\textbf{Keywords:} Coding Agents, Context Compression, Dependency Graph, Hybrid Retrieval, Model Context Protocol
+
+
+\fronthead{TABLE OF CONTENTS}{toc:toc}
+\begin{tocfont}\begin{longtable}{|p{4.63in}|p{0.86in}|}
+\hline\rowcolor{hdr}\textbf{Title} & \centering\arraybackslash\textbf{Page No.} \\ \hline\endfirsthead
+\hline\rowcolor{hdr}\textbf{Title} & \centering\arraybackslash\textbf{Page No.} \\ \hline\endhead
+\textbf{Certificate} & \centering\arraybackslash \pageref{toc:0} \\ \hline
+\textbf{Declaration} & \centering\arraybackslash \pageref{toc:1} \\ \hline
+\textbf{Acknowledgement} & \centering\arraybackslash \pageref{toc:2} \\ \hline
+\textbf{Abstract} & \centering\arraybackslash \pageref{toc:3} \\ \hline
+\textbf{List of Figures} & \centering\arraybackslash \pageref{toc:lof} \\ \hline
+\textbf{List of Tables} & \centering\arraybackslash \pageref{toc:lot} \\ \hline
+\textbf{List of Abbreviations} & \centering\arraybackslash \pageref{toc:loa} \\ \hline
+\textbf{CHAPTER 1: INTRODUCTION} & \centering\arraybackslash \pageref{toc:7} \\ \hline
+\hspace*{0.3in}1.1 Problem Introduction & \centering\arraybackslash \pageref{toc:8} \\ \hline
+\hspace*{0.3in}1.2 Problem Statement & \centering\arraybackslash \pageref{toc:9} \\ \hline
+\hspace*{0.3in}1.3 Motivation & \centering\arraybackslash \pageref{toc:10} \\ \hline
+\hspace*{0.3in}1.4 Objectives of the Project & \centering\arraybackslash \pageref{toc:11} \\ \hline
+\hspace*{0.3in}1.5 Scope of the Project & \centering\arraybackslash \pageref{toc:12} \\ \hline
+\hspace*{0.3in}1.6 Organization of the Report & \centering\arraybackslash \pageref{toc:13} \\ \hline
+\textbf{CHAPTER 2: LITERATURE REVIEW} & \centering\arraybackslash \pageref{toc:14} \\ \hline
+\hspace*{0.3in}2.1 Related Previous Work & \centering\arraybackslash \pageref{toc:15} \\ \hline
+\hspace*{0.3in}2.2 Comparative Analysis of Existing Work & \centering\arraybackslash \pageref{toc:16} \\ \hline
+\hspace*{0.3in}2.3 Research Gap & \centering\arraybackslash \pageref{toc:17} \\ \hline
+\hspace*{0.3in}2.4 Summary & \centering\arraybackslash \pageref{toc:18} \\ \hline
+\textbf{CHAPTER 3: REQUIREMENT ANALYSIS} & \centering\arraybackslash \pageref{toc:19} \\ \hline
+\hspace*{0.3in}3.1 Software Requirements & \centering\arraybackslash \pageref{toc:20} \\ \hline
+\hspace*{0.3in}3.2 Hardware Requirements & \centering\arraybackslash \pageref{toc:21} \\ \hline
+\hspace*{0.3in}3.3 Functional Requirements & \centering\arraybackslash \pageref{toc:22} \\ \hline
+\hspace*{0.3in}3.4 Non-Functional Requirements & \centering\arraybackslash \pageref{toc:23} \\ \hline
+\hspace*{0.3in}3.5 Feasibility Study & \centering\arraybackslash \pageref{toc:24} \\ \hline
+\hspace*{0.3in}3.6 Stakeholders & \centering\arraybackslash \pageref{toc:25} \\ \hline
+\textbf{CHAPTER 4: SYSTEM DESIGN} & \centering\arraybackslash \pageref{toc:26} \\ \hline
+\hspace*{0.3in}4.1 Data Flow Diagram (DFD) & \centering\arraybackslash \pageref{toc:27} \\ \hline
+\hspace*{0.3in}4.2 UML / ER Diagrams & \centering\arraybackslash \pageref{toc:28} \\ \hline
+\hspace*{0.3in}4.3 Dataset / Database Design & \centering\arraybackslash \pageref{toc:29} \\ \hline
+\hspace*{0.3in}4.4 Workflow / Pipeline & \centering\arraybackslash \pageref{toc:30} \\ \hline
+\hspace*{0.3in}4.5 System Architecture & \centering\arraybackslash \pageref{toc:31} \\ \hline
+\textbf{CHAPTER 5: METHODOLOGY AND IMPLEMENTATION} & \centering\arraybackslash \pageref{toc:32} \\ \hline
+\hspace*{0.3in}5.1 Proposed Method & \centering\arraybackslash \pageref{toc:33} \\ \hline
+\hspace*{0.3in}5.2 Algorithms / Models Used & \centering\arraybackslash \pageref{toc:34} \\ \hline
+\hspace*{0.3in}5.3 Tools and Technologies & \centering\arraybackslash \pageref{toc:35} \\ \hline
+\hspace*{0.3in}5.4 Module-wise Implementation & \centering\arraybackslash \pageref{toc:36} \\ \hline
+\hspace*{0.6in}5.4.1 Module 1: Parsing and Dependency Graph & \centering\arraybackslash \pageref{toc:37} \\ \hline
+\hspace*{0.6in}5.4.2 Module 2: Indexing and Hybrid Retrieval & \centering\arraybackslash \pageref{toc:38} \\ \hline
+\hspace*{0.6in}5.4.3 Module 3: Adaptive Context Compression & \centering\arraybackslash \pageref{toc:39} \\ \hline
+\hspace*{0.6in}5.4.4 Module 4: Change Plan and Confidence Gate & \centering\arraybackslash \pageref{toc:40} \\ \hline
+\hspace*{0.6in}5.4.5 Module 5: Interfaces for People and Agents & \centering\arraybackslash \pageref{toc:41} \\ \hline
+\hspace*{0.3in}5.5 Challenges Faced and Solutions & \centering\arraybackslash \pageref{toc:42} \\ \hline
+\hspace*{0.3in}5.6 Testing & \centering\arraybackslash \pageref{toc:43} \\ \hline
+\hspace*{0.6in}5.6.1 Test Cases & \centering\arraybackslash \pageref{toc:44} \\ \hline
+\hspace*{0.6in}5.6.2 Bugs Found and Fixed & \centering\arraybackslash \pageref{toc:45} \\ \hline
+\textbf{CHAPTER 6: RESULTS AND DISCUSSION} & \centering\arraybackslash \pageref{toc:46} \\ \hline
+\hspace*{0.3in}6.1 Experimental Setup & \centering\arraybackslash \pageref{toc:47} \\ \hline
+\hspace*{0.3in}6.2 Output Screenshots & \centering\arraybackslash \pageref{toc:48} \\ \hline
+\hspace*{0.3in}6.3 Performance Evaluation & \centering\arraybackslash \pageref{toc:49} \\ \hline
+\hspace*{0.3in}6.4 Comparison with Existing Work & \centering\arraybackslash \pageref{toc:50} \\ \hline
+\hspace*{0.3in}6.5 Discussion & \centering\arraybackslash \pageref{toc:51} \\ \hline
+\textbf{CHAPTER 7: CONCLUSION AND FUTURE SCOPE} & \centering\arraybackslash \pageref{toc:52} \\ \hline
+\hspace*{0.3in}7.1 Conclusion & \centering\arraybackslash \pageref{toc:53} \\ \hline
+\hspace*{0.3in}7.2 Limitations & \centering\arraybackslash \pageref{toc:54} \\ \hline
+\hspace*{0.3in}7.3 Future Scope & \centering\arraybackslash \pageref{toc:55} \\ \hline
+\textbf{References} & \centering\arraybackslash \pageref{toc:56} \\ \hline
+\textbf{Research Paper Details} & \centering\arraybackslash \pageref{toc:57} \\ \hline
+\textbf{Appendix} & \centering\arraybackslash \pageref{toc:58} \\ \hline
+\end{longtable}\end{tocfont}
+
+\fronthead{LIST OF FIGURES}{toc:lof}
+\begin{tablefont}\begin{longtable}{|p{0.86in}|p{3.70in}|p{0.86in}|}
+\hline\rowcolor{hdr}\centering\arraybackslash\textbf{Figure No.} & \centering\arraybackslash\textbf{Title of the Figure} & \centering\arraybackslash\textbf{Page No.} \\ \hline\endhead
+\centering\arraybackslash 4.1 & Data Flow Diagram, Level 0 (Context Diagram) & \centering\arraybackslash \pageref{fig:dfd0} \\ \hline
+\centering\arraybackslash 4.2 & Data Flow Diagram, Level 1 & \centering\arraybackslash \pageref{fig:dfd1} \\ \hline
+\centering\arraybackslash 4.3 & Use Case Diagram & \centering\arraybackslash \pageref{fig:usecase} \\ \hline
+\centering\arraybackslash 4.4 & Sequence Diagram for Automatic Plan Injection & \centering\arraybackslash \pageref{fig:seq} \\ \hline
+\centering\arraybackslash 4.5 & Class Diagram of the Core Engine & \centering\arraybackslash \pageref{fig:class} \\ \hline
+\centering\arraybackslash 4.6 & End-to-End Workflow of Indexing and Query Processing & \centering\arraybackslash \pageref{fig:workflow} \\ \hline
+\centering\arraybackslash 4.7 & Layered System Architecture & \centering\arraybackslash \pageref{fig:arch} \\ \hline
+\centering\arraybackslash 5.1 & Change Plan with High Confidence in the Web Interface & \centering\arraybackslash \pageref{fig:uiplan} \\ \hline
+\centering\arraybackslash 5.2 & Output of the Automated Test Suites & \centering\arraybackslash \pageref{fig:tests} \\ \hline
+\centering\arraybackslash 6.1 & Evaluation Procedure & \centering\arraybackslash \pageref{fig:bench} \\ \hline
+\centering\arraybackslash 6.2 & Question Answering over Compressed Context (a) and a Low-Confidence Plan Presented as Leads Only (b) & \centering\arraybackslash \pageref{fig:uichat} \\ \hline
+\centering\arraybackslash 6.3 & Interactive Dependency Graph with the Callers of a Function & \centering\arraybackslash \pageref{fig:graph} \\ \hline
+\centering\arraybackslash 6.4 & Live Agent Comparison on a Held-Out Task & \centering\arraybackslash \pageref{fig:demo} \\ \hline
+\centering\arraybackslash 6.5 & Share of Needed Symbols Shown versus Context Size & \centering\arraybackslash \pageref{fig:comp} \\ \hline
+\centering\arraybackslash 6.6 & Change in Agent Work with the Gated Plan (95\% Confidence Intervals) & \centering\arraybackslash \pageref{fig:agent} \\ \hline
+\centering\arraybackslash C.1 & Start Screen with a Repository Path Entered & \centering\arraybackslash \pageref{fig:manual1} \\ \hline
+\centering\arraybackslash C.2 & Repository Indexed and Ready for Planning & \centering\arraybackslash \pageref{fig:manual2} \\ \hline
+\end{longtable}\end{tablefont}
+
+\fronthead{LIST OF TABLES}{toc:lot}
+\begin{tablefont}\begin{longtable}{|p{0.86in}|p{3.70in}|p{0.86in}|}
+\hline\rowcolor{hdr}\centering\arraybackslash\textbf{Table No.} & \centering\arraybackslash\textbf{Title of the Table} & \centering\arraybackslash\textbf{Page No.} \\ \hline\endhead
+\centering\arraybackslash 2.1 & Comparison of Existing Work & \centering\arraybackslash \pageref{tab:lit} \\ \hline
+\centering\arraybackslash 3.1 & Software Requirements & \centering\arraybackslash \pageref{tab:sw} \\ \hline
+\centering\arraybackslash 3.2 & Hardware Requirements & \centering\arraybackslash \pageref{tab:hw} \\ \hline
+\centering\arraybackslash 4.1 & Dependency Graph Schema & \centering\arraybackslash \pageref{tab:schema} \\ \hline
+\centering\arraybackslash 4.2 & Benchmark Repositories and Task Sets & \centering\arraybackslash \pageref{tab:data} \\ \hline
+\centering\arraybackslash 5.1 & Tools and Technologies Used & \centering\arraybackslash \pageref{tab:tools} \\ \hline
+\centering\arraybackslash 5.2 & MCP Tools Exposed to Coding Agents & \centering\arraybackslash \pageref{tab:mcp} \\ \hline
+\centering\arraybackslash 5.3 & Test Cases & \centering\arraybackslash \pageref{tab:tests} \\ \hline
+\centering\arraybackslash 6.1 & Performance Results of the Retrievers (Development Set, Recall and Hit in \%) & \centering\arraybackslash \pageref{tab:perf} \\ \hline
+\centering\arraybackslash 6.2 & Localisation on Development and Held-Out Tasks (Recall and Hit in \%) & \centering\arraybackslash \pageref{tab:v2} \\ \hline
+\centering\arraybackslash 6.3 & Adaptive Packer versus Truncation at the Same Budget (Percentage Points) & \centering\arraybackslash \pageref{tab:comp} \\ \hline
+\centering\arraybackslash 6.4 & Gated Plan in the Prompt versus Baseline (32 Tasks, Paired) & \centering\arraybackslash \pageref{tab:agent} \\ \hline
+\centering\arraybackslash 6.5 & Scalability on a Laptop CPU (UniXcoder) & \centering\arraybackslash \pageref{tab:scale} \\ \hline
+\centering\arraybackslash 6.6 & Comparison with Existing Approaches & \centering\arraybackslash \pageref{tab:cmp} \\ \hline
+\centering\arraybackslash B.1 & Main Source Files & \centering\arraybackslash \pageref{tab:files} \\ \hline
+\end{longtable}\end{tablefont}
+
+\fronthead{LIST OF ABBREVIATIONS}{toc:loa}
+\begin{tablefont}\begin{longtable}{|p{1.6in}|p{3.89in}|}
+\hline\rowcolor{hdr}\centering\arraybackslash\textbf{Abbreviation} & \centering\arraybackslash\textbf{Full Form} \\ \hline\endhead
+AI & Artificial Intelligence \\ \hline
+API & Application Programming Interface \\ \hline
+AST & Abstract Syntax Tree \\ \hline
+AUC & Area Under the ROC Curve \\ \hline
+BM25 & Best Matching 25 (lexical ranking function) \\ \hline
+CI & Confidence Interval \\ \hline
+CPU & Central Processing Unit \\ \hline
+DFD & Data Flow Diagram \\ \hline
+FAISS & Facebook AI Similarity Search \\ \hline
+GPU & Graphics Processing Unit \\ \hline
+IDE & Integrated Development Environment \\ \hline
+IEEE & Institute of Electrical and Electronics Engineers \\ \hline
+LLM & Large Language Model \\ \hline
+LORO & Leave-One-Repository-Out \\ \hline
+MCP & Model Context Protocol \\ \hline
+MRR & Mean Reciprocal Rank \\ \hline
+RAG & Retrieval-Augmented Generation \\ \hline
+REST & Representational State Transfer \\ \hline
+R@k & Recall at rank k \\ \hline
+UI & User Interface \\ \hline
+UML & Unified Modeling Language \\ \hline
+\end{longtable}\end{tablefont}
+
+\clearpage\pagenumbering{arabic}\setcounter{page}{1}\pagestyle{main}
+
+\chapterhead{CHAPTER 1: INTRODUCTION}{toc:7}
+
+\hsec{1.1 Problem Introduction}{toc:8}
+
+Code models such as Codex [1] and Code Llama [2], both built on the transformer architecture [3], now sit inside everyday developer tools. Claude Code, Cursor and Antigravity can fix a bug or add a feature across several files. Yet every one of these models starts each request with no memory of the project. Whatever the model is meant to know about the code has to be placed in its context window, and that space is limited and paid for by the token.
+
+
+There are two common ways of filling it, and both are poor fits for source code. The first is to paste whole files. On flask, one of the repositories we studied, the whole repository is about 135,000 tokens, and even the files touched by a single small change average about 64,000. Liu et al. [4] also showed that models make worse use of information placed in the middle of a long prompt, which is exactly where a crucial validation check tends to end up. The second way is retrieval-augmented generation (RAG) [5], which splits documents into fixed-size chunks and fetches the most similar ones. A chunk boundary can cut a function in half, and a text retriever has no idea that \texttt{\small main.py} imports \texttt{\small engine.py} or that changing one function breaks its callers.
+
+
+Agents that run tools, such as Claude Code, take a third route: they search with \texttt{\small grep}, read line ranges and repeat until they are confident. This works, but in our own measurements the same agent made between two and eleven search and read calls per task depending on the change, and each call adds turns, latency and tokens. The question this project asks is whether a small, structured description of the right code, prepared before the agent starts, can replace most of that searching.
+
+
+\hsec{1.2 Problem Statement}{toc:9}
+
+Given a source repository and a change request written in plain English, select the functions and classes that must be edited, the callers that may break, and the related code worth knowing, and deliver them to a coding agent within a fixed token budget. The selection must respect the structure of the program, must say how confident it is, and must be measured against real changes so that its benefit to an actual agent can be shown rather than assumed.
+
+
+\hsec{1.3 Motivation}{toc:10}
+
+The idea came from watching coding agents work on our own projects. For a two-line fix the agent would often read four or five files in full, re-read one of them after an edit, and spend most of the session's tokens before touching the line that mattered. Developers already keep a mental map of who calls what; an agent rebuilds that map from nothing on every prompt. A tool that hands the agent the map, and the exact functions it needs, should save work for everyone who uses these assistants.
+
+
+A second motivation was honesty about results. Many tools in this space report a single impressive token-saving figure measured on their own code. We wanted numbers that a reviewer could check: tasks with a known correct answer, a real tokenizer, repositories held out from tuning, and agent runs that report failures as well as successes.
+
+
+\hsec{1.4 Objectives of the Project}{toc:11}
+
+\begin{itemize}
+
+\item \textbf{Intelligent repository representation:} parse a repository into a dependency graph of files, functions, classes, imports and calls instead of treating it as flat text.
+
+\item \textbf{AI-based context retrieval:} combine semantic embeddings with lexical identifier matching so that a plain-English task finds the code that actually matters.
+
+\item \textbf{Repository chat system prototype:} deliver a working system with a FastAPI backend, a React interface, a Model Context Protocol server and a Claude Code hook.
+
+\item \textbf{Adaptive context compression:} fit the selected context into a token budget, deciding for each symbol how much code to show from how likely it is to matter and how much it costs.
+
+\item \textbf{Performance evaluation and comparative analysis:} measure retrieval, compression and agent behaviour against baselines on held-out repositories, with paired statistics.
+
+\item \textbf{Framework optimisation and scalability:} remove bottlenecks found by profiling and measure behaviour from small repositories up to about 45,000 symbols.
+
+\end{itemize}
+
+\hsec{1.5 Scope of the Project}{toc:12}
+
+The system indexes local Git repositories. Its parser handles sixteen languages (Python, JavaScript, TypeScript, Java, C, C++, C\#, Go, Rust, Ruby, PHP, Kotlin, Swift, Dart, HTML and CSS), but every benchmark number in this report comes from Python projects. It produces change plans and question answers for one repository at a time and runs fully on a laptop CPU; only the optional chat answers call an external language model.
+
+
+The project does not train any model, does not edit code by itself (the coding agent does that), and does not model dynamic behaviour such as reflection, monkey-patching or class inheritance. Correctness of agent edits is judged by whether the agent changed the same function as the original developer; the agents were not allowed to run tests.
+
+
+\hsec{1.6 Organization of the Report}{toc:13}
+
+Chapter 2 reviews related work on retrieval for code, repository graphs, context compression and context for agents, and identifies the gap this project fills. Chapter 3 lists the software, hardware, functional and non-functional requirements and the feasibility of the project. Chapter 4 presents the system design through data flow, UML and architecture diagrams. Chapter 5 explains the methodology, algorithms and module-wise implementation, together with testing. Chapter 6 reports the experimental results and compares them with existing work, and Chapter 7 concludes with limitations and future scope.
+
+
+\chapterhead{CHAPTER 2: LITERATURE REVIEW}{toc:14}
+
+\hsec{2.1 Related Previous Work}{toc:15}
+
+\textbf{Retrieval-augmented generation for code.} Lewis et al. [5] introduced retrieval-augmented generation, in which a dense retriever such as DPR [6] fetches passages that ground the model's answer. Parvez et al. [7] carried the same recipe over to code generation and summarisation with REDCODER, retrieving similar functions from a large corpus. These methods treat code as text: they retrieve functions in isolation and do not follow the links between them inside one repository.
+
+
+\textbf{Repository-level context.} RepoCoder by Zhang et al. [8] retrieves code from the current repository iteratively, feeding each generated draft back as the next query, and improves line and function completion. Shrivastava et al. [9] learn which repository sources (imports, sibling files, parent classes) make the best prompt for completion. Both target completion of the line being typed, not the question of which existing functions a change request should touch. Aider builds a repository map from tree-sitter tags and ranks it with PageRank to fit a token budget [10]; the map lists definitions but not callers, so it offers no impact analysis.
+
+
+\textbf{Graphs for software engineering agents.} RepoGraph by Ouyang et al. [11] builds a line-level graph of a repository and plugs it into agent frameworks evaluated on SWE-bench. Its ablation found that one hop of graph context helps while two hops push resolution below the baseline, a warning that more graph context is not always better. SWE-bench itself, by Jimenez et al. [12], turned 2,294 real GitHub issues from twelve Python repositories into a benchmark and reported a BM25 file-retrieval baseline. Agentless by Xia et al. [13] showed that a fixed pipeline of hierarchical localisation (file, then class or function, then lines) followed by repair is competitive with complex agent loops, which places localisation at the centre of the problem. CodeRAG-Bench by Wang et al. [14] evaluates retrievers for code generation and finds that retrieval quality limits the final result.
+
+
+\textbf{Benchmarks that need cross-file context.} Two benchmarks made the case that single-file context is not enough. RepoBench by Liu et al. [15] splits repository-level completion into a retrieval task, a completion task and a combined pipeline, and shows that choosing the right cross-file snippets matters as much as the generator. CrossCodeEval by Ding et al. [16] builds examples in four languages that can only be solved with definitions from other files, and reports large gains when those files are retrieved correctly. Both measure completion of a missing line rather than planning an edit, but both confirm that the hard part is finding the right code in the rest of the repository.
+
+
+\textbf{Agents that search the repository themselves.} SWE-agent by Yang et al. [17] gives a language model a small set of commands for opening, searching and editing files, and shows that the design of this interface changes the success rate on SWE-bench considerably. AutoCodeRover by Zhang et al. [18] goes further and lets the agent query the program structure directly, with search calls for classes and methods instead of plain text search. Both systems spend many model turns on navigation; the share of an agent's budget that goes to locating code is the cost this project tries to cut.
+
+
+\textbf{Code representation and lexical retrieval.} CodeBERT [19] and UniXcoder [20] embed natural language and code into one vector space; UniXcoder adds a contrastive objective and syntax-tree information in pre-training. Newer retrievers are derived from code generation models: Kryvosheieva et al. [21] build jina-code-embeddings from Qwen2.5-Coder with last-token pooling and instruction prefixes. Lexical ranking remains a strong partner: BM25 [22] over identifiers is still a standard baseline, and Gandhi et al. [23] show that searching earlier commit messages helps repository-level code search. The CodeSearchNet challenge by Husain et al. [24] showed early that natural language queries and code identifiers share little vocabulary, which is why identifier splitting and a learned encoder are both needed.
+
+
+\textbf{Compressing code context.} LongCodeZip by Shi et al. [25] ranks function-level chunks by conditional perplexity under a small language model and then fills a budget with a knapsack over finer blocks, reporting up to 5.6 times compression without loss in task performance. Its quality depends on a scoring model that must run on every query. For natural-language prompts, LLMLingua by Jiang et al. [26] drops low-information tokens using a small model's perplexity and keeps a budget per prompt section. Token-level deletion of this kind is risky for source code, where removing one token can change the meaning of a line; our packer therefore removes whole bodies and keeps signatures intact.
+
+
+\textbf{Context for coding agents.} Recent studies examined repository context files written for agents. Gloaguen et al. [27] found that such files often lower task success and raise cost by more than 20\%, because agents follow instructions that are not needed for the task. Lulla et al. [28] found lower runtime and fewer output tokens when the files are concise and written by the developers themselves. Anthropic's engineering guidance [29] recommends a hybrid: some context placed up front and the rest fetched just in time through tools. These findings shaped how our system hands its plan to an agent.
+
+
+\hsec{2.2 Comparative Analysis of Existing Work}{toc:16}
+
+Table 2.1 summarises the most relevant studies, the technique each one uses, its data or domain, and the limitation that matters for our problem.
+
+
+\tabcap{Table 2.1: Comparison of Existing Work}{tab:lit}
+
+\begin{tablefont}
+\begin{longtable}{|p{0.30in}|p{1.07in}|p{1.35in}|p{1.11in}|p{1.31in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{S.No} & \centering\arraybackslash\textbf{Author \& Year} & \centering\arraybackslash\textbf{Method / Technique} & \centering\arraybackslash\textbf{Dataset / Domain} & \centering\arraybackslash\textbf{Limitation} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{S.No} & \centering\arraybackslash\textbf{Author \& Year} & \centering\arraybackslash\textbf{Method / Technique} & \centering\arraybackslash\textbf{Dataset / Domain} & \centering\arraybackslash\textbf{Limitation} \\ \hline
+\endhead
+\centering\arraybackslash 1 & \raggedright\arraybackslash Lewis et al., 2020 & \raggedright\arraybackslash Dense retrieval + generator (RAG) & \raggedright\arraybackslash Open-domain question answering & \raggedright\arraybackslash Fixed-size text chunks; no program structure \\ \hline
+\centering\arraybackslash 2 & \raggedright\arraybackslash Parvez et al., 2021 & \raggedright\arraybackslash Retrieve similar functions, then generate & \raggedright\arraybackslash Code generation and summarisation & \raggedright\arraybackslash Function-level only; ignores repository links \\ \hline
+\centering\arraybackslash 3 & \raggedright\arraybackslash Zhang et al., 2023 & \raggedright\arraybackslash Iterative retrieval and generation (RepoCoder) & \raggedright\arraybackslash Repository-level completion & \raggedright\arraybackslash Targets completion; no impact analysis \\ \hline
+\centering\arraybackslash 4 & \raggedright\arraybackslash Shrivastava et al., 2023 & \raggedright\arraybackslash Learned repository prompt proposals & \raggedright\arraybackslash Code completion (Java) & \raggedright\arraybackslash Needs training; single-line completion \\ \hline
+\centering\arraybackslash 5 & \raggedright\arraybackslash Jimenez et al., 2024 & \raggedright\arraybackslash Benchmark of real GitHub issues, BM25 baseline & \raggedright\arraybackslash 12 Python repositories & \raggedright\arraybackslash An evaluation, not a context tool \\ \hline
+\centering\arraybackslash 6 & \raggedright\arraybackslash Xia et al., 2024 & \raggedright\arraybackslash Hierarchical localisation, then repair & \raggedright\arraybackslash SWE-bench Lite issues & \raggedright\arraybackslash Several LLM calls per issue \\ \hline
+\centering\arraybackslash 7 & \raggedright\arraybackslash Ouyang et al., 2025 & \raggedright\arraybackslash Line-level repository graph for agents & \raggedright\arraybackslash SWE-bench Lite & \raggedright\arraybackslash Two-hop context hurt; relies on an LLM agent \\ \hline
+\centering\arraybackslash 8 & \raggedright\arraybackslash Shi et al., 2025 & \raggedright\arraybackslash Perplexity ranking + knapsack (LongCodeZip) & \raggedright\arraybackslash Completion, summarisation, QA & \raggedright\arraybackslash Needs a scoring language model per query \\ \hline
+\centering\arraybackslash 9 & \raggedright\arraybackslash Gloaguen et al., 2026 & \raggedright\arraybackslash Evaluation of agent context files & \raggedright\arraybackslash Coding-agent benchmarks & \raggedright\arraybackslash Shows harm of unneeded context; no remedy \\ \hline
+\centering\arraybackslash 10 & \raggedright\arraybackslash Kryvosheieva et al., 2025 & \raggedright\arraybackslash Code embeddings from code LLMs & \raggedright\arraybackslash Code retrieval benchmarks & \raggedright\arraybackslash 0.5B parameters; slow to index on CPU \\ \hline
+\centering\arraybackslash 11 & \raggedright\arraybackslash Liu et al., 2024 & \raggedright\arraybackslash Cross-file retrieval and completion (RepoBench) & \raggedright\arraybackslash Python and Java repositories & \raggedright\arraybackslash Line completion only \\ \hline
+\centering\arraybackslash 12 & \raggedright\arraybackslash Ding et al., 2023 & \raggedright\arraybackslash Cross-file completion benchmark (CrossCodeEval) & \raggedright\arraybackslash Four languages & \raggedright\arraybackslash Measures completion, not edit planning \\ \hline
+\centering\arraybackslash 13 & \raggedright\arraybackslash Yang et al., 2024 & \raggedright\arraybackslash Agent-computer interface (SWE-agent) & \raggedright\arraybackslash SWE-bench & \raggedright\arraybackslash Many turns spent on navigation \\ \hline
+\centering\arraybackslash 14 & \raggedright\arraybackslash Jiang et al., 2023 & \raggedright\arraybackslash Perplexity-based prompt compression (LLMLingua) & \raggedright\arraybackslash Natural-language prompts & \raggedright\arraybackslash Token deletion unsafe for code \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\hsec{2.3 Research Gap}{toc:17}
+
+Three gaps stand out. First, retrieval methods for code either ignore the dependency graph or use it to add more context, and the RepoGraph result shows that adding graph context indiscriminately can hurt. No reviewed tool uses the call graph as evidence that reorders what text retrieval already found. Second, compression methods either use a fixed rule or need a language model to score every chunk; a budgeted compressor that works from retrieval ranks alone, in milliseconds, is missing. Third, almost no work measures what context does to a real coding agent's behaviour, and the studies that do show that confident but unnecessary context can make agents worse. A context tool should therefore say how much its output can be trusted.
+
+
+This project addresses all three: graph corroboration in place of score inheritance, a knapsack packer driven by a measured rank prior, and a confidence gate that decides whether a plan is presented as a directive or as unverified leads, all evaluated on held-out repositories and with real agent runs.
+
+
+\hsec{2.4 Summary}{toc:18}
+
+Existing work establishes that retrieval quality limits code generation, that repository structure carries useful signal, and that compression and agent context can help or harm depending on how they are done. What is missing is a lightweight middleware that combines these ideas, works on a laptop CPU, and is evaluated end to end. The next chapter turns this into concrete requirements.
+
+
+\chapterhead{CHAPTER 3: REQUIREMENT ANALYSIS}{toc:19}
+
+\hsec{3.1 Software Requirements}{toc:20}
+
+\tabcap{Table 3.1: Software Requirements}{tab:sw}
+
+\begin{tablefont}
+\begin{longtable}{|p{1.57in}|p{3.95in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Category} & \centering\arraybackslash\textbf{Details} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Category} & \centering\arraybackslash\textbf{Details} \\ \hline
+\endhead
+\raggedright\arraybackslash Operating System & \raggedright\arraybackslash Windows 10/11 (development and tests); Linux and macOS supported by the Python code \\ \hline
+\raggedright\arraybackslash Programming Language(s) & \raggedright\arraybackslash Python 3.13 (backend, benchmark), JavaScript with React 19 (frontend) \\ \hline
+\raggedright\arraybackslash Frameworks / Libraries & \raggedright\arraybackslash FastAPI 0.141, Uvicorn, PyTorch 2.13 (CPU), Transformers 5.14, FAISS-CPU 1.14, NetworkX 3.6, tree-sitter 0.26 with tree-sitter-language-pack, MCP SDK 2.0, tiktoken, NumPy, SciPy, Matplotlib \\ \hline
+\raggedright\arraybackslash Database & \raggedright\arraybackslash No database server; on-disk JSON and NumPy caches (index cache, content-hash embedding cache) \\ \hline
+\raggedright\arraybackslash IDE / Tools & \raggedright\arraybackslash Visual Studio Code, Git, Node.js and npm, Claude Code CLI (agent study), Playwright (screenshots) \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\hsec{3.2 Hardware Requirements}{toc:21}
+
+\tabcap{Table 3.2: Hardware Requirements}{tab:hw}
+
+\begin{tablefont}
+\begin{longtable}{|p{1.57in}|p{3.95in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Component} & \centering\arraybackslash\textbf{Specification} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Component} & \centering\arraybackslash\textbf{Specification} \\ \hline
+\endhead
+\centering\arraybackslash Processor & \raggedright\arraybackslash Intel Core i5-12500H (12th generation) or any recent 64-bit x86 CPU \\ \hline
+\centering\arraybackslash RAM & \raggedright\arraybackslash 16 GB (8 GB is enough for one repository; running several indexers in parallel needs more) \\ \hline
+\centering\arraybackslash Storage & \raggedright\arraybackslash About 1 GB for the embedding model and caches, plus the repositories being indexed \\ \hline
+\centering\arraybackslash GPU (if any) & \raggedright\arraybackslash Not required; all results were produced on the CPU (an RTX 3050 was present but unused) \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\hsec{3.3 Functional Requirements}{toc:22}
+
+\begin{itemize}
+
+\item \textbf{FR1:} Index a repository: parse source files, build the dependency graph and the search indexes, and reuse cached work for unchanged files.
+
+\item \textbf{FR2:} Given a change request, return a change plan listing files to edit, target functions with line ranges and code, impacted callers and related signatures.
+
+\item \textbf{FR3:} Fit the plan or answer context into a configurable token budget.
+
+\item \textbf{FR4:} Report a confidence score and present low-confidence plans as leads only.
+
+\item \textbf{FR5:} Answer free-text questions about the repository using compressed context and a language model.
+
+\item \textbf{FR6:} Expose the same functions to coding agents through an MCP server and a Claude Code hook.
+
+\item \textbf{FR7:} Export a persistent repository map (report, graph JSON and an interactive HTML view).
+
+\item \textbf{FR8:} Provide symbol lookup, file outlines and callers/callees of any function.
+
+\end{itemize}
+
+\hsec{3.4 Non-Functional Requirements}{toc:23}
+
+\textbf{Performance:} a plan must be produced in well under a second once the repository is indexed (measured: 30-100 ms), and re-indexing after a commit should take seconds, not minutes. \textbf{Scalability:} query latency and memory must stay usable for repositories of tens of thousands of symbols. \textbf{Reliability:} several indexers running at once must not corrupt shared caches, and results must be reproducible run to run. \textbf{Privacy:} source code stays on the developer's machine except for the compressed context sent to the language model in chat mode. \textbf{Usability:} a developer should get a plan from a single command, a browser form or automatically inside Claude Code. \textbf{Portability:} no native build toolchain or GPU should be required.
+
+
+\hsec{3.5 Feasibility Study}{toc:24}
+
+\begin{itemize}
+
+\item \textbf{Technical feasibility:} every component uses mature open-source libraries (tree-sitter, FAISS, NetworkX, FastAPI). Pre-trained embedding models are used as they are, so no training infrastructure is needed, and the whole pipeline runs on a student laptop.
+
+\item \textbf{Economic feasibility:} the software is free and open source. The only paid component was the agent study: about \$14.69 for the first Claude Opus 5 study and about \$4.80 for the 272 runs of the second study (256 study runs and a 16-run pilot), which is small for a research evaluation.
+
+\item \textbf{Operational feasibility:} the system fits into tools developers already use. Claude Code picks up the plan automatically through a hook, MCP-capable editors call it as a tool, and others can paste the brief from the web interface.
+
+\end{itemize}
+
+\hsec{3.6 Stakeholders}{toc:25}
+
+The primary users are software developers who work with AI coding assistants and want them to spend fewer tokens and less time searching. Coding agents themselves are the direct consumers of the change plan. Teams that pay for agent usage benefit from lower token use. Researchers and students studying context selection can reuse the benchmark, the task sets and the scripts. Finally, the project guide and the department are stakeholders as evaluators of the work.
+
+
+\chapterhead{CHAPTER 4: SYSTEM DESIGN}{toc:26}
+
+The system has two halves that meet at the index. Indexing reads a repository once and stores what it learns; the query path answers each task from that store in about a tenth of a second. This chapter describes the design through data flow diagrams, UML diagrams, the data the system keeps, its workflow and its layered architecture.
+
+
+\hsec{4.1 Data Flow Diagram (DFD)}{toc:27}
+
+Figure 4.1 is the context-level diagram. The system talks to four outside parties: the developer, who points it at a repository and asks for plans or answers; the coding agent, which receives plans through a hook or calls the system as a tool; the source repository, which supplies files and Git history; and the language model provider, which is used only to phrase chat answers.
+
+
+\figblock{images/dfd_level0.png}{5.0in}{Figure 4.1: Data Flow Diagram, Level 0 (Context Diagram)}{fig:dfd0}
+
+Figure 4.2 opens the system into five processes. Process 1 parses files and builds the dependency graph (store D1). Process 2 embeds every symbol and builds the BM25 index, keeping vectors in the content-hash cache (D2). Process 3 runs hybrid retrieval and uses the graph to reorder candidates. Process 4 packs the ranked symbols into the token budget and attaches a confidence score, and process 5 serves the result through the REST API, the MCP server and the Claude Code hook. The index cache (D3) lets an agent restart load a repository in under a second.
+
+
+\figblock{images/dfd_level1.png}{5.0in}{Figure 4.2: Data Flow Diagram, Level 1}{fig:dfd1}
+
+\hsec{4.2 UML / ER Diagrams}{toc:28}
+
+The use case diagram in Figure 4.3 shows the two kinds of users. A developer indexes repositories, plans changes, asks questions and explores the graph in the browser. A coding agent plans changes, looks up symbols and references through the MCP tools, and receives an injected plan when the hook is installed.
+
+
+\figblock{images/usecase.png}{4.0in}{Figure 4.3: Use Case Diagram}{fig:usecase}
+
+Figure 4.4 follows one request through the system when the Claude Code hook is active. The hook sends the developer's prompt to the backend, the engine retrieves and ranks candidates, the packer fits them into the budget and returns a confidence score, and the hook places the resulting preamble and brief in front of the prompt before the agent starts.
+
+
+\figblock{images/sequence.png}{5.0in}{Figure 4.4: Sequence Diagram for Automatic Plan Injection}{fig:seq}
+
+Figure 4.5 shows the main classes. \texttt{\small RepoEngine} owns one instance each of the dependency graph, the embedding engine and the BM25 index, uses the parser while indexing and the compression module while planning, and the graph relies on an import resolver to turn import statements into file links.
+
+
+\figblock{images/class_diagram.png}{4.6in}{Figure 4.5: Class Diagram of the Core Engine}{fig:class}
+
+\hsec{4.3 Dataset / Database Design}{toc:29}
+
+The system keeps no database server. Its state is a graph and two caches on disk, and its evaluation uses task sets mined from Git history. Table 4.1 lists the graph schema.
+
+
+\tabcap{Table 4.1: Dependency Graph Schema}{tab:schema}
+
+\begin{tablefont}
+\begin{longtable}{|p{1.57in}|p{0.67in}|p{3.16in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Element} & \centering\arraybackslash\textbf{Kind} & \centering\arraybackslash\textbf{Stored attributes} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Element} & \centering\arraybackslash\textbf{Kind} & \centering\arraybackslash\textbf{Stored attributes} \\ \hline
+\endhead
+\raggedright\arraybackslash file & \centering\arraybackslash node & \raggedright\arraybackslash path, language, size \\ \hline
+\raggedright\arraybackslash function / method / class & \centering\arraybackslash node & \raggedright\arraybackslash qualified name, signature, docstring, start and end line, source \\ \hline
+\raggedright\arraybackslash contains & \centering\arraybackslash edge & \raggedright\arraybackslash file to top-level symbol; class to method \\ \hline
+\raggedright\arraybackslash imports & \centering\arraybackslash edge & \raggedright\arraybackslash file to file, resolved inside the repository \\ \hline
+\raggedright\arraybackslash calls & \centering\arraybackslash edge & \raggedright\arraybackslash symbol to symbol, matched by name with same-file and imported-file preference \\ \hline
+\end{longtable}
+\end{tablefont}
+
+Every symbol's embedding is cached under the SHA-1 hash of the text that was embedded, so a commit re-embeds only the symbols whose text changed. The evaluation data are commit-derived tasks: the commit message is the task and the functions the commit changed are the answer key. Table 4.2 lists the repositories used.
+
+
+\tabcap{Table 4.2: Benchmark Repositories and Task Sets}{tab:data}
+
+\begin{tablefont}
+\begin{longtable}{|p{1.17in}|p{0.87in}|p{0.67in}|p{2.56in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Repository} & \centering\arraybackslash\textbf{Symbols} & \centering\arraybackslash\textbf{Tasks} & \centering\arraybackslash\textbf{Role} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Repository} & \centering\arraybackslash\textbf{Symbols} & \centering\arraybackslash\textbf{Tasks} & \centering\arraybackslash\textbf{Role} \\ \hline
+\endhead
+\centering\arraybackslash click & \centering\arraybackslash 1,803 & \centering\arraybackslash 30 & \raggedright\arraybackslash development \\ \hline
+\centering\arraybackslash flask & \centering\arraybackslash 1,602 & \centering\arraybackslash 30 & \raggedright\arraybackslash development \\ \hline
+\centering\arraybackslash httpx & \centering\arraybackslash 1,243 & \centering\arraybackslash 30 & \raggedright\arraybackslash development \\ \hline
+\centering\arraybackslash requests & \centering\arraybackslash 770 & \centering\arraybackslash 30 & \raggedright\arraybackslash development \\ \hline
+\centering\arraybackslash werkzeug & \centering\arraybackslash 2,587 & \centering\arraybackslash 30 & \raggedright\arraybackslash held-out (never used for tuning) \\ \hline
+\centering\arraybackslash starlette & \centering\arraybackslash 2,030 & \centering\arraybackslash 30 & \raggedright\arraybackslash held-out (never used for tuning) \\ \hline
+\centering\arraybackslash django & \centering\arraybackslash 45,073 & \centering\arraybackslash - & \raggedright\arraybackslash scalability measurements only \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\hsec{4.4 Workflow / Pipeline}{toc:30}
+
+Figure 4.6 shows the complete pipeline. The upper row runs once per repository: tree-sitter parses each file, the graph builder links symbols, and the indexer creates embeddings and the BM25 index. The lower row runs for every task: hybrid retrieval returns up to a hundred candidates from each retriever, the graph reorders them, the knapsack packer chooses how much of each to show, and the confidence gate decides how the result is presented to the agent.
+
+
+\figblock{images/workflow.png}{5.4in}{Figure 4.6: End-to-End Workflow of Indexing and Query Processing}{fig:workflow}
+
+\hsec{4.5 System Architecture}{toc:31}
+
+Figure 4.7 arranges the system in four layers. The \textbf{interface layer} offers four entry points: a React web interface for people, a FastAPI REST service, an MCP server with eight tools for agents, and a Claude Code hook that injects plans automatically. All four call the \textbf{core engine}, \texttt{\small RepoEngine}, which exposes indexing, retrieval, planning, compression and symbol lookup. The engine is built from five \textbf{components}: the multi-language parser, the dependency graph with its import resolver, the embedding engine over a FAISS index, the BM25 index and the compression module. The \textbf{storage layer} holds the index cache, the shared embedding cache, the exported repository map and the connection to the language model used for chat answers.
+
+
+\figblock{images/architecture.png}{5.2in}{Figure 4.7: Layered System Architecture}{fig:arch}
+
+\chapterhead{CHAPTER 5: METHODOLOGY AND IMPLEMENTATION}{toc:32}
+
+\hsec{5.1 Proposed Method}{toc:33}
+
+The work was carried out in two rounds. The first round built the system and measured it honestly; the second round attacked what the first round got wrong. The steps were:
+
+
+\begin{itemize}
+
+\item Parse the repository with tree-sitter and build a graph of files, symbols, imports and calls.
+
+\item Embed every symbol and index its identifiers, so that both meaning and exact names can be searched.
+
+\item For a task, fuse the two searches, then use the call graph to reorder the candidates.
+
+\item Pack the ranked symbols into a token budget and attach a confidence score.
+
+\item Serve the result to people and agents, and build a benchmark from Git history to measure it.
+
+\item Hold out two repositories, run real coding agents with and without the plan, and profile the framework at scale.
+
+\end{itemize}
+
+\hsec{5.2 Algorithms / Models Used}{toc:34}
+
+\textbf{Lexical retrieval.} Identifiers are split on camelCase and snake\_case, so \texttt{\small buildIndex} and \texttt{\small build\_index} both become the tokens build and index. Each symbol's path, name, signature, docstring, called names and first 2,000 characters are indexed with BM25 [22]:
+
+
+\begin{equation*}\mathrm{BM25}(q,d)=\sum_{t\in q}\mathrm{IDF}(t)\,\frac{f(t,d)\,(k_1+1)}{f(t,d)+k_1\left(1-b+b\,\frac{|d|}{\mathrm{avgdl}}\right)},\quad k_1=1.5,\ b=0.75\tag{5.1}\end{equation*}
+
+\textbf{Semantic retrieval.} UniXcoder [20] embeds the path, qualified name, docstring and code of each symbol. Vectors are normalised and searched with an exact inner-product FAISS index [30]. We first tried CodeBERT [19], but without a contrastive objective it returned nearly the same neighbours for every query, so it was dropped. As an option the engine also loads jina-code-embeddings-0.5b [21].
+
+
+\textbf{Fusion and graph corroboration.} Each retriever returns up to 100 candidates, and their scores are fused as in Eq. 5.2, where the BM25 score is divided by the best BM25 score for the query so that both terms lie between 0 and 1. A candidate \textit{d} that calls or is called by \textit{k}(d) of the top six candidates is then boosted as in Eq. 5.3. Symbols reached only through the graph are listed after every retrieved candidate. The first version let neighbours inherit 0.9 or 0.6 of a seed's score, which pushed callers above the true targets; corroboration uses the graph as evidence instead.
+
+
+\begin{equation*}S(q,d)=0.6\,\cos(\mathbf{e}_q,\mathbf{e}_d)+0.4\,\widehat{\mathrm{BM25}}(q,d)\tag{5.2}\end{equation*}
+
+\begin{equation*}S'(d)=S(q,d)\,\bigl(1+\gamma\,k(d)\bigr),\quad \gamma=0.1\tag{5.3}\end{equation*}
+
+\textbf{Adaptive packing.} Each of the 20 best candidates can be shown at one of four levels: omitted, a signature line, a skeleton (header, docstring line and the lines that mention the task's words) or full code. With \textit{c}$_i$(l) the real token count of rendering level \textit{l} and \textit{u}(l) its utility, the packer solves the multiple-choice knapsack of Eq. 5.4.
+
+
+\begin{equation*}\max\sum_i w_i\,u(l_i)\quad\text{s.t.}\quad\sum_i c_i(l_i)\le B,\qquad w_i=\mathrm{rank}(i)^{-0.8}\tag{5.4}\end{equation*}
+
+The weight comes from data rather than from the raw score: across the development tasks, the share of correct symbols at rank \textit{r} falls from 0.24 at rank 1 roughly as \textit{r}\textsuperscript{$-$0.8.} The utilities (0, 0.3, 0.4, 1) were chosen by leave-one-repository-out tuning, and the top ten candidates always keep at least a signature line because pointers are cheap. A greedy loop then repeatedly applies the upgrade with the best value per token until nothing more fits.
+
+
+\textbf{Confidence gate.} The top fused score predicts whether the plan's first three targets contain a correct function, with an area under the ROC curve of 0.73 on development tasks and 0.78 on held-out tasks. Plans scoring at least 0.6 are sent as a directive; weaker plans are cut to about 600 tokens and introduced as leads with low confidence.
+
+
+\hsec{5.3 Tools and Technologies}{toc:35}
+
+\tabcap{Table 5.1: Tools and Technologies Used}{tab:tools}
+
+\begin{tablefont}
+\begin{longtable}{|p{2.16in}|p{3.36in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Tool / Library} & \centering\arraybackslash\textbf{Purpose in the project} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Tool / Library} & \centering\arraybackslash\textbf{Purpose in the project} \\ \hline
+\endhead
+\raggedright\arraybackslash Python 3.13 & \raggedright\arraybackslash Backend engine, benchmark and evaluation scripts \\ \hline
+\raggedright\arraybackslash tree-sitter [31] & \raggedright\arraybackslash Error-tolerant parsing of 16 languages into syntax trees \\ \hline
+\raggedright\arraybackslash NetworkX [32] & \raggedright\arraybackslash Directed dependency graph and caller/callee queries \\ \hline
+\raggedright\arraybackslash PyTorch + Transformers & \raggedright\arraybackslash Running the UniXcoder and jina embedding models on the CPU \\ \hline
+\raggedright\arraybackslash FAISS [30] & \raggedright\arraybackslash Exact cosine search over symbol embeddings \\ \hline
+\raggedright\arraybackslash FastAPI [33] + Uvicorn & \raggedright\arraybackslash REST API used by the web interface and the hook \\ \hline
+\raggedright\arraybackslash React 19 & \raggedright\arraybackslash Web interface for planning, chat and graph exploration \\ \hline
+\raggedright\arraybackslash MCP SDK [34] & \raggedright\arraybackslash Tool server so that coding agents can call the engine \\ \hline
+\raggedright\arraybackslash tiktoken [35] & \raggedright\arraybackslash Exact cl100k token counts for budgets and results \\ \hline
+\raggedright\arraybackslash Claude Code (Haiku 5.5, Sonnet 5.5) [36] & \raggedright\arraybackslash Coding agent in the end-to-end study \\ \hline
+\raggedright\arraybackslash Gemini 2.5 Flash-Lite & \raggedright\arraybackslash Language model that phrases answers in chat mode \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\hsec{5.4 Module-wise Implementation}{toc:36}
+
+\hsub{5.4.1 Module 1: Parsing and Dependency Graph}{toc:37}
+
+\texttt{\small parser.py} and \texttt{\small languages.py} keep one rule set per language that names which syntax nodes are definitions, calls and imports. For every file the parser records each function and class with its qualified name (for example \texttt{\small RepoEngine.index}), signature, docstring, line range and the names it calls. \texttt{\small graph.py} turns these into nodes and edges. Import statements are resolved to files inside the repository; external packages are dropped. Call edges are matched by name, preferring targets in the same file or in imported files. Profiling on django showed that the original import resolver scanned every file for every import, so we replaced the scan with an index of path suffixes built once, which resolves all 29,483 django imports identically in 0.37 s instead of 14.5 s.
+
+
+\hsub{5.4.2 Module 2: Indexing and Hybrid Retrieval}{toc:38}
+
+\texttt{\small engine.py} coordinates indexing. Unchanged repositories load from the index cache, and changed ones re-embed only symbols whose text hash is new. The BM25 index in \texttt{\small lexical.py} now keeps an inverted list per token, so a query visits only documents that share a word with it. The excerpt below is the graph corroboration step of \texttt{\small retrieve()}.
+
+
+\begin{codeblock}
+adj = {}
+for seed_id, _ in seeds:          # top-6 fused candidates
+    nbs = set(self.graph.callers(seed_id))
+    nbs |= set(self.graph.callees(seed_id))
+    for nb in nbs:
+        if nb != seed_id and nb in self.snippet_store:
+            adj[nb] = adj.get(nb, 0) + 1
+for nid, m in cands.items():
+    if m["hybrid"] > 0:           # only retrieved ones boosted
+        k = adj.get(nid, 0)
+        m["score"] = round(m["hybrid"] * (1 + gamma * k), 4)
+\end{codeblock}
+
+\hsub{5.4.3 Module 3: Adaptive Context Compression}{toc:39}
+
+\texttt{\small compression.py} implements the packer. Each candidate arrives with three renderings and their token counts; the loop keeps choosing the upgrade with the highest value per token that still fits.
+
+
+\begin{codeblock}
+while True:
+    best, best_ratio = None, 0.0
+    for i in range(len(items)):
+        cur = level[i]
+        for nxt in range(cur + 1, 4):  # sig, skeleton, full
+            d_cost = cost[i][nxt] - cost[i][cur]
+            if used + d_cost > budget:
+                continue
+            gain = utility[nxt] - utility[cur]
+            ratio = w[i] * gain / max(d_cost, 1)
+            if ratio > best_ratio:
+                best, best_ratio = (i, nxt, d_cost), ratio
+    if best is None:
+        return level, used
+    i, nxt, d_cost = best
+    level[i], used = nxt, used + d_cost
+\end{codeblock}
+
+\hsub{5.4.4 Module 4: Change Plan and Confidence Gate}{toc:40}
+
+\texttt{\small plan\_change()} turns the packed candidates into a plan. It keeps at most three edit targets and never chooses a test file as one, because a long plan with tests in it made agents widen the change in the first study. Callers of the targets and files importing them become the impacted list. Before packing, the gate checks the top score:
+
+
+\begin{codeblock}
+scores = [m["score"] for _, m in ranked if m["hybrid"] > 0]
+confidence = round(max(scores, default=0.0), 4)
+confident = confidence >= CONFIDENT_SCORE     # 0.6
+if not confident:
+    token_budget = min(token_budget, LEADS_BUDGET)  # ~600
+    max_targets = min(max_targets, 2)
+\end{codeblock}
+
+The plan also carries the sentence used to introduce it, so the web interface, the hook and the benchmark always present a plan with the same wording. Figure 5.1 shows a confident plan in the web interface: files to edit, the confidence badge, the first edit target opened with its code, and the callers that may break.
+
+
+\figblock{images/ui_plan_confident_crop.png}{4.2in}{Figure 5.1: Change Plan with High Confidence in the Web Interface}{fig:uiplan}
+
+\hsub{5.4.5 Module 5: Interfaces for People and Agents}{toc:41}
+
+\texttt{\small main.py} exposes the engine over REST: \texttt{\small /build\_index}, \texttt{\small /plan}, \texttt{\small /retrieve}, \texttt{\small /chat}, \texttt{\small /symbol}, \texttt{\small /references}, \texttt{\small /outline}, \texttt{\small /summary}, \texttt{\small /export\_graph} and \texttt{\small /graph\_html}. The React interface uses these endpoints for its plan and question modes. \texttt{\small mcp\_server.py} offers eight tools to coding agents, listed in Table 5.2. The Claude Code hook \texttt{\small plan\_hook.py} runs before every prompt, asks the backend for a plan, and injects it with the matching preamble; it stays silent when the backend is not running and never blocks the prompt.
+
+
+\tabcap{Table 5.2: MCP Tools Exposed to Coding Agents}{tab:mcp}
+
+\begin{tablefont}
+\begin{longtable}{|p{1.47in}|p{4.05in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Tool} & \centering\arraybackslash\textbf{Description} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Tool} & \centering\arraybackslash\textbf{Description} \\ \hline
+\endhead
+\raggedright\arraybackslash plan\_change & \raggedright\arraybackslash Task in, change plan out: files, targets with code and lines, impacted callers \\ \hline
+\raggedright\arraybackslash search\_code & \raggedright\arraybackslash Hybrid retrieval for a free-text question, compressed context out \\ \hline
+\raggedright\arraybackslash get\_symbol & \raggedright\arraybackslash Full source of one function or class by name \\ \hline
+\raggedright\arraybackslash find\_references & \raggedright\arraybackslash Callers, callees and importing files of a symbol \\ \hline
+\raggedright\arraybackslash file\_outline & \raggedright\arraybackslash Signatures and line ranges of everything in a file \\ \hline
+\raggedright\arraybackslash repo\_summary & \raggedright\arraybackslash File map with symbol counts and import links \\ \hline
+\raggedright\arraybackslash build\_graph & \raggedright\arraybackslash Writes the persistent repository map and the CLAUDE.md hook section \\ \hline
+\raggedright\arraybackslash index\_repository & \raggedright\arraybackslash Explicit (re)index; the other tools index on demand \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\hsec{5.5 Challenges Faced and Solutions}{toc:42}
+
+\begin{itemize}
+
+\item \textbf{Agents ignored the plan when it was a tool.} In the first study Claude Opus 5 called the tool in only three of eight runs and spent 35\% more. We moved the plan into the prompt through a hook.
+
+\item \textbf{Confident but wrong plans misled agents.} Directive wording made agents stop exploring when the plan was off target. We added the confidence gate and the leads-only presentation.
+
+\item \textbf{Shared embedding cache lost data.} Two indexers writing the same cache file overwrote each other; with four writers only 40 of 400 vectors survived. A cross-process lock with a re-read and atomic replace fixed it.
+
+\item \textbf{Slow indexing on large repositories.} Quadratic import resolution and a full-scan BM25 were replaced with indexes, as described in Section 5.4.
+
+\item \textbf{Results that did not transfer.} A ranking change that looked strong on our four development repositories did nothing on held-out repositories. Since then every tuned setting is chosen leave-one-repository-out and checked once on held-out data.
+
+\item \textbf{Limited machine resources.} The laptop's system drive filled up during the experiments and deleted the model cache. Model files and temporary files were moved to the second drive.
+
+\end{itemize}
+
+\hsec{5.6 Testing}{toc:43}
+
+Testing was done at three levels. Unit tests in \texttt{\small test\_engine.py} compare each optimised component with a simple reference implementation. An integration test in \texttt{\small test\_languages.py} builds a small repository in sixteen languages and checks definitions, imports and calls. System tests exercised the API, the web interface and the hook against real repositories, and the benchmark of Chapter 6 served as validation against real commits.
+
+
+\hsub{5.6.1 Test Cases}{toc:44}
+
+\tabcap{Table 5.3: Test Cases}{tab:tests}
+
+\begin{tablefont}
+\begin{longtable}{|p{0.33in}|p{0.93in}|p{1.02in}|p{1.07in}|p{1.12in}|p{0.43in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{TC ID} & \centering\arraybackslash\textbf{Description} & \centering\arraybackslash\textbf{Input} & \centering\arraybackslash\textbf{Expected Output} & \centering\arraybackslash\textbf{Actual Output} & \centering\arraybackslash\textbf{Status} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{TC ID} & \centering\arraybackslash\textbf{Description} & \centering\arraybackslash\textbf{Input} & \centering\arraybackslash\textbf{Expected Output} & \centering\arraybackslash\textbf{Actual Output} & \centering\arraybackslash\textbf{Status} \\ \hline
+\endhead
+\centering\arraybackslash TC01 & \raggedright\arraybackslash BM25 inverted index & \raggedright\arraybackslash 200 random queries, 3,000 docs & \raggedright\arraybackslash Same ranking as full scan & \raggedright\arraybackslash Identical & \centering\arraybackslash Pass \\ \hline
+\centering\arraybackslash TC02 & \raggedright\arraybackslash Concurrent cache writes & \raggedright\arraybackslash 4 processes x 100 vectors & \raggedright\arraybackslash All 400 vectors kept & \raggedright\arraybackslash 400 kept & \centering\arraybackslash Pass \\ \hline
+\centering\arraybackslash TC03 & \raggedright\arraybackslash Import suffix index & \raggedright\arraybackslash 137 keys, 29 files & \raggedright\arraybackslash Same as full scan & \raggedright\arraybackslash Identical & \centering\arraybackslash Pass \\ \hline
+\centering\arraybackslash TC04 & \raggedright\arraybackslash Packer budget & \raggedright\arraybackslash 300 random cases & \raggedright\arraybackslash Never over budget & \raggedright\arraybackslash Never over & \centering\arraybackslash Pass \\ \hline
+\centering\arraybackslash TC05 & \raggedright\arraybackslash Multi-language parsing & \raggedright\arraybackslash 16-language fixture & \raggedright\arraybackslash Definitions, imports, calls found & \raggedright\arraybackslash 92 nodes, 102 edges verified & \centering\arraybackslash Pass \\ \hline
+\centering\arraybackslash TC06 & \raggedright\arraybackslash Index from cache & \raggedright\arraybackslash POST /build\_index (flask) & \raggedright\arraybackslash Loaded in under 1 s & \raggedright\arraybackslash 0.13 s & \centering\arraybackslash Pass \\ \hline
+\centering\arraybackslash TC07 & \raggedright\arraybackslash Confident plan & \raggedright\arraybackslash "redirect defaults to 303" & \raggedright\arraybackslash helpers.redirect as first target & \raggedright\arraybackslash First target, confidence 0.71 & \centering\arraybackslash Pass \\ \hline
+\centering\arraybackslash TC08 & \raggedright\arraybackslash Low-confidence plan & \raggedright\arraybackslash Vague task on flask & \raggedright\arraybackslash Leads-only brief & \raggedright\arraybackslash Confidence 0.50, leads & \centering\arraybackslash Pass \\ \hline
+\centering\arraybackslash TC09 & \raggedright\arraybackslash Claude Code hook & \raggedright\arraybackslash Prompt JSON with backend running & \raggedright\arraybackslash Context injected, status shown & \raggedright\arraybackslash 802-token leads injected & \centering\arraybackslash Pass \\ \hline
+\centering\arraybackslash TC10 & \raggedright\arraybackslash Chat endpoint & \raggedright\arraybackslash Question on flask & \raggedright\arraybackslash Answer naming file and function & \raggedright\arraybackslash Correct; 1,513 vs 84,479 tokens & \centering\arraybackslash Pass \\ \hline
+\centering\arraybackslash TC11 & \raggedright\arraybackslash Frontend build & \raggedright\arraybackslash npm build, CI mode & \raggedright\arraybackslash Compiles without warnings & \raggedright\arraybackslash No warnings & \centering\arraybackslash Pass \\ \hline
+\end{longtable}
+\end{tablefont}
+
+Figure 5.2 shows the console output of the automated tests on the final code.
+
+
+\figblock{images/console_tests.png}{5.77in}{Figure 5.2: Output of the Automated Test Suites}{fig:tests}
+
+\hsub{5.6.2 Bugs Found and Fixed}{toc:45}
+
+\begin{itemize}
+
+\item \textbf{Cache race:} concurrent indexers dropped 90\% of cached vectors; fixed with a lock, re-read and atomic file replace.
+
+\item \textbf{Quadratic indexing:} BM25 recomputed the mean document length on every insert and the import resolver scanned all files per import; both replaced with incremental and indexed versions.
+
+\item \textbf{Non-reproducible ranking:} ties were broken by set order, so repeated runs differed slightly; ties now break by symbol identifier.
+
+\item \textbf{Oversized plans:} plans listed up to five targets including tests; now at most three, never a test.
+
+\item \textbf{Demo copied the fixed code:} the first demo script copied the latest commit, in which the fix already existed; the panel demo now resets the repository to the commit before the fix.
+
+\end{itemize}
+
+\chapterhead{CHAPTER 6: RESULTS AND DISCUSSION}{toc:46}
+
+\hsec{6.1 Experimental Setup}{toc:47}
+
+All experiments follow the procedure in Figure 6.1. We mined commits that change one to three existing Python files, skipping commits about versions, documentation or formatting. The commit message became the task and the functions overlapping the diff became the answer key. Before each task the repository was checked out at the parent commit and indexed, so the system never saw the fix. This is the localisation protocol used by SWE-bench-style work [12], [13].
+
+
+\figblock{images/benchmark_flow.png}{5.0in}{Figure 6.1: Evaluation Procedure}{fig:bench}
+
+The 120 development tasks (click, flask, httpx, requests) were used for building and tuning. The 60 held-out tasks (werkzeug, starlette) were mined before any new setting was chosen and scored only once, after everything had been frozen. Tuned values were picked leave-one-repository-out: chosen on three development repositories and checked on the fourth. Every comparison is paired by task, with a 10,000-sample bootstrap confidence interval and a Wilcoxon signed-rank test. Metrics are File-Recall@k and Function-Recall@k (share of correct files or functions in the top k), Hit@10, mean reciprocal rank (MRR) of the first correct function, and token counts from the cl100k tokenizer [35]. All runs used the laptop CPU of Table 3.2. In the agent study Claude Code ran headless with the shell, web access and sub-agents disabled and a 25-turn cap, on 32 tasks of which 16 came from held-out repositories.
+
+
+\hsec{6.2 Output Screenshots}{toc:48}
+
+Figure 6.2(a) shows the question mode. Asked where the session cookie is signed, the system sent 1,513 tokens of compressed context instead of the 84,479 tokens of the files involved, and the model named the right file, method and line. Figure 6.2(b) shows the other side of the confidence gate. For a vaguely worded task the top score was only 0.50, so the plan is labelled low confidence and reduced to candidate symbols that the agent should verify before editing.
+
+
+\figblock{images/ui_pair.png}{5.77in}{Figure 6.2: Question Answering over Compressed Context (a) and a Low-Confidence Plan Presented as Leads Only (b)}{fig:uichat}
+
+Figure 6.3 is the interactive dependency graph exported for flask (104 files, 1,602 symbols). Searching for \texttt{\small redirect} jumps to the function and lists its 16 callers and 2 callees, which is the impact analysis a developer needs before changing a signature.
+
+
+\figblock{images/graph_html.png}{4.0in}{Figure 6.3: Interactive Dependency Graph with the Callers of a Function}{fig:graph}
+
+Figure 6.4 is a live run of the agent demonstration on a held-out task. With the plan in its prompt, Claude Code finished in 13 turns instead of 18 and with 6 reads instead of 9, and both runs edited the correct function.
+
+
+\figblock{images/console_demo.png}{4.6in}{Figure 6.4: Live Agent Comparison on a Held-Out Task}{fig:demo}
+
+\hsec{6.3 Performance Evaluation}{toc:49}
+
+\textbf{Retrieval ablation.} Table 6.1 compares the retrievers of the first version on the 120 development tasks. Fusing the two signals beats either alone at function level, and the embedding model alone is the weakest of the four, because commit messages often name identifiers that BM25 matches exactly. The graph step added recall but lowered MRR, which the second version fixed.
+
+
+\tabcap{Table 6.1: Performance Results of the Retrievers (Development Set, Recall and Hit in \%)}{tab:perf}
+
+\begin{tablefont}
+\begin{longtable}{|p{1.98in}|p{0.62in}|p{0.62in}|p{0.62in}|p{0.57in}|p{0.57in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Model / Method} & \centering\arraybackslash\textbf{File R@10} & \centering\arraybackslash\textbf{Func R@5} & \centering\arraybackslash\textbf{Func R@10} & \centering\arraybackslash\textbf{Hit@5} & \centering\arraybackslash\textbf{MRR} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Model / Method} & \centering\arraybackslash\textbf{File R@10} & \centering\arraybackslash\textbf{Func R@5} & \centering\arraybackslash\textbf{Func R@10} & \centering\arraybackslash\textbf{Hit@5} & \centering\arraybackslash\textbf{MRR} \\ \hline
+\endhead
+\raggedright\arraybackslash BM25 only & \centering\arraybackslash 68.1 & \centering\arraybackslash 29.6 & \centering\arraybackslash 36.4 & \centering\arraybackslash 41.6 & \centering\arraybackslash 0.276 \\ \hline
+\raggedright\arraybackslash UniXcoder only & \centering\arraybackslash 60.0 & \centering\arraybackslash 21.2 & \centering\arraybackslash 29.3 & \centering\arraybackslash 31.9 & \centering\arraybackslash 0.210 \\ \hline
+\raggedright\arraybackslash Hybrid (BM25 + UniXcoder) & \centering\arraybackslash 68.1 & \centering\arraybackslash 29.4 & \centering\arraybackslash 38.9 & \centering\arraybackslash 41.6 & \centering\arraybackslash 0.277 \\ \hline
+\raggedright\arraybackslash Hybrid + graph (version 1) & \centering\arraybackslash 67.9 & \centering\arraybackslash 30.0 & \centering\arraybackslash 41.3 & \centering\arraybackslash 40.7 & \centering\arraybackslash 0.246 \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\textbf{Development versus held-out.} Table 6.2 is the most important table in this report. The second version improves every development metric (MRR 0.246 to 0.338, p = 0.0001), but the same change makes no significant difference on the held-out repositories (MRR 0.427 to 0.435, p = 0.66). The development gain was largely fitted to those four repositories. Replacing UniXcoder with the stronger jina embedder, with nothing re-tuned, is the best system on all six held-out metrics; the Function-R@10 gain of 6.6 points has a bootstrap interval of 0.2 to 13.7 points but a Wilcoxon p of 0.07, so we report it as a consistent direction rather than a proven gain.
+
+
+\tabcap{Table 6.2: Localisation on Development and Held-Out Tasks (Recall and Hit in \%)}{tab:v2}
+
+\begin{tablefont}
+\begin{longtable}{|p{0.92in}|p{1.22in}|p{0.57in}|p{0.57in}|p{0.57in}|p{0.52in}|p{0.52in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Set} & \centering\arraybackslash\textbf{System} & \centering\arraybackslash\textbf{File R@5} & \centering\arraybackslash\textbf{File R@10} & \centering\arraybackslash\textbf{Func R@10} & \centering\arraybackslash\textbf{Hit@10} & \centering\arraybackslash\textbf{MRR} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Set} & \centering\arraybackslash\textbf{System} & \centering\arraybackslash\textbf{File R@5} & \centering\arraybackslash\textbf{File R@10} & \centering\arraybackslash\textbf{Func R@10} & \centering\arraybackslash\textbf{Hit@10} & \centering\arraybackslash\textbf{MRR} \\ \hline
+\endhead
+\centering\arraybackslash Development & \raggedright\arraybackslash Version 1 & \centering\arraybackslash 58.8 & \centering\arraybackslash 67.9 & \centering\arraybackslash 41.3 & \centering\arraybackslash 54.0 & \centering\arraybackslash 0.246 \\ \hline
+\centering\arraybackslash Development & \raggedright\arraybackslash Version 2 & \centering\arraybackslash 67.8 & \centering\arraybackslash 75.6 & \centering\arraybackslash 45.5 & \centering\arraybackslash 60.2 & \centering\arraybackslash 0.338 \\ \hline
+\centering\arraybackslash Held-out & \raggedright\arraybackslash Version 1 & \centering\arraybackslash 68.9 & \centering\arraybackslash 75.8 & \centering\arraybackslash 46.9 & \centering\arraybackslash 63.8 & \centering\arraybackslash 0.427 \\ \hline
+\centering\arraybackslash Held-out & \raggedright\arraybackslash Version 2 & \centering\arraybackslash 67.2 & \centering\arraybackslash 76.4 & \centering\arraybackslash 42.7 & \centering\arraybackslash 63.8 & \centering\arraybackslash 0.435 \\ \hline
+\centering\arraybackslash Held-out & \raggedright\arraybackslash Version 2 + jina & \centering\arraybackslash 73.6 & \centering\arraybackslash 80.3 & \centering\arraybackslash 49.3 & \centering\arraybackslash 67.2 & \centering\arraybackslash 0.478 \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\textbf{Context size.} The change plan is small whatever the repository size. On the development repositories the first version's plan averaged 2,943 tokens against 69,573 for the files it drew from and 142,102 for the whole repository (95.8\% and 97.9\% smaller). The second version's plan is 19\% smaller again (2,385 tokens) and contains more of the correct functions (43.6\% against 38.8\%). On the held-out repositories it averages 2,057 tokens against 96,622, a 97.9\% reduction.
+
+
+\textbf{Adaptive compression.} Figure 6.5 and Table 6.3 compare the packer with plain truncation (full code in rank order until the budget runs out) at equal token spend. At the budgets a plan uses, the packer shows the model far more of the code it needs, never less on any task, while full-code coverage stays statistically the same. Truncation needs about 3,500 tokens to show what the packer shows at 1,900.
+
+
+\figblock{images/fig_v2_compression.png}{4.8in}{Figure 6.5: Share of Needed Symbols Shown versus Context Size}{fig:comp}
+
+\tabcap{Table 6.3: Adaptive Packer versus Truncation at the Same Budget (Percentage Points)}{tab:comp}
+
+\begin{tablefont}
+\begin{longtable}{|p{0.87in}|p{0.82in}|p{0.92in}|p{0.92in}|p{0.87in}|p{0.62in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Set} & \centering\arraybackslash\textbf{Budget (tokens)} & \centering\arraybackslash\textbf{Gold symbols shown} & \centering\arraybackslash\textbf{Gold in full code} & \centering\arraybackslash\textbf{Tasks better / worse} & \centering\arraybackslash\textbf{p-value} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Set} & \centering\arraybackslash\textbf{Budget (tokens)} & \centering\arraybackslash\textbf{Gold symbols shown} & \centering\arraybackslash\textbf{Gold in full code} & \centering\arraybackslash\textbf{Tasks better / worse} & \centering\arraybackslash\textbf{p-value} \\ \hline
+\endhead
+\centering\arraybackslash Development & \centering\arraybackslash 2,000 & \centering\arraybackslash +16.6 & \centering\arraybackslash +2.9 (n.s.) & \centering\arraybackslash 31 / 0 & \centering\arraybackslash < 0.0001 \\ \hline
+\centering\arraybackslash Held-out & \centering\arraybackslash 1,500 & \centering\arraybackslash +11.7 & \centering\arraybackslash -5.0 (n.s.) & \centering\arraybackslash 14 / 0 & \centering\arraybackslash 0.0009 \\ \hline
+\centering\arraybackslash Held-out & \centering\arraybackslash 2,000 & \centering\arraybackslash +15.0 & \centering\arraybackslash -0.3 (n.s.) & \centering\arraybackslash 16 / 0 & \centering\arraybackslash 0.0004 \\ \hline
+\centering\arraybackslash Held-out & \centering\arraybackslash 3,000 & \centering\arraybackslash +9.3 & \centering\arraybackslash +3.2 (n.s.) & \centering\arraybackslash 10 / 0 & \centering\arraybackslash 0.002 \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\textbf{Effect on coding agents.} The first study offered the plan to Claude Opus 5 as an MCP tool: the agent called it in only 3 of 8 runs and cost rose from \$0.60 to \$0.81 per run. In the second study the plan was placed in the prompt with the confidence gate. Table 6.4 and Figure 6.6 show the paired results over 32 tasks. Both models needed about a quarter fewer turns and a third or more fewer reads and searches, and finished 16-23\% faster, including on the held-out repositories. Dollar cost barely moved, because the reads that the plan replaces are mostly cheap cached tokens while the plan itself is new text. Correctness changed by an amount the study cannot separate from noise.
+
+
+\tabcap{Table 6.4: Gated Plan in the Prompt versus Baseline (32 Tasks, Paired)}{tab:agent}
+
+\begin{tablefont}
+\begin{longtable}{|p{1.86in}|p{0.92in}|p{0.67in}|p{1.02in}|p{0.67in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Metric} & \centering\arraybackslash\textbf{Haiku 5.5 change} & \centering\arraybackslash\textbf{p-value} & \centering\arraybackslash\textbf{Sonnet 5.5 change} & \centering\arraybackslash\textbf{p-value} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Metric} & \centering\arraybackslash\textbf{Haiku 5.5 change} & \centering\arraybackslash\textbf{p-value} & \centering\arraybackslash\textbf{Sonnet 5.5 change} & \centering\arraybackslash\textbf{p-value} \\ \hline
+\endhead
+\raggedright\arraybackslash Turns & \centering\arraybackslash -25\% & \centering\arraybackslash 0.0003 & \centering\arraybackslash -27\% & \centering\arraybackslash < 0.0001 \\ \hline
+\raggedright\arraybackslash Read / Grep / Glob calls & \centering\arraybackslash -34\% & \centering\arraybackslash 0.0003 & \centering\arraybackslash -43\% & \centering\arraybackslash 0.0001 \\ \hline
+\raggedright\arraybackslash Input tokens (incl. cache) & \centering\arraybackslash -17\% & \centering\arraybackslash 0.0002 & \centering\arraybackslash -17\% & \centering\arraybackslash 0.0003 \\ \hline
+\raggedright\arraybackslash Wall time & \centering\arraybackslash -16\% & \centering\arraybackslash 0.0003 & \centering\arraybackslash -23\% & \centering\arraybackslash 0.004 \\ \hline
+\raggedright\arraybackslash Cost (USD) & \centering\arraybackslash -10\% & \centering\arraybackslash 0.09 & \centering\arraybackslash +5\% & \centering\arraybackslash 0.17 \\ \hline
+\raggedright\arraybackslash Correct function edited & \centering\arraybackslash 89\% to 85\% & \centering\arraybackslash 0.59 & \centering\arraybackslash 97\% to 88\% & \centering\arraybackslash 0.38 \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\figblock{images/fig_v2_agent.png}{4.4in}{Figure 6.6: Change in Agent Work with the Gated Plan (95\% Confidence Intervals)}{fig:agent}
+
+\textbf{Answer quality in chat mode.} In a six-question pilot with Gemini 2.5 Flash-Lite, compressed context found the right file every time with 15 times fewer prompt tokens (7,125 against 108,022) and a seventh of the latency (2.2 s against 15.2 s), but named the right function in 4 of 6 cases against 6 of 6 with full files. The free-tier quota ran out after six questions, so this remains a pilot.
+
+
+\textbf{Scalability.} Table 6.5 measures seven repositories, each in a fresh process with an empty cache. Django's first-index time is estimated from the per-symbol cost of the others because embedding 45,000 symbols on a CPU takes hours; its other numbers are measured. From 770 to 45,073 symbols the plan time grows only from 31 to 98 ms and memory from 1.2 to 1.5 GB, and an agent restart that loads the cache stays under 4 seconds. The first index is the expensive step, at about four minutes per thousand symbols.
+
+
+\tabcap{Table 6.5: Scalability on a Laptop CPU (UniXcoder)}{tab:scale}
+
+\begin{tablefont}
+\begin{longtable}{|p{0.82in}|p{0.58in}|p{0.73in}|p{0.63in}|p{0.96in}|p{0.49in}|p{0.68in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Repository} & \centering\arraybackslash\textbf{Symbols} & \centering\arraybackslash\textbf{First index} & \centering\arraybackslash\textbf{Cache load} & \centering\arraybackslash\textbf{Re-index after 1-file edit} & \centering\arraybackslash\textbf{Plan (ms)} & \centering\arraybackslash\textbf{Peak RAM (MB)} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Repository} & \centering\arraybackslash\textbf{Symbols} & \centering\arraybackslash\textbf{First index} & \centering\arraybackslash\textbf{Cache load} & \centering\arraybackslash\textbf{Re-index after 1-file edit} & \centering\arraybackslash\textbf{Plan (ms)} & \centering\arraybackslash\textbf{Peak RAM (MB)} \\ \hline
+\endhead
+\centering\arraybackslash requests & \centering\arraybackslash 770 & \centering\arraybackslash 188 s & \centering\arraybackslash 0.34 s & \centering\arraybackslash 1.0 s & \centering\arraybackslash 31 & \centering\arraybackslash 1,184 \\ \hline
+\centering\arraybackslash httpx & \centering\arraybackslash 1,243 & \centering\arraybackslash 295 s & \centering\arraybackslash 0.17 s & \centering\arraybackslash 0.7 s & \centering\arraybackslash 33 & \centering\arraybackslash 1,220 \\ \hline
+\centering\arraybackslash flask & \centering\arraybackslash 1,602 & \centering\arraybackslash 364 s & \centering\arraybackslash 0.12 s & \centering\arraybackslash 1.0 s & \centering\arraybackslash 30 & \centering\arraybackslash 1,184 \\ \hline
+\centering\arraybackslash click & \centering\arraybackslash 1,803 & \centering\arraybackslash 471 s & \centering\arraybackslash 0.12 s & \centering\arraybackslash 1.1 s & \centering\arraybackslash 39 & \centering\arraybackslash 1,199 \\ \hline
+\centering\arraybackslash starlette & \centering\arraybackslash 2,030 & \centering\arraybackslash 493 s & \centering\arraybackslash 0.38 s & \centering\arraybackslash 1.3 s & \centering\arraybackslash 35 & \centering\arraybackslash 1,219 \\ \hline
+\centering\arraybackslash werkzeug & \centering\arraybackslash 2,587 & \centering\arraybackslash 748 s & \centering\arraybackslash 0.22 s & \centering\arraybackslash 2.1 s & \centering\arraybackslash 39 & \centering\arraybackslash 1,194 \\ \hline
+\centering\arraybackslash django & \centering\arraybackslash 45,073 & \centering\arraybackslash about 3.2 h* & \centering\arraybackslash 3.8 s & \centering\arraybackslash 27.9 s & \centering\arraybackslash 98 & \centering\arraybackslash 1,471 \\ \hline
+\end{longtable}
+\end{tablefont}
+
+*Estimated; parsing and indexing without the embedding step took 28 s. The import-resolver fix cut django's re-index from 43.7 s to 27.9 s.
+
+
+\hsec{6.4 Comparison with Existing Work}{toc:50}
+
+Table 6.6 places the system next to the approaches reviewed in Chapter 2. Features of the other approaches are taken from their published descriptions; we did not re-measure them. LongCodeZip [25] is the closest compressor, but it scores chunks with a language model on every query, while ours needs only retrieval ranks and a tokenizer. Aider's repository map [10] fits a budget but lists no callers. RepoGraph [11] and Agentless [13] work inside agent pipelines that call an LLM at each stage. None of them tells the agent how far to trust the context, which the agent study showed to matter.
+
+
+\tabcap{Table 6.6: Comparison with Existing Approaches}{tab:cmp}
+
+\begin{tablefont}
+\begin{longtable}{|p{1.78in}|p{0.59in}|p{0.64in}|p{0.73in}|p{0.69in}|p{0.59in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Feature} & \centering\arraybackslash\textbf{Text RAG} & \centering\arraybackslash\textbf{Aider map} & \centering\arraybackslash\textbf{LongCodeZip} & \centering\arraybackslash\textbf{RepoGraph} & \centering\arraybackslash\textbf{This work} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{Feature} & \centering\arraybackslash\textbf{Text RAG} & \centering\arraybackslash\textbf{Aider map} & \centering\arraybackslash\textbf{LongCodeZip} & \centering\arraybackslash\textbf{RepoGraph} & \centering\arraybackslash\textbf{This work} \\ \hline
+\endhead
+\raggedright\arraybackslash Uses program structure & \centering\arraybackslash No & \centering\arraybackslash Yes & \centering\arraybackslash Partly & \centering\arraybackslash Yes & \centering\arraybackslash Yes \\ \hline
+\raggedright\arraybackslash Impact analysis (callers) & \centering\arraybackslash No & \centering\arraybackslash No & \centering\arraybackslash No & \centering\arraybackslash Yes & \centering\arraybackslash Yes \\ \hline
+\raggedright\arraybackslash Enforces a token budget & \centering\arraybackslash Yes & \centering\arraybackslash Yes & \centering\arraybackslash Yes & \centering\arraybackslash No & \centering\arraybackslash Yes \\ \hline
+\raggedright\arraybackslash Several detail levels per symbol & \centering\arraybackslash No & \centering\arraybackslash No & \centering\arraybackslash Yes & \centering\arraybackslash No & \centering\arraybackslash Yes \\ \hline
+\raggedright\arraybackslash Needs no LLM call to select & \centering\arraybackslash Yes & \centering\arraybackslash Yes & \centering\arraybackslash No & \centering\arraybackslash No & \centering\arraybackslash Yes \\ \hline
+\raggedright\arraybackslash Confidence-aware hand-off & \centering\arraybackslash No & \centering\arraybackslash No & \centering\arraybackslash No & \centering\arraybackslash No & \centering\arraybackslash Yes \\ \hline
+\raggedright\arraybackslash Held-out and agent evaluation & \centering\arraybackslash - & \centering\arraybackslash - & \centering\arraybackslash - & \centering\arraybackslash Yes & \centering\arraybackslash Yes \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\hsec{6.5 Discussion}{toc:51}
+
+Three results hold up on data that played no part in building the system: the adaptive compressor shows the model much more of the code it needs within the same budget, the gated plan cuts the work an agent does by a quarter to a third, and the confidence score separates good plans from bad ones (72\% of confident held-out plans were right against 17\% of the rest). The engineering fixes are confirmed by tests.
+
+
+Two results are negative and we report them as such. Ranking changes that improved the development repositories did not transfer, which is why the held-out split exists. Fewer tokens did not become lower cost, because prompt caching already makes repeated reading cheap. One failure is worth naming: on the held-out task "clean up on client disconnect" a confident plan led Haiku to the wrong file in all three runs while the baseline found the right one each time, so the gate reduces harm but does not remove it. Finally, our correctness measure counts valid alternative fixes as misses, and a test-based check would make the agent results firmer.
+
+
+\chapterhead{CHAPTER 7: CONCLUSION AND FUTURE SCOPE}{toc:52}
+
+\hsec{7.1 Conclusion}{toc:53}
+
+The project set six objectives and met each of them. Repositories are represented as dependency graphs built with tree-sitter for sixteen languages. Hybrid retrieval with graph corroboration finds three in four of the files a change touches. The prototype works through a web interface, a REST API, an MCP server and an automatic Claude Code hook. The adaptive compressor fits context into a budget and shows 15 percentage points more of the needed code than truncation on held-out repositories. The evaluation covers 180 commit-derived tasks, 60 of them held out, and 256 agent runs on two models, where the plan cut turns by about a quarter and reads by about a third. Profiling-driven fixes made the framework safe under concurrency and usable at 45,000 symbols.
+
+
+The broader lesson is that a context tool for agents should be judged on code it was not tuned on and on what the agent actually does. Precise, clearly labelled context reduced agent work; more context, or context presented with false confidence, did not.
+
+
+\hsec{7.2 Limitations}{toc:54}
+
+Ranking is still the bottleneck: Function-Recall@10 is between 43\% and 49\%. The confidence threshold was calibrated on commit messages with UniXcoder, so vague prompts can still score as confident and another embedding model needs its own threshold. Agent correctness was judged by the edited function, not by running tests. Call edges are matched by name and dynamic behaviour is invisible to static analysis. The first index of a large repository is slow on a CPU, and all benchmarks cover Python only.
+
+
+\hsec{7.3 Future Scope}{toc:55}
+
+\begin{itemize}
+
+\item Train a small reranker on the labelled tasks and tune a fusion weight for the jina embedder.
+
+\item Add a per-file parse cache so large repositories re-index in a few seconds.
+
+\item Measure agent correctness by running each repository's test suite after the edit.
+
+\item Run the same benchmark on JavaScript, Java and Go repositories using the existing parsers.
+
+\item Calibrate the confidence gate per embedding model and per kind of prompt.
+
+\item Use a GPU or a smaller distilled embedder to cut first-index time on large codebases.
+
+\end{itemize}
+
+\chapterhead{REFERENCES}{toc:56}
+
+\begin{refs}
+
+\item[{[1]}] M. Chen, J. Tworek, H. Jun, Q. Yuan, H. P. de Oliveira Pinto, J. Kaplan, et al., "Evaluating large language models trained on code," arXiv preprint arXiv:2107.03374, 2021.
+
+\item[{[2]}] B. Rozière, J. Gehring, F. Gloeckle, S. Sootla, I. Gat, X. E. Tan, et al., "Code Llama: Open foundation models for code," arXiv preprint arXiv:2308.12950, 2023.
+
+\item[{[3]}] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, "Attention is all you need," in Proc. NeurIPS, 2017, pp. 5998-6008.
+
+\item[{[4]}] N. F. Liu, K. Lin, J. Hewitt, A. Paranjape, M. Bevilacqua, F. Petroni, and P. Liang, "Lost in the middle: How language models use long contexts," Trans. Assoc. Comput. Linguist., vol. 12, pp. 157-173, 2024.
+
+\item[{[5]}] P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal, et al., "Retrieval-augmented generation for knowledge-intensive NLP tasks," in Proc. NeurIPS, 2020, pp. 9459-9474.
+
+\item[{[6]}] V. Karpukhin, B. Oğuz, S. Min, P. Lewis, L. Wu, S. Edunov, D. Chen, and W. Yih, "Dense passage retrieval for open-domain question answering," in Proc. EMNLP, 2020, pp. 6769-6781.
+
+\item[{[7]}] M. R. Parvez, W. Ahmad, S. Chakraborty, B. Ray, and K. Chang, "Retrieval augmented code generation and summarization," in Findings of EMNLP, 2021, pp. 2719-2734.
+
+\item[{[8]}] F. Zhang, B. Chen, Y. Zhang, J. Liu, D. Zan, Y. Mao, J. Lou, and W. Chen, "RepoCoder: Repository-level code completion through iterative retrieval and generation," in Proc. EMNLP, 2023, pp. 2471-2484.
+
+\item[{[9]}] D. Shrivastava, H. Larochelle, and D. Tarlow, "Repository-level prompt generation for large language models of code," in Proc. ICML, 2023, pp. 31693-31715.
+
+\item[{[10]}] P. Gauthier, "Repository map," Aider documentation. [Online]. Available: \url{https://aider.chat/docs/repomap.html} (accessed Nov. 20, 2026).
+
+\item[{[11]}] S. Ouyang, W. Yu, K. Ma, Z. Xiao, Z. Zhang, M. Jia, J. Han, H. Zhang, and D. Yu, "RepoGraph: Enhancing AI software engineering with repository-level code graph," in Proc. ICLR, 2025.
+
+\item[{[12]}] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan, "SWE-bench: Can language models resolve real-world GitHub issues?" in Proc. ICLR, 2024.
+
+\item[{[13]}] C. S. Xia, Y. Deng, S. Dunn, and L. Zhang, "Agentless: Demystifying LLM-based software engineering agents," arXiv preprint arXiv:2407.01489, 2024.
+
+\item[{[14]}] Z. Z. Wang, A. Asai, X. V. Yu, F. F. Xu, Y. Xie, G. Neubig, and D. Fried, "CodeRAG-Bench: Can retrieval augment code generation?" arXiv preprint arXiv:2406.14497, 2024.
+
+\item[{[15]}] T. Liu, C. Xu, and J. McAuley, "RepoBench: Benchmarking repository-level code auto-completion systems," in Proc. ICLR, 2024.
+
+\item[{[16]}] Y. Ding, Z. Wang, W. U. Ahmad, H. Ding, M. Tan, N. Jain, et al., "CrossCodeEval: A diverse and multilingual benchmark for cross-file code completion," in Proc. NeurIPS Datasets and Benchmarks Track, 2023.
+
+\item[{[17]}] J. Yang, C. E. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan, and O. Press, "SWE-agent: Agent-computer interfaces enable automated software engineering," in Proc. NeurIPS, 2024.
+
+\item[{[18]}] Y. Zhang, H. Ruan, Z. Fan, and A. Roychoudhury, "AutoCodeRover: Autonomous program improvement," in Proc. ACM SIGSOFT ISSTA, 2024, pp. 1592-1604.
+
+\item[{[19]}] Z. Feng, D. Guo, D. Tang, N. Duan, X. Feng, M. Gong, et al., "CodeBERT: A pre-trained model for programming and natural languages," in Findings of EMNLP, 2020, pp. 1536-1547.
+
+\item[{[20]}] D. Guo, S. Lu, N. Duan, Y. Wang, M. Zhou, and J. Yin, "UniXcoder: Unified cross-modal pre-training for code representation," in Proc. ACL, 2022, pp. 7212-7225.
+
+\item[{[21]}] D. Kryvosheieva, S. Sturua, M. Günther, and H. Xiao, "Efficient code embeddings from code generation models," in NeurIPS Workshop on Deep Learning for Code, 2025, arXiv:2508.21290.
+
+\item[{[22]}] S. Robertson and H. Zaragoza, "The probabilistic relevance framework: BM25 and beyond," Found. Trends Inf. Retr., vol. 3, no. 4, pp. 333-389, 2009.
+
+\item[{[23]}] S. Gandhi, L. Gao, and J. Callan, "Repository-level code search with neural retrieval methods," arXiv preprint arXiv:2502.07067, 2025.
+
+\item[{[24]}] H. Husain, H.-H. Wu, T. Gazit, M. Allamanis, and M. Brockschmidt, "CodeSearchNet challenge: Evaluating the state of semantic code search," arXiv preprint arXiv:1909.09436, 2019.
+
+\item[{[25]}] Y. Shi, Y. Qian, H. Zhang, B. Shen, and X. Gu, "LongCodeZip: Compress long context for code language models," in Proc. IEEE/ACM ASE, 2025, arXiv:2510.00446.
+
+\item[{[26]}] H. Jiang, Q. Wu, C.-Y. Lin, Y. Yang, and L. Qiu, "LLMLingua: Compressing prompts for accelerated inference of large language models," in Proc. EMNLP, 2023, pp. 13358-13376.
+
+\item[{[27]}] T. Gloaguen, N. Mündler-Sasahara, M. N. Müller, V. Raychev, and M. Vechev, "Evaluating AGENTS.md: Are repository-level context files helpful for coding agents?" arXiv preprint arXiv:2602.11988, 2026.
+
+\item[{[28]}] J. L. Lulla, S. Mohsenimofidi, M. Galster, J. M. Zhang, S. Baltes, and C. Treude, "On the impact of AGENTS.md files on the efficiency of AI coding agents," arXiv preprint arXiv:2601.20404, 2026.
+
+\item[{[29]}] Anthropic, "Effective context engineering for AI agents," Anthropic Engineering. [Online]. Available: \url{https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents} (accessed Nov. 20, 2026).
+
+\item[{[30]}] J. Johnson, M. Douze, and H. Jégou, "Billion-scale similarity search with GPUs," IEEE Trans. Big Data, vol. 7, no. 3, pp. 535-547, 2021.
+
+\item[{[31]}] M. Brunsfeld et al., "Tree-sitter: An incremental parsing system for programming tools," GitHub repository. [Online]. Available: \url{https://github.com/tree-sitter/tree-sitter} (accessed Nov. 20, 2026).
+
+\item[{[32]}] A. A. Hagberg, D. A. Schult, and P. J. Swart, "Exploring network structure, dynamics, and function using NetworkX," in Proc. SciPy, 2008, pp. 11-15.
+
+\item[{[33]}] S. Ramírez, "FastAPI: Modern, fast web framework for building APIs with Python," Official documentation. [Online]. Available: \url{https://fastapi.tiangolo.com} (accessed Nov. 20, 2026).
+
+\item[{[34]}] Anthropic, "Model Context Protocol specification," Technical documentation. [Online]. Available: \url{https://modelcontextprotocol.io} (accessed Nov. 20, 2026).
+
+\item[{[35]}] OpenAI, "tiktoken: A fast BPE tokeniser for use with OpenAI's models," GitHub repository. [Online]. Available: \url{https://github.com/openai/tiktoken} (accessed Nov. 20, 2026).
+
+\item[{[36]}] Anthropic, "Claude models overview," Technical documentation. [Online]. Available: \url{https://docs.anthropic.com} (accessed Nov. 20, 2026).
+
+\end{refs}
+
+\chapterhead{RESEARCH PAPER DETAILS}{toc:57}
+
+\hsec{Paper Information}{rp:info}
+
+\begin{tablefont}
+\begin{longtable}{|p{2.48in}|p{3.04in}|}
+\hline
+\raggedright\arraybackslash \textbf{Paper Title} & \raggedright\arraybackslash Enhancing Coding Agent Performance and Cost Efficiency Using Dependency Awareness \\ \hline
+\raggedright\arraybackslash \textbf{Authors} & \raggedright\arraybackslash Aayush Verma, Amit Kumar Yadav, Andliv Shukla, Arihant Singh, Deepak Aneja \\ \hline
+\raggedright\arraybackslash \textbf{Conference / Journal Name Paper Submitted} & \raggedright\arraybackslash [Conference Name] \\ \hline
+\raggedright\arraybackslash \textbf{Conference} & \raggedright\arraybackslash [Conference details: venue and dates] \\ \hline
+\raggedright\arraybackslash \textbf{Scopus Indexed (Yes)} & \raggedright\arraybackslash [Yes / No] \\ \hline
+\raggedright\arraybackslash \textbf{Date of Submission} & \raggedright\arraybackslash [DD/MM/YYYY] \\ \hline
+\raggedright\arraybackslash \textbf{Paper ID} & \raggedright\arraybackslash [Paper ID] \\ \hline
+\raggedright\arraybackslash \textbf{Acceptance Status} & \raggedright\arraybackslash Accepted (acceptance e-mail received) \\ \hline
+\raggedright\arraybackslash \textbf{Registration Status (Completed / Pending)} & \raggedright\arraybackslash Pending \\ \hline
+\raggedright\arraybackslash \textbf{Registration ID / Receipt No.} & \raggedright\arraybackslash Not yet issued (registration pending) \\ \hline
+\raggedright\arraybackslash \textbf{Acceptance Status (Accepted / Under Review / Communicated)} & \raggedright\arraybackslash Accepted \\ \hline
+\raggedright\arraybackslash \textbf{Presentation Date} & \raggedright\arraybackslash [DD/MM/YYYY] \\ \hline
+\raggedright\arraybackslash \textbf{Publication Date} & \raggedright\arraybackslash [DD/MM/YYYY] \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\hsec{A: Research Paper 1}{rp:A}
+
+[Attach a copy]
+
+\hsec{B: Plagiarism Report of Research Paper 1 (Similarity and AI)}{rp:B}
+
+[Attach a copy]
+
+\hsec{C: Communication mail of submission/acceptance.}{rp:C}
+
+[Attach proof]
+
+\hsec{D: Research Paper 1 submitted in Scopus Indexed Conference.}{rp:D}
+
+[Attach proof]
+
+\hsec{E: Research Paper 1 Presentation certificate proof.}{rp:E}
+
+[Attach proof]
+
+\chapterhead{APPENDIX}{toc:58}
+
+\hsec{Appendix A: Gantt Chart}{toc:59}
+
+\begin{tablefont}
+\begin{longtable}{|p{1.6in}|p{0.55in}|p{0.55in}|p{0.55in}|p{0.55in}|p{0.55in}|p{0.55in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{Activity} & \centering\arraybackslash\textbf{Week 1-2} & \centering\arraybackslash\textbf{Week 3-4} & \centering\arraybackslash\textbf{Week 5-6} & \centering\arraybackslash\textbf{Week 7-8} & \centering\arraybackslash\textbf{Week 9-10} & \centering\arraybackslash\textbf{Week 11-12} \\ \hline
+Requirement gathering & \cellcolor[gray]{0.5} &  &  &  &  &  \\ \hline
+Literature review & \cellcolor[gray]{0.5} & \cellcolor[gray]{0.5} &  &  &  &  \\ \hline
+Design &  & \cellcolor[gray]{0.5} & \cellcolor[gray]{0.5} &  &  &  \\ \hline
+Implementation &  &  & \cellcolor[gray]{0.5} & \cellcolor[gray]{0.5} & \cellcolor[gray]{0.5} &  \\ \hline
+Testing &  &  &  & \cellcolor[gray]{0.5} & \cellcolor[gray]{0.5} & \cellcolor[gray]{0.5} \\ \hline
+Report \& paper writing &  &  &  &  & \cellcolor[gray]{0.5} & \cellcolor[gray]{0.5} \\ \hline
+\end{longtable}
+\end{tablefont}
+
+{\fontsize{10}{12}\selectfont\itshape (Shaded cells mark the weeks in which each activity was carried out.)}
+
+
+\hsec{Appendix B: Source Code}{toc:60}
+
+The complete source code, the mined task sets, every per-task result and the scripts that regenerate the tables in Chapter 6 are in the project repository: \url{https://github.com/arihantsingh04/Token_Efficient_Context_Management}. Table B.1 lists the main files.
+
+
+\tabcap{Table B.1: Main Source Files}{tab:files}
+
+\begin{tablefont}
+\begin{longtable}{|p{2.46in}|p{0.42in}|p{2.51in}|}
+\hline
+\rowcolor{hdr}\centering\arraybackslash\textbf{File} & \centering\arraybackslash\textbf{Lines} & \centering\arraybackslash\textbf{Responsibility} \\ \hline
+\endfirsthead
+\hline \rowcolor{hdr}\centering\arraybackslash\textbf{File} & \centering\arraybackslash\textbf{Lines} & \centering\arraybackslash\textbf{Responsibility} \\ \hline
+\endhead
+\raggedright\arraybackslash backend/engine.py & \centering\arraybackslash 619 & \raggedright\arraybackslash Indexing, retrieval, change plan, confidence gate \\ \hline
+\raggedright\arraybackslash backend/graph.py & \centering\arraybackslash 313 & \raggedright\arraybackslash Dependency graph and import resolution \\ \hline
+\raggedright\arraybackslash backend/languages.py, parser.py & \centering\arraybackslash 624 & \raggedright\arraybackslash Tree-sitter rules for 16 languages \\ \hline
+\raggedright\arraybackslash backend/compression.py & \centering\arraybackslash 133 & \raggedright\arraybackslash Adaptive knapsack packer and skeletons \\ \hline
+\raggedright\arraybackslash backend/lexical.py, embeddings.py & \centering\arraybackslash 205 & \raggedright\arraybackslash BM25 inverted index; embedding models and FAISS \\ \hline
+\raggedright\arraybackslash backend/main.py, mcp\_server.py & \centering\arraybackslash 437 & \raggedright\arraybackslash REST API and MCP tool server \\ \hline
+\raggedright\arraybackslash integrations/claude-code/hooks/plan\_hook.py & \centering\arraybackslash 89 & \raggedright\arraybackslash Automatic plan injection for Claude Code \\ \hline
+\raggedright\arraybackslash frontend/src/App.js & \centering\arraybackslash 227 & \raggedright\arraybackslash React web interface \\ \hline
+\raggedright\arraybackslash backend/benchmark/ (15 scripts) & \centering\arraybackslash - & \raggedright\arraybackslash Task mining, retrieval, compression, agent and scale studies \\ \hline
+\end{longtable}
+\end{tablefont}
+
+\hsec{Appendix C: User Manual}{toc:61}
+
+\begin{itemize}
+
+\item Install the backend once: create a Python virtual environment in \texttt{\small backend} and install \texttt{\small requirements.txt}. The first run downloads the embedding model (about 500 MB).
+
+\item Start the backend with \texttt{\small python main.py}; it listens on \url{http://127.0.0.1:8000}.
+
+\item Start the interface with \texttt{\small npm start} in \texttt{\small frontend} and open it in a browser.
+
+\item Type the absolute path of a repository and click Build Index (Figure C.1). The first index takes a few minutes on a CPU; later loads take under a second (Figure C.2).
+
+\item Choose Plan a change, describe the task and press Plan. Copy the agent brief into any coding agent, or let the Claude Code hook inject it automatically.
+
+\item Choose Ask a question to get an answer grounded in compressed context, or click Build graph to export the interactive dependency map.
+
+\end{itemize}
+
+\figblock{images/ui_start.png}{5.2in}{Figure C.1: Start Screen with a Repository Path Entered}{fig:manual1}
+
+\figblock{images/ui_indexed.png}{5.2in}{Figure C.2: Repository Indexed and Ready for Planning}{fig:manual2}
+
+\hsec{Appendix D: Plagiarism of Project Report}{toc:62}
+
+[Attach the plagiarism report of this project report here.]
+
+
+\end{document}

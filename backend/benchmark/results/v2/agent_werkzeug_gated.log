@@ -1,0 +1,91 @@
+
+=== werkzeug[3] baseline: deprecate `Response.freeze`
+   cost $0.01  turns 19  wall 28.5s  in=18 cache_read=297627 cache_new=16405 out=4360
+   tools {'Grep': 5, 'Read': 8, 'Edit': 5}
+   edited ['CHANGES.rst', 'src/werkzeug/wrappers/response.py', 'tests/test_wrappers.py'] file_hit=1 func_hit=1
+
+=== werkzeug[3] gated: deprecate `Response.freeze`
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 19082.45it/s]
+   cost $0.00  turns 6  wall 14.5s  in=8 cache_read=125697 cache_new=10937 out=2013
+   tools {'Read': 3, 'Grep': 1, 'Edit': 1}
+   edited ['src/werkzeug/wrappers/response.py'] file_hit=1 func_hit=1
+
+=== werkzeug[4] baseline: deprecate `wrap_file`
+   cost $0.01  turns 16  wall 31.9s  in=12 cache_read=187009 cache_new=14708 out=6053
+   tools {'Grep': 2, 'Read': 7, 'Edit': 6}
+   edited ['CHANGES.rst', 'src/werkzeug/utils.py', 'src/werkzeug/wsgi.py'] file_hit=1 func_hit=1
+
+=== werkzeug[4] gated: deprecate `wrap_file`
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 9003.57it/s]
+   cost $0.01  turns 10  wall 25.1s  in=10 cache_read=169019 cache_new=16330 out=3927
+   tools {'Read': 4, 'Grep': 2, 'Edit': 3}
+   edited ['src/werkzeug/utils.py', 'src/werkzeug/wsgi.py'] file_hit=1 func_hit=1
+
+=== werkzeug[6] baseline: clean up on client disconnect
+   cost $0.01  turns 7  wall 23.6s  in=12 cache_read=189472 cache_new=13264 out=3330
+   tools {'Grep': 2, 'Read': 3, 'Edit': 1}
+   edited ['src/werkzeug/serving.py'] file_hit=1 func_hit=1
+
+=== werkzeug[6] gated: clean up on client disconnect
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 10747.70it/s]
+   cost $0.01  turns 4  wall 18.9s  in=6 cache_read=96162 cache_new=14983 out=3074
+   tools {'Read': 2, 'Edit': 1}
+   edited ['src/werkzeug/wsgi.py'] file_hit=0 func_hit=0
+
+=== werkzeug[10] baseline: use `calculate_content_length`
+   cost $0.00  turns 7  wall 17.1s  in=12 cache_read=181546 cache_new=8937 out=1789
+   tools {'Grep': 3, 'Read': 2, 'Edit': 1}
+   edited ['src/werkzeug/wrappers/response.py'] file_hit=1 func_hit=1
+
+=== werkzeug[10] gated: use `calculate_content_length`
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 6489.05it/s]
+   cost $0.01  turns 5  wall 18.9s  in=10 cache_read=177141 cache_new=16102 out=1789
+   tools {'Grep': 2, 'Read': 1, 'Edit': 1}
+   edited ['src/werkzeug/wrappers/response.py'] file_hit=1 func_hit=1
+
+=== werkzeug[17] baseline: increase wrap_file buffer_size
+   cost $0.00  turns 4  wall 10.2s  in=8 cache_read=115506 cache_new=6744 out=916
+   tools {'Grep': 1, 'Read': 1, 'Edit': 1}
+   edited ['src/werkzeug/wsgi.py'] file_hit=1 func_hit=1
+
+=== werkzeug[17] gated: increase wrap_file buffer_size
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 7298.72it/s]
+   cost $0.00  turns 4  wall 11.0s  in=6 cache_read=94594 cache_new=11638 out=978
+   tools {'Read': 1, 'Edit': 2}
+   edited ['src/werkzeug/wsgi.py'] file_hit=1 func_hit=1
+
+=== werkzeug[20] baseline: deprecate `FormDataParser`
+   cost $0.01  turns 14  wall 32.7s  in=10 cache_read=167124 cache_new=22735 out=6129
+   tools {'Grep': 2, 'Read': 4, 'Edit': 7}
+   edited ['CHANGES.rst', 'src/werkzeug/formparser.py', 'src/werkzeug/wrappers/request.py'] file_hit=1 func_hit=1
+
+=== werkzeug[20] gated: deprecate `FormDataParser`
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 6853.49it/s]
+   cost $0.01  turns 5  wall 18.4s  in=6 cache_read=96298 cache_new=14585 out=2713
+   tools {'Read': 1, 'Grep': 1, 'Edit': 2}
+   edited ['src/werkzeug/wrappers/request.py'] file_hit=1 func_hit=1
+
+=== werkzeug[26] baseline: put sign in correct place for small negative float
+   cost $0.01  turns 6  wall 19.4s  in=12 cache_read=204425 cache_new=15058 out=1841
+   tools {'Grep': 1, 'Read': 3, 'Edit': 1}
+   edited ['src/werkzeug/routing/converters.py'] file_hit=1 func_hit=1
+
+=== werkzeug[26] gated: put sign in correct place for small negative float
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 6087.04it/s]
+   cost $0.00  turns 3  wall 13.6s  in=6 cache_read=92300 cache_new=10653 out=1748
+   tools {'Read': 1, 'Edit': 1}
+   edited ['src/werkzeug/routing/converters.py'] file_hit=1 func_hit=1
+
+=== werkzeug[27] baseline: disallow special name with ads
+   cost $0.00  turns 6  wall 14.7s  in=8 cache_read=118392 cache_new=9632 out=1782
+   tools {'Grep': 1, 'Read': 2, 'Edit': 2}
+   edited ['src/werkzeug/security.py'] file_hit=1 func_hit=1
+
+=== werkzeug[27] gated: disallow special name with ads
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 5192.94it/s]
+   cost $0.00  turns 5  wall 13.7s  in=6 cache_read=87381 cache_new=8390 out=1569
+   tools {'Read': 1, 'Grep': 1, 'Edit': 2}
+   edited ['src/werkzeug/security.py'] file_hit=1 func_hit=1
+
+Total spent: $0.09

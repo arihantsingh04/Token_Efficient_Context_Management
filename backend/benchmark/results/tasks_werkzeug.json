@@ -1,0 +1,489 @@
+[
+ {
+  "repo": "werkzeug",
+  "sha": "4f03444db604edec0e818182fe6988b72d943a8e",
+  "parent": "89e6975ad98654dc5e5f3c8f53a50739dd6dfd03",
+  "task": "improve `MIMEAccept` performance",
+  "files": [
+   "src/werkzeug/datastructures/accept.py"
+  ],
+  "functions": [
+   "src/werkzeug/datastructures/accept.py::MIMEAccept._specificity",
+   "src/werkzeug/datastructures/accept.py::_normalize_mime"
+  ],
+  "changed_lines": 15
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "89e6975ad98654dc5e5f3c8f53a50739dd6dfd03",
+  "parent": "ec95ee993a7975460c2e6468ebeccdd7c67386ba",
+  "task": "improve `parse_cookie` performance",
+  "files": [
+   "src/werkzeug/http.py"
+  ],
+  "functions": [],
+  "changed_lines": 12
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "6c4c680f5392342a68065114987f39160388064c",
+  "parent": "009eb5242652216fcdbe3e20eca08c7c0ce6c5da",
+  "task": "don't prefix default_exceptions\nstill private, but flask uses it",
+  "files": [
+   "src/werkzeug/exceptions.py",
+   "tests/test_exceptions.py"
+  ],
+  "functions": [
+   "src/werkzeug/exceptions.py::Aborter.__init__",
+   "src/werkzeug/exceptions.py::_find_exceptions"
+  ],
+  "changed_lines": 10
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "21b45dbd33501e9dc576292f7ff1afe3e1559a97",
+  "parent": "665e760ca6325a348ce03e5cf780b17e4be01848",
+  "task": "deprecate `Response.freeze`",
+  "files": [
+   "src/werkzeug/wrappers/response.py",
+   "tests/test_wrappers.py"
+  ],
+  "functions": [
+   "src/werkzeug/wrappers/response.py::Response.freeze",
+   "tests/test_wrappers.py::test_etag_response_freezing",
+   "tests/test_wrappers.py::test_response_freeze.generate"
+  ],
+  "changed_lines": 46
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "e49785c25326ae73269c4363331b9a788f702be2",
+  "parent": "ac7d7dd8a4dc0755ada16f7105afd14f736da831",
+  "task": "deprecate `wrap_file`",
+  "files": [
+   "src/werkzeug/utils.py",
+   "src/werkzeug/wrappers/request.py",
+   "src/werkzeug/wsgi.py"
+  ],
+  "functions": [
+   "src/werkzeug/utils.py::send_file",
+   "src/werkzeug/wrappers/request.py::Request.on_json_loading_failed",
+   "src/werkzeug/wsgi.py::__getattr__",
+   "src/werkzeug/wsgi.py::wrap_file"
+  ],
+  "changed_lines": 48
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "92229dc4167511fd75055002acc49bd7e297ce81",
+  "parent": "e734a078b1bd1b6ef298d837c04e231daff594db",
+  "task": "fix type_checking deprecation guard",
+  "files": [
+   "src/werkzeug/sansio/utils.py"
+  ],
+  "functions": [],
+  "changed_lines": 2
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "b71ddc615fb5ac2248cb4e7df20d6eedd8f77b2b",
+  "parent": "456407ae4201661b14f726e1409db185418b6df7",
+  "task": "clean up on client disconnect",
+  "files": [
+   "src/werkzeug/_internal.py",
+   "src/werkzeug/serving.py"
+  ],
+  "functions": [
+   "src/werkzeug/serving.py::WSGIRequestHandler.run_wsgi.execute"
+  ],
+  "changed_lines": 62
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "e43d440cb9ff6e7f24246047add8d7a36e5523f8",
+  "parent": "b945e28aa80035c3c2651156f539d2e0af0fa344",
+  "task": "deprecate `automatically_set_content_length`",
+  "files": [
+   "src/werkzeug/wrappers/response.py",
+   "tests/test_wrappers.py"
+  ],
+  "functions": [
+   "src/werkzeug/wrappers/response.py::Response.get_wsgi_headers",
+   "src/werkzeug/wrappers/response.py::Response.set_data",
+   "tests/test_wrappers.py::test_disabled_auto_content_length"
+  ],
+  "changed_lines": 46
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "b945e28aa80035c3c2651156f539d2e0af0fa344",
+  "parent": "12564c24acffd633ab811759764fb19c5c8523c1",
+  "task": "update annotations",
+  "files": [
+   "src/werkzeug/wrappers/response.py"
+  ],
+  "functions": [
+   "src/werkzeug/wrappers/response.py::Response.__call__",
+   "src/werkzeug/wrappers/response.py::Response.__enter__",
+   "src/werkzeug/wrappers/response.py::Response.__init__",
+   "src/werkzeug/wrappers/response.py::Response.get_app_iter",
+   "src/werkzeug/wrappers/response.py::Response.get_wsgi_response",
+   "src/werkzeug/wrappers/response.py::Response.iter_encoded",
+   "src/werkzeug/wrappers/response.py::ResponseStream.writelines",
+   "src/werkzeug/wrappers/response.py::_iter_encoded"
+  ],
+  "changed_lines": 18
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "12564c24acffd633ab811759764fb19c5c8523c1",
+  "parent": "60f87e24068854357a10948cf809f70a7c365836",
+  "task": "rewrite docstrings",
+  "files": [
+   "src/werkzeug/wrappers/response.py"
+  ],
+  "functions": [
+   "src/werkzeug/wrappers/response.py::Response.__init__",
+   "src/werkzeug/wrappers/response.py::Response._ensure_sequence",
+   "src/werkzeug/wrappers/response.py::Response.freeze"
+  ],
+  "changed_lines": 83
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "60f87e24068854357a10948cf809f70a7c365836",
+  "parent": "818568f4e5e00ef85c48bf9078a81a2ee865bd9e",
+  "task": "use `calculate_content_length`",
+  "files": [
+   "src/werkzeug/wrappers/response.py"
+  ],
+  "functions": [
+   "src/werkzeug/wrappers/response.py::Response.__repr__",
+   "src/werkzeug/wrappers/response.py::Response.apply_conditions",
+   "src/werkzeug/wrappers/response.py::Response.calculate_content_length",
+   "src/werkzeug/wrappers/response.py::Response.freeze",
+   "src/werkzeug/wrappers/response.py::Response.get_wsgi_headers"
+  ],
+  "changed_lines": 36
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "818568f4e5e00ef85c48bf9078a81a2ee865bd9e",
+  "parent": "9527d1318cefc6ea1891c7c2dbf87220f6daf609",
+  "task": "close iterable immediately",
+  "files": [
+   "src/werkzeug/wrappers/response.py"
+  ],
+  "functions": [
+   "src/werkzeug/wrappers/response.py::Response.make_sequence"
+  ],
+  "changed_lines": 30
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "9527d1318cefc6ea1891c7c2dbf87220f6daf609",
+  "parent": "2e1d359cdc510d7103180c51fade31888e136d1c",
+  "task": "`is_sequence` checks `Sequence`",
+  "files": [
+   "src/werkzeug/wrappers/response.py"
+  ],
+  "functions": [
+   "src/werkzeug/wrappers/response.py::Response._ensure_sequence",
+   "src/werkzeug/wrappers/response.py::Response.is_sequence",
+   "src/werkzeug/wrappers/response.py::Response.is_streamed"
+  ],
+  "changed_lines": 31
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "2e1d359cdc510d7103180c51fade31888e136d1c",
+  "parent": "037a232edc9c8f99f4693455f58536291b08ab43",
+  "task": "deprecate `Response.stream`",
+  "files": [
+   "src/werkzeug/wrappers/response.py",
+   "tests/test_wrappers.py"
+  ],
+  "functions": [
+   "src/werkzeug/wrappers/response.py::Response.stream",
+   "src/werkzeug/wrappers/response.py::ResponseStream.write",
+   "tests/test_wrappers.py::test_base_response",
+   "tests/test_wrappers.py::test_new_response_iterator_behavior",
+   "tests/test_wrappers.py::test_response_stream",
+   "tests/test_wrappers.py::test_stream_content_length",
+   "tests/test_wrappers.py::test_stream_zip",
+   "tests/test_wrappers.py::test_write_length"
+  ],
+  "changed_lines": 62
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "037a232edc9c8f99f4693455f58536291b08ab43",
+  "parent": "24b07cc56164eefa4d04725b1f1a17fa554f9635",
+  "task": "rewrite `get/set_data` docstrings",
+  "files": [
+   "src/werkzeug/wrappers/response.py"
+  ],
+  "functions": [
+   "src/werkzeug/wrappers/response.py::Response.__init__",
+   "src/werkzeug/wrappers/response.py::Response.get_data#3",
+   "src/werkzeug/wrappers/response.py::Response.set_data"
+  ],
+  "changed_lines": 55
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "24b07cc56164eefa4d04725b1f1a17fa554f9635",
+  "parent": "15fc22b699ecacd04824092453c0cd2a8c4a3a67",
+  "task": "deprecate mixed str/bytes",
+  "files": [
+   "src/werkzeug/wrappers/response.py",
+   "tests/test_wrappers.py"
+  ],
+  "functions": [
+   "src/werkzeug/wrappers/response.py::Response.iter_encoded",
+   "src/werkzeug/wrappers/response.py::_iter_encoded",
+   "tests/test_wrappers.py::test_base_response",
+   "tests/test_wrappers.py::test_response_stream",
+   "tests/test_wrappers.py::test_stream_content_length"
+  ],
+  "changed_lines": 67
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "15fc22b699ecacd04824092453c0cd2a8c4a3a67",
+  "parent": "3e430f68900f2ffd89906137526a722eb4f6ebbb",
+  "task": "fix entity header refactor",
+  "files": [
+   "src/werkzeug/wrappers/response.py"
+  ],
+  "functions": [
+   "src/werkzeug/wrappers/response.py::Response.get_wsgi_headers"
+  ],
+  "changed_lines": 8
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "ff60e6990185b878c795a19b164f4b8a4345f913",
+  "parent": "ed82ed5e8c37f34b04a5910d58200c40b866605f",
+  "task": "increase wrap_file buffer_size",
+  "files": [
+   "src/werkzeug/wsgi.py"
+  ],
+  "functions": [
+   "src/werkzeug/wsgi.py::_FileWrapper.__init__",
+   "src/werkzeug/wsgi.py::_FileWrapper.__iter__",
+   "src/werkzeug/wsgi.py::_FileWrapper.__next__",
+   "src/werkzeug/wsgi.py::_FileWrapper.close",
+   "src/werkzeug/wsgi.py::_FileWrapper.seek",
+   "src/werkzeug/wsgi.py::_FileWrapper.seekable",
+   "src/werkzeug/wsgi.py::_FileWrapper.tell",
+   "src/werkzeug/wsgi.py::wrap_file"
+  ],
+  "changed_lines": 72
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "5b0e3209ad5d81b0015c277c0521d6d956d7f688",
+  "parent": "50f5cfb31b39f8c10c12dda5ef8176fd2c1aeaf7",
+  "task": "deprecate `remove_hop_by_hop_headers`\n- update always-remove list - check `Connection` header - `ProxyMiddleware` checks `Connection`",
+  "files": [
+   "src/werkzeug/http.py",
+   "src/werkzeug/middleware/http_proxy.py",
+   "tests/test_http.py"
+  ],
+  "functions": [
+   "src/werkzeug/http.py::__getattr__",
+   "src/werkzeug/http.py::is_hop_by_hop_header",
+   "src/werkzeug/http.py::remove_hop_by_hop_headers",
+   "src/werkzeug/middleware/http_proxy.py::ProxyMiddleware.proxy_to.application",
+   "tests/test_http.py::TestHTTPUtility.test_remove_hop_by_hop_headers"
+  ],
+  "changed_lines": 102
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "50f5cfb31b39f8c10c12dda5ef8176fd2c1aeaf7",
+  "parent": "40d4b497104db492273057c19425a6d47442bd29",
+  "task": "private `parse_age` and `dump_age`\n- rename to `_load_age` and `_dump_age` - make `retry_after` functions consistent - `header_property` doesn't apply `load_func` to default",
+  "files": [
+   "src/werkzeug/_header_property.py",
+   "src/werkzeug/http.py",
+   "src/werkzeug/sansio/response.py"
+  ],
+  "functions": [
+   "src/werkzeug/_header_property.py::header_property.__get__#3",
+   "src/werkzeug/http.py::_dump_retry_after",
+   "src/werkzeug/http.py::_load_retry_after",
+   "src/werkzeug/http.py::dump_age",
+   "src/werkzeug/http.py::parse_age",
+   "src/werkzeug/sansio/response.py::Response"
+  ],
+  "changed_lines": 69
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "afd45a357ecd8bb12cf7710c25916cbb0359a424",
+  "parent": "6b495d0d7e9f5fdce019ef30cc8bde77ac992306",
+  "task": "deprecate `FormDataParser`",
+  "files": [
+   "src/werkzeug/formparser.py",
+   "src/werkzeug/wrappers/request.py"
+  ],
+  "functions": [
+   "src/werkzeug/formparser.py::FormDataParser",
+   "src/werkzeug/formparser.py::__getattr__",
+   "src/werkzeug/formparser.py::_parse_form_data",
+   "src/werkzeug/wrappers/request.py::Request._private_make_form_data_parser",
+   "src/werkzeug/wrappers/request.py::Request.make_form_data_parser"
+  ],
+  "changed_lines": 25
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "6b495d0d7e9f5fdce019ef30cc8bde77ac992306",
+  "parent": "97d9f22ac3c78f4a197826b5ddbcb261ff540383",
+  "task": "deprecate `parse_form_data`",
+  "files": [
+   "src/werkzeug/formparser.py",
+   "tests/test_formparser.py",
+   "tests/test_test.py"
+  ],
+  "functions": [
+   "src/werkzeug/formparser.py::__getattr__",
+   "src/werkzeug/formparser.py::parse_form_data",
+   "tests/test_formparser.py::TestFormParser.test_parse_bad_content_type",
+   "tests/test_formparser.py::TestFormParser.test_parse_form_data_get_without_content",
+   "tests/test_formparser.py::TestFormParser.test_parse_form_data_put_without_content",
+   "tests/test_formparser.py::TestFormParser.test_parse_from_environ",
+   "tests/test_formparser.py::TestMultiPart.test_empty_multipart",
+   "tests/test_test.py::test_environ_builder_empty_file",
+   "tests/test_test.py::test_environ_builder_stream_switch",
+   "tests/test_test.py::test_environ_builder_unicode_file_mix"
+  ],
+  "changed_lines": 199
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "97d9f22ac3c78f4a197826b5ddbcb261ff540383",
+  "parent": "4980420c9bb7b4aab6f155a5cc5ef8a9e2ef094c",
+  "task": "deprecate `append_slash_redirect`",
+  "files": [
+   "src/werkzeug/utils.py",
+   "tests/test_utils.py"
+  ],
+  "functions": [
+   "src/werkzeug/utils.py::__getattr__",
+   "src/werkzeug/utils.py::append_slash_redirect",
+   "tests/test_utils.py::test_append_slash_redirect.app"
+  ],
+  "changed_lines": 17
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "4980420c9bb7b4aab6f155a5cc5ef8a9e2ef094c",
+  "parent": "ff1e99327c3553dc197856ec7e208647e6627c86",
+  "task": "deprecate `get_content_type`",
+  "files": [
+   "src/werkzeug/sansio/response.py",
+   "src/werkzeug/test.py",
+   "src/werkzeug/utils.py"
+  ],
+  "functions": [
+   "src/werkzeug/sansio/response.py::Response.__init__",
+   "src/werkzeug/sansio/response.py::Response.mimetype#2",
+   "src/werkzeug/test.py::EnvironBuilder.mimetype#2",
+   "src/werkzeug/utils.py::__getattr__",
+   "src/werkzeug/utils.py::get_content_type"
+  ],
+  "changed_lines": 58
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "06bf011ee0e9eb7919fb9e769112887bb6335f67",
+  "parent": "0743179b5d010eb851c66e40d69c52244ed99aea",
+  "task": "deemphasize `wrap_file`",
+  "files": [
+   "examples/upload.py",
+   "src/werkzeug/wsgi.py"
+  ],
+  "functions": [
+   "src/werkzeug/wsgi.py::wrap_file"
+  ],
+  "changed_lines": 4
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "dc1993492efbdf2fd61b04971e4b9db575d61a7c",
+  "parent": "f359a67ed75112cb8633d8edf589a1e58d035d37",
+  "task": "deprecate `get_path_info`",
+  "files": [
+   "src/werkzeug/wsgi.py",
+   "tests/test_wsgi.py"
+  ],
+  "functions": [
+   "src/werkzeug/wsgi.py::__getattr__",
+   "src/werkzeug/wsgi.py::get_path_info",
+   "tests/test_wsgi.py::test_path_info_and_script_name_fetching"
+  ],
+  "changed_lines": 25
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+  "parent": "f7e37f0bf510fa355fdac3e922cc2078916b021f",
+  "task": "put sign in correct place for small negative float",
+  "files": [
+   "src/werkzeug/routing/converters.py",
+   "tests/test_routing.py"
+  ],
+  "functions": [
+   "src/werkzeug/routing/converters.py::FloatConverter.to_url"
+  ],
+  "changed_lines": 9
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "b2a2c09730086ab2d375f0b069c821d4edf526b7",
+  "parent": "4efac9df7ebabe13f82ab0823d5ca0109db20bc3",
+  "task": "disallow special name with ads",
+  "files": [
+   "src/werkzeug/security.py"
+  ],
+  "functions": [
+   "src/werkzeug/security.py::safe_join"
+  ],
+  "changed_lines": 7
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "6b4134a972fd3a4a57928d50c5ff7e1a37bc9c75",
+  "parent": "655b5daa016564a5bd4748e347c0a123ba4e900c",
+  "task": "deprecated `is_resource_modified` and `is_byte_range_valid`",
+  "files": [
+   "src/werkzeug/http.py",
+   "src/werkzeug/sansio/http.py"
+  ],
+  "functions": [
+   "src/werkzeug/http.py::__getattr__",
+   "src/werkzeug/http.py::is_byte_range_valid",
+   "src/werkzeug/http.py::is_resource_modified",
+   "src/werkzeug/sansio/http.py::is_resource_modified"
+  ],
+  "changed_lines": 59
+ },
+ {
+  "repo": "werkzeug",
+  "sha": "655b5daa016564a5bd4748e347c0a123ba4e900c",
+  "parent": "d441b0c73b4baad5a07e9d1c564beaf54e2a2753",
+  "task": "`SharedDataMiddleware` uses `send_file`",
+  "files": [
+   "src/werkzeug/middleware/shared_data.py"
+  ],
+  "functions": [
+   "src/werkzeug/middleware/shared_data.py::SharedDataMiddleware.__call__",
+   "src/werkzeug/middleware/shared_data.py::SharedDataMiddleware.__init__",
+   "src/werkzeug/middleware/shared_data.py::SharedDataMiddleware.generate_etag"
+  ],
+  "changed_lines": 220
+ }
+]

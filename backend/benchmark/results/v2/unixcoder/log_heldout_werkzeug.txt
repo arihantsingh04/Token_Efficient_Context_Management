@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 10256.28it/s]
+[1/30] improve `MIMEAccept` performance                   idx  5.1s (emb 0) | full fr@5=1.00 | eta 3.3 min
+[2/30] improve `parse_cookie` performance                 idx  3.4s (emb 0) | full fr@5=1.00 | eta 2.8 min
+[3/30] don't prefix default_exceptions                    idx  3.1s (emb 0) | full fr@5=0.50 | eta 2.5 min
+[4/30] deprecate `Response.freeze`                        idx  3.7s (emb 0) | full fr@5=1.00 | eta 2.3 min
+[5/30] deprecate `wrap_file`                              idx  3.3s (emb 0) | full fr@5=0.33 | eta 2.2 min
+[6/30] fix type_checking deprecation guard                idx  3.1s (emb 0) | full fr@5=0.00 | eta 2.0 min
+[7/30] clean up on client disconnect                      idx  3.5s (emb 0) | full fr@5=0.00 | eta 1.9 min
+[8/30] deprecate `automatically_set_content_length`       idx  3.4s (emb 0) | full fr@5=1.00 | eta 1.8 min
+[9/30] update annotations                                 idx  2.9s (emb 0) | full fr@5=0.00 | eta 1.7 min
+[10/30] rewrite docstrings                                 idx  3.7s (emb 0) | full fr@5=0.00 | eta 1.7 min
+[11/30] use `calculate_content_length`                     idx  3.5s (emb 0) | full fr@5=1.00 | eta 1.6 min
+[12/30] close iterable immediately                         idx  3.2s (emb 0) | full fr@5=0.00 | eta 1.5 min
+[13/30] `is_sequence` checks `Sequence`                    idx  2.9s (emb 0) | full fr@5=1.00 | eta 1.4 min
+[14/30] deprecate `Response.stream`                        idx  3.4s (emb 0) | full fr@5=0.50 | eta 1.3 min
+[15/30] rewrite `get/set_data` docstrings                  idx  3.5s (emb 0) | full fr@5=1.00 | eta 1.2 min
+[16/30] deprecate mixed str/bytes                          idx  3.1s (emb 0) | full fr@5=0.50 | eta 1.2 min
+[17/30] fix entity header refactor                         idx  3.4s (emb 0) | full fr@5=0.00 | eta 1.1 min
+[18/30] increase wrap_file buffer_size                     idx  3.6s (emb 0) | full fr@5=1.00 | eta 1.0 min
+[19/30] deprecate `remove_hop_by_hop_headers`              idx  3.5s (emb 0) | full fr@5=1.00 | eta 0.9 min
+[20/30] private `parse_age` and `dump_age`                 idx  3.1s (emb 0) | full fr@5=0.67 | eta 0.8 min
+[21/30] deprecate `FormDataParser`                         idx  3.2s (emb 0) | full fr@5=0.50 | eta 0.7 min
+[22/30] deprecate `parse_form_data`                        idx  3.1s (emb 0) | full fr@5=0.67 | eta 0.7 min
+[23/30] deprecate `append_slash_redirect`                  idx  3.0s (emb 0) | full fr@5=1.00 | eta 0.6 min
+[24/30] deprecate `get_content_type`                       idx  3.3s (emb 0) | full fr@5=0.67 | eta 0.5 min
+[25/30] deemphasize `wrap_file`                            idx  2.9s (emb 0) | full fr@5=0.50 | eta 0.4 min
+[26/30] deprecate `get_path_info`                          idx  3.1s (emb 0) | full fr@5=0.50 | eta 0.3 min
+[27/30] put sign in correct place for small negative float idx  3.2s (emb 0) | full fr@5=0.50 | eta 0.2 min
+[28/30] disallow special name with ads                     idx  4.1s (emb 0) | full fr@5=1.00 | eta 0.2 min
+[29/30] deprecated `is_resource_modified` and `is_byte_ran idx  3.9s (emb 0) | full fr@5=0.50 | eta 0.1 min
+[30/30] `SharedDataMiddleware` uses `send_file`            idx  2.9s (emb 0) | full fr@5=1.00 | eta 0.0 min
+wrote results/v2/unixcoder/heldout_retrieval_werkzeug_rows.csv

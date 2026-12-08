@@ -35,3 +35,12 @@ Thumbs.db
 
 # per-user hook output
 .repo-context/last_plan.md
+
+# offline candidate dumps (regenerate with dump_candidates.py)
+backend/benchmark/results/v2/cands/
+
+# LaTeX / report build leftovers (regenerate with docs/report/build_*.py)
+docs/paper/build/
+docs/report/out_tex/
+docs/report/out/Project_Report_P16_draft.docx
+docs/report/out/cover_logo.png

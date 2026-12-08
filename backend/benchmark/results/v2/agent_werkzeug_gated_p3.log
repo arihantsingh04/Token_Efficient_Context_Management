@@ -1,0 +1,8 @@
+
+=== werkzeug[3] baseline: deprecate `Response.freeze`
+   cost $0.01  turns 11  wall 20.5s  in=10 cache_read=163453 cache_new=16619 out=2648
+   tools {'Grep': 4, 'Read': 3, 'Edit': 3}
+   edited ['CHANGES.rst', 'src/werkzeug/wrappers/response.py'] file_hit=1 func_hit=1
+
+=== werkzeug[3] gated: deprecate `Response.freeze`
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 12750.40it/s]

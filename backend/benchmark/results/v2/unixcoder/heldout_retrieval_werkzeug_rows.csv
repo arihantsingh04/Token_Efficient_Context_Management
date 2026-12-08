@@ -1,0 +1,181 @@
+repo,sha,task,variant,brief_tokens,embedded,file_recall@10,file_recall@5,full_files_tokens,func_recall@10,func_recall@5,graph_only_gold,hit@10,hit@5,index_s,latency_ms,mrr,n_gold_files,n_gold_funcs,plan_code_recall,plan_file_recall,plan_func_recall,repo_tokens,symbols
+werkzeug,4f03444db6,improve `MIMEAccept` performance,bm25,,0,1.0,1.0,,0.5,0.5,,1,1,5.1,20.0,0.2,1,2,,,,,2590
+werkzeug,4f03444db6,improve `MIMEAccept` performance,dense,,0,1.0,1.0,,1.0,0.5,,1,1,5.1,315.0,0.25,1,2,,,,,2590
+werkzeug,4f03444db6,improve `MIMEAccept` performance,hybrid,,0,1.0,1.0,,0.5,0.5,,1,1,5.1,140.7,0.5,1,2,,,,,2590
+werkzeug,4f03444db6,improve `MIMEAccept` performance,hybrid+graph,2489,0,1.0,1.0,51779,0.5,0.5,0,1,1,5.1,108.5,0.5,1,2,0.5,1.0,0.5,309525,2590
+werkzeug,4f03444db6,improve `MIMEAccept` performance,hybrid+graph-blend,,0,1.0,1.0,,0.5,0.5,,1,1,5.1,215.3,0.3333333333333333,1,2,,,,,2590
+werkzeug,4f03444db6,improve `MIMEAccept` performance,v1,,0,1.0,1.0,,0.5,0.5,,1,1,5.1,123.9,0.5,1,2,,,,,2590
+werkzeug,89e6975ad9,improve `parse_cookie` performance,bm25,,0,1.0,0.0,,,,,,,3.4,23.4,,1,0,,,,,2590
+werkzeug,89e6975ad9,improve `parse_cookie` performance,dense,,0,0.0,0.0,,,,,,,3.4,248.8,,1,0,,,,,2590
+werkzeug,89e6975ad9,improve `parse_cookie` performance,hybrid,,0,0.0,0.0,,,,,,,3.4,122.1,,1,0,,,,,2590
+werkzeug,89e6975ad9,improve `parse_cookie` performance,hybrid+graph,1942,0,1.0,0.0,153073,,,0,,,3.4,311.6,,1,0,,1.0,,309520,2590
+werkzeug,89e6975ad9,improve `parse_cookie` performance,hybrid+graph-blend,,0,1.0,0.0,,,,,,,3.4,91.5,,1,0,,,,,2590
+werkzeug,89e6975ad9,improve `parse_cookie` performance,v1,,0,1.0,1.0,,,,,,,3.4,155.9,,1,0,,,,,2590
+werkzeug,6c4c680f53,don't prefix default_exceptions,bm25,,0,0.5,0.0,,0.0,0.0,,0,0,3.1,24.1,0.0,2,2,,,,,2590
+werkzeug,6c4c680f53,don't prefix default_exceptions,dense,,0,0.5,0.0,,0.0,0.0,,0,0,3.1,164.6,0.0,2,2,,,,,2590
+werkzeug,6c4c680f53,don't prefix default_exceptions,hybrid,,0,1.0,1.0,,0.5,0.5,,1,1,3.1,134.0,0.2,2,2,,,,,2590
+werkzeug,6c4c680f53,don't prefix default_exceptions,hybrid+graph,845,0,1.0,0.5,40597,0.5,0.0,0,1,0,3.1,254.2,0.16666666666666666,2,2,0.0,0.0,0.0,309224,2590
+werkzeug,6c4c680f53,don't prefix default_exceptions,hybrid+graph-blend,,0,1.0,0.0,,0.5,0.0,,1,0,3.1,78.3,0.125,2,2,,,,,2590
+werkzeug,6c4c680f53,don't prefix default_exceptions,v1,,0,0.5,0.5,,0.5,0.5,,1,1,3.1,267.8,1.0,2,2,,,,,2590
+werkzeug,21b45dbd33,deprecate `Response.freeze`,bm25,,0,1.0,1.0,,1.0,1.0,,1,1,3.7,21.1,0.5,2,3,,,,,2589
+werkzeug,21b45dbd33,deprecate `Response.freeze`,dense,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,3.7,66.4,0.5,2,3,,,,,2589
+werkzeug,21b45dbd33,deprecate `Response.freeze`,hybrid,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,3.7,120.2,0.5,2,3,,,,,2589
+werkzeug,21b45dbd33,deprecate `Response.freeze`,hybrid+graph,1826,0,1.0,1.0,99931,1.0,1.0,1,1,1,3.7,71.9,0.5,2,3,0.6666666666666666,0.5,0.6666666666666666,308626,2589
+werkzeug,21b45dbd33,deprecate `Response.freeze`,hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,3.7,38.4,0.5,2,3,,,,,2589
+werkzeug,21b45dbd33,deprecate `Response.freeze`,v1,,0,1.0,1.0,,1.0,1.0,,1,1,3.7,66.3,0.5,2,3,,,,,2589
+werkzeug,e49785c253,deprecate `wrap_file`,bm25,,0,0.6666666666666666,0.3333333333333333,,0.75,0.25,,1,1,3.3,21.5,1.0,3,4,,,,,2586
+werkzeug,e49785c253,deprecate `wrap_file`,dense,,0,0.3333333333333333,0.3333333333333333,,0.0,0.0,,0,0,3.3,107.7,0.0,3,4,,,,,2586
+werkzeug,e49785c253,deprecate `wrap_file`,hybrid,,0,0.3333333333333333,0.3333333333333333,,0.25,0.25,,1,1,3.3,117.1,1.0,3,4,,,,,2586
+werkzeug,e49785c253,deprecate `wrap_file`,hybrid+graph,2539,0,0.3333333333333333,0.3333333333333333,75935,0.25,0.25,0,1,1,3.3,66.3,0.5,3,4,0.25,0.3333333333333333,0.5,309934,2586
+werkzeug,e49785c253,deprecate `wrap_file`,hybrid+graph-blend,,0,0.6666666666666666,0.3333333333333333,,0.5,0.25,,1,1,3.3,85.7,0.3333333333333333,3,4,,,,,2586
+werkzeug,e49785c253,deprecate `wrap_file`,v1,,0,0.6666666666666666,0.3333333333333333,,0.5,0.25,,1,1,3.3,92.5,0.2,3,4,,,,,2586
+werkzeug,92229dc416,fix type_checking deprecation guard,bm25,,0,0.0,0.0,,,,,,,3.1,19.2,,1,0,,,,,2588
+werkzeug,92229dc416,fix type_checking deprecation guard,dense,,0,0.0,0.0,,,,,,,3.1,89.4,,1,0,,,,,2588
+werkzeug,92229dc416,fix type_checking deprecation guard,hybrid,,0,0.0,0.0,,,,,,,3.1,76.2,,1,0,,,,,2588
+werkzeug,92229dc416,fix type_checking deprecation guard,hybrid+graph,1038,0,0.0,0.0,124852,,,0,,,3.1,83.5,,1,0,,0.0,,310059,2588
+werkzeug,92229dc416,fix type_checking deprecation guard,hybrid+graph-blend,,0,0.0,0.0,,,,,,,3.1,35.8,,1,0,,,,,2588
+werkzeug,92229dc416,fix type_checking deprecation guard,v1,,0,0.0,0.0,,,,,,,3.1,41.1,,1,0,,,,,2588
+werkzeug,b71ddc615f,clean up on client disconnect,bm25,,0,0.0,0.0,,0.0,0.0,,0,0,3.5,22.1,0.0,2,1,,,,,2588
+werkzeug,b71ddc615f,clean up on client disconnect,dense,,0,0.5,0.5,,1.0,0.0,,1,0,3.5,103.1,0.1111111111111111,2,1,,,,,2588
+werkzeug,b71ddc615f,clean up on client disconnect,hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,3.5,180.2,0.0,2,1,,,,,2588
+werkzeug,b71ddc615f,clean up on client disconnect,hybrid+graph,3001,0,0.0,0.0,192743,0.0,0.0,0,0,0,3.5,118.1,0.0,2,1,0.0,0.0,0.0,310337,2588
+werkzeug,b71ddc615f,clean up on client disconnect,hybrid+graph-blend,,0,0.5,0.0,,1.0,0.0,,1,0,3.5,137.4,0.16666666666666666,2,1,,,,,2588
+werkzeug,b71ddc615f,clean up on client disconnect,v1,,0,0.5,0.0,,1.0,0.0,,1,0,3.5,108.4,0.125,2,1,,,,,2588
+werkzeug,e43d440cb9,deprecate `automatically_set_content_length`,bm25,,0,1.0,1.0,,1.0,0.6666666666666666,,1,1,3.4,23.0,0.5,2,3,,,,,2587
+werkzeug,e43d440cb9,deprecate `automatically_set_content_length`,dense,,0,0.5,0.5,,0.3333333333333333,0.3333333333333333,,1,1,3.4,71.5,0.5,2,3,,,,,2587
+werkzeug,e43d440cb9,deprecate `automatically_set_content_length`,hybrid,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,3.4,121.0,0.5,2,3,,,,,2587
+werkzeug,e43d440cb9,deprecate `automatically_set_content_length`,hybrid+graph,2887,0,1.0,1.0,119999,0.6666666666666666,0.6666666666666666,0,1,1,3.4,264.5,0.5,2,3,0.6666666666666666,0.5,0.3333333333333333,310234,2587
+werkzeug,e43d440cb9,deprecate `automatically_set_content_length`,hybrid+graph-blend,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,3.4,72.5,1.0,2,3,,,,,2587
+werkzeug,e43d440cb9,deprecate `automatically_set_content_length`,v1,,0,1.0,1.0,,1.0,0.6666666666666666,,1,1,3.4,65.4,1.0,2,3,,,,,2587
+werkzeug,b945e28aa8,update annotations,bm25,,0,0.0,0.0,,0.0,0.0,,0,0,2.9,20.2,0.0,1,8,,,,,2587
+werkzeug,b945e28aa8,update annotations,dense,,0,0.0,0.0,,0.0,0.0,,0,0,2.9,173.6,0.0,1,8,,,,,2587
+werkzeug,b945e28aa8,update annotations,hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,2.9,312.6,0.0,1,8,,,,,2587
+werkzeug,b945e28aa8,update annotations,hybrid+graph,1093,0,0.0,0.0,96442,0.0,0.0,0,0,0,2.9,182.2,0.0,1,8,0.0,0.0,0.0,310222,2587
+werkzeug,b945e28aa8,update annotations,hybrid+graph-blend,,0,0.0,0.0,,0.0,0.0,,0,0,2.9,105.2,0.0,1,8,,,,,2587
+werkzeug,b945e28aa8,update annotations,v1,,0,0.0,0.0,,0.0,0.0,,0,0,2.9,39.2,0.0,1,8,,,,,2587
+werkzeug,12564c24ac,rewrite docstrings,bm25,,0,0.0,0.0,,0.0,0.0,,0,0,3.7,29.1,0.0,1,3,,,,,2587
+werkzeug,12564c24ac,rewrite docstrings,dense,,0,0.0,0.0,,0.0,0.0,,0,0,3.7,422.3,0.0,1,3,,,,,2587
+werkzeug,12564c24ac,rewrite docstrings,hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,3.7,434.6,0.0,1,3,,,,,2587
+werkzeug,12564c24ac,rewrite docstrings,hybrid+graph,960,0,0.0,0.0,95640,0.0,0.0,0,0,0,3.7,173.5,0.0,1,3,0.0,0.0,0.0,310212,2587
+werkzeug,12564c24ac,rewrite docstrings,hybrid+graph-blend,,0,0.0,0.0,,0.0,0.0,,0,0,3.7,55.4,0.0,1,3,,,,,2587
+werkzeug,12564c24ac,rewrite docstrings,v1,,0,0.0,0.0,,0.0,0.0,,0,0,3.7,87.7,0.0,1,3,,,,,2587
+werkzeug,60f87e2406,use `calculate_content_length`,bm25,,0,1.0,1.0,,0.2,0.2,,1,1,3.5,22.0,0.5,1,5,,,,,2587
+werkzeug,60f87e2406,use `calculate_content_length`,dense,,0,1.0,1.0,,0.2,0.2,,1,1,3.5,209.8,0.3333333333333333,1,5,,,,,2587
+werkzeug,60f87e2406,use `calculate_content_length`,hybrid,,0,1.0,1.0,,0.2,0.2,,1,1,3.5,260.6,0.5,1,5,,,,,2587
+werkzeug,60f87e2406,use `calculate_content_length`,hybrid+graph,2763,0,1.0,1.0,94736,0.2,0.2,0,1,1,3.5,79.2,0.5,1,5,0.2,1.0,0.2,310138,2587
+werkzeug,60f87e2406,use `calculate_content_length`,hybrid+graph-blend,,0,1.0,1.0,,0.2,0.2,,1,1,3.5,233.3,0.5,1,5,,,,,2587
+werkzeug,60f87e2406,use `calculate_content_length`,v1,,0,1.0,1.0,,0.2,0.2,,1,1,3.5,72.1,0.5,1,5,,,,,2587
+werkzeug,818568f4e5,close iterable immediately,bm25,,0,1.0,0.0,,1.0,0.0,,1,0,3.2,23.1,0.1,1,1,,,,,2587
+werkzeug,818568f4e5,close iterable immediately,dense,,0,1.0,0.0,,0.0,0.0,,0,0,3.2,83.6,0.0,1,1,,,,,2587
+werkzeug,818568f4e5,close iterable immediately,hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,3.2,182.6,0.0,1,1,,,,,2587
+werkzeug,818568f4e5,close iterable immediately,hybrid+graph,1010,0,0.0,0.0,139505,0.0,0.0,0,0,0,3.2,247.1,0.0,1,1,0.0,0.0,0.0,310055,2587
+werkzeug,818568f4e5,close iterable immediately,hybrid+graph-blend,,0,0.0,0.0,,0.0,0.0,,0,0,3.2,54.1,0.0,1,1,,,,,2587
+werkzeug,818568f4e5,close iterable immediately,v1,,0,0.0,0.0,,0.0,0.0,,0,0,3.2,74.2,0.0,1,1,,,,,2587
+werkzeug,9527d1318c,`is_sequence` checks `Sequence`,bm25,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,2.9,31.5,1.0,1,3,,,,,2587
+werkzeug,9527d1318c,`is_sequence` checks `Sequence`,dense,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,2.9,230.3,1.0,1,3,,,,,2587
+werkzeug,9527d1318c,`is_sequence` checks `Sequence`,hybrid,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,2.9,105.9,1.0,1,3,,,,,2587
+werkzeug,9527d1318c,`is_sequence` checks `Sequence`,hybrid+graph,2245,0,1.0,1.0,78203,0.6666666666666666,0.6666666666666666,0,1,1,2.9,154.3,1.0,1,3,0.6666666666666666,1.0,0.6666666666666666,310070,2587
+werkzeug,9527d1318c,`is_sequence` checks `Sequence`,hybrid+graph-blend,,0,1.0,1.0,,0.6666666666666666,0.3333333333333333,,1,1,2.9,52.6,1.0,1,3,,,,,2587
+werkzeug,9527d1318c,`is_sequence` checks `Sequence`,v1,,0,1.0,1.0,,0.6666666666666666,0.3333333333333333,,1,1,2.9,99.1,1.0,1,3,,,,,2587
+werkzeug,2e1d359cdc,deprecate `Response.stream`,bm25,,0,1.0,1.0,,0.5,0.375,,1,1,3.4,27.3,0.5,2,8,,,,,2587
+werkzeug,2e1d359cdc,deprecate `Response.stream`,dense,,0,1.0,0.5,,0.25,0.125,,1,1,3.4,393.5,1.0,2,8,,,,,2587
+werkzeug,2e1d359cdc,deprecate `Response.stream`,hybrid,,0,1.0,0.5,,0.5,0.125,,1,1,3.4,110.3,1.0,2,8,,,,,2587
+werkzeug,2e1d359cdc,deprecate `Response.stream`,hybrid+graph,2885,0,1.0,0.5,129774,0.375,0.125,0,1,1,3.4,91.5,1.0,2,8,0.75,0.5,0.125,310066,2587
+werkzeug,2e1d359cdc,deprecate `Response.stream`,hybrid+graph-blend,,0,1.0,0.5,,0.375,0.25,,1,1,3.4,403.0,1.0,2,8,,,,,2587
+werkzeug,2e1d359cdc,deprecate `Response.stream`,v1,,0,0.5,0.5,,0.125,0.125,,1,1,3.4,283.2,1.0,2,8,,,,,2587
+werkzeug,037a232edc,rewrite `get/set_data` docstrings,bm25,,0,1.0,1.0,,0.6666666666666666,0.3333333333333333,,1,1,3.5,19.4,0.2,1,3,,,,,2585
+werkzeug,037a232edc,rewrite `get/set_data` docstrings,dense,,0,1.0,0.0,,0.0,0.0,,0,0,3.5,81.3,0.0,1,3,,,,,2585
+werkzeug,037a232edc,rewrite `get/set_data` docstrings,hybrid,,0,1.0,1.0,,0.0,0.0,,0,0,3.5,119.0,0.0,1,3,,,,,2585
+werkzeug,037a232edc,rewrite `get/set_data` docstrings,hybrid+graph,1730,0,1.0,1.0,104777,0.0,0.0,0,0,0,3.5,182.3,0.0,1,3,0.0,1.0,0.0,309978,2585
+werkzeug,037a232edc,rewrite `get/set_data` docstrings,hybrid+graph-blend,,0,1.0,1.0,,0.0,0.0,,0,0,3.5,114.8,0.0,1,3,,,,,2585
+werkzeug,037a232edc,rewrite `get/set_data` docstrings,v1,,0,1.0,1.0,,0.0,0.0,,0,0,3.5,186.0,0.0,1,3,,,,,2585
+werkzeug,24b07cc561,deprecate mixed str/bytes,bm25,,0,0.5,0.5,,0.2,0.2,,1,1,3.1,22.8,0.25,2,5,,,,,2585
+werkzeug,24b07cc561,deprecate mixed str/bytes,dense,,0,0.5,0.5,,0.0,0.0,,0,0,3.1,297.6,0.0,2,5,,,,,2585
+werkzeug,24b07cc561,deprecate mixed str/bytes,hybrid,,0,1.0,0.5,,0.2,0.2,,1,1,3.1,159.6,0.25,2,5,,,,,2585
+werkzeug,24b07cc561,deprecate mixed str/bytes,hybrid+graph,929,0,1.0,0.5,97108,0.2,0.2,0,1,1,3.1,329.0,0.2,2,5,0.0,0.5,0.0,309614,2585
+werkzeug,24b07cc561,deprecate mixed str/bytes,hybrid+graph-blend,,0,1.0,0.5,,0.2,0.0,,1,0,3.1,55.4,0.16666666666666666,2,5,,,,,2585
+werkzeug,24b07cc561,deprecate mixed str/bytes,v1,,0,0.5,0.5,,0.0,0.0,,0,0,3.1,92.9,0.0,2,5,,,,,2585
+werkzeug,15fc22b699,fix entity header refactor,bm25,,0,0.0,0.0,,0.0,0.0,,0,0,3.4,17.7,0.0,1,1,,,,,2585
+werkzeug,15fc22b699,fix entity header refactor,dense,,0,0.0,0.0,,0.0,0.0,,0,0,3.4,74.5,0.0,1,1,,,,,2585
+werkzeug,15fc22b699,fix entity header refactor,hybrid,,0,0.0,0.0,,0.0,0.0,,0,0,3.4,111.8,0.0,1,1,,,,,2585
+werkzeug,15fc22b699,fix entity header refactor,hybrid+graph,2608,0,0.0,0.0,142108,0.0,0.0,0,0,0,3.4,145.8,0.0,1,1,0.0,0.0,0.0,309605,2585
+werkzeug,15fc22b699,fix entity header refactor,hybrid+graph-blend,,0,0.0,0.0,,0.0,0.0,,0,0,3.4,128.5,0.0,1,1,,,,,2585
+werkzeug,15fc22b699,fix entity header refactor,v1,,0,0.0,0.0,,0.0,0.0,,0,0,3.4,183.9,0.0,1,1,,,,,2585
+werkzeug,ff60e69901,increase wrap_file buffer_size,bm25,,0,1.0,1.0,,0.375,0.375,,1,1,3.6,24.6,1.0,1,8,,,,,2588
+werkzeug,ff60e69901,increase wrap_file buffer_size,dense,,0,1.0,1.0,,0.25,0.25,,1,1,3.6,156.8,1.0,1,8,,,,,2588
+werkzeug,ff60e69901,increase wrap_file buffer_size,hybrid,,0,1.0,1.0,,0.375,0.375,,1,1,3.6,120.5,1.0,1,8,,,,,2588
+werkzeug,ff60e69901,increase wrap_file buffer_size,hybrid+graph,3118,0,1.0,1.0,126057,0.375,0.375,0,1,1,3.6,311.1,1.0,1,8,0.875,1.0,0.375,309724,2588
+werkzeug,ff60e69901,increase wrap_file buffer_size,hybrid+graph-blend,,0,1.0,1.0,,0.5,0.375,,1,1,3.6,265.9,1.0,1,8,,,,,2588
+werkzeug,ff60e69901,increase wrap_file buffer_size,v1,,0,1.0,1.0,,0.375,0.25,,1,1,3.6,552.6,1.0,1,8,,,,,2588
+werkzeug,5b0e3209ad,deprecate `remove_hop_by_hop_headers`,bm25,,0,1.0,1.0,,0.8,0.8,,1,1,3.5,27.3,1.0,3,5,,,,,2589
+werkzeug,5b0e3209ad,deprecate `remove_hop_by_hop_headers`,dense,,0,1.0,1.0,,0.6,0.6,,1,1,3.5,301.1,1.0,3,5,,,,,2589
+werkzeug,5b0e3209ad,deprecate `remove_hop_by_hop_headers`,hybrid,,0,1.0,1.0,,0.8,0.8,,1,1,3.5,412.9,1.0,3,5,,,,,2589
+werkzeug,5b0e3209ad,deprecate `remove_hop_by_hop_headers`,hybrid+graph,2739,0,1.0,1.0,146076,0.8,0.8,0,1,1,3.5,375.0,1.0,3,5,0.4,0.6666666666666666,0.8,309302,2589
+werkzeug,5b0e3209ad,deprecate `remove_hop_by_hop_headers`,hybrid+graph-blend,,0,1.0,1.0,,0.8,0.8,,1,1,3.5,204.3,1.0,3,5,,,,,2589
+werkzeug,5b0e3209ad,deprecate `remove_hop_by_hop_headers`,v1,,0,1.0,1.0,,0.8,0.8,,1,1,3.5,92.1,1.0,3,5,,,,,2589
+werkzeug,50f5cfb31b,private `parse_age` and `dump_age`,bm25,,0,0.6666666666666666,0.6666666666666666,,0.3333333333333333,0.16666666666666666,,1,1,3.1,23.7,0.5,3,6,,,,,2589
+werkzeug,50f5cfb31b,private `parse_age` and `dump_age`,dense,,0,0.6666666666666666,0.6666666666666666,,0.3333333333333333,0.3333333333333333,,1,1,3.1,171.5,1.0,3,6,,,,,2589
+werkzeug,50f5cfb31b,private `parse_age` and `dump_age`,hybrid,,0,0.6666666666666666,0.6666666666666666,,0.6666666666666666,0.16666666666666666,,1,1,3.1,302.9,0.25,3,6,,,,,2589
+werkzeug,50f5cfb31b,private `parse_age` and `dump_age`,hybrid+graph,838,0,0.6666666666666666,0.6666666666666666,50444,0.6666666666666666,0.16666666666666666,0,1,1,3.1,276.6,0.25,3,6,0.3333333333333333,0.3333333333333333,0.0,309390,2589
+werkzeug,50f5cfb31b,private `parse_age` and `dump_age`,hybrid+graph-blend,,0,0.6666666666666666,0.6666666666666666,,0.6666666666666666,0.16666666666666666,,1,1,3.1,336.5,0.25,3,6,,,,,2589
+werkzeug,50f5cfb31b,private `parse_age` and `dump_age`,v1,,0,0.6666666666666666,0.6666666666666666,,0.5,0.3333333333333333,,1,1,3.1,166.1,0.3333333333333333,3,6,,,,,2589
+werkzeug,afd45a357e,deprecate `FormDataParser`,bm25,,0,1.0,0.5,,0.4,0.4,,1,1,3.2,19.8,1.0,2,5,,,,,2589
+werkzeug,afd45a357e,deprecate `FormDataParser`,dense,,0,1.0,0.5,,0.2,0.2,,1,1,3.2,82.8,0.25,2,5,,,,,2589
+werkzeug,afd45a357e,deprecate `FormDataParser`,hybrid,,0,1.0,0.5,,0.4,0.2,,1,1,3.2,87.6,1.0,2,5,,,,,2589
+werkzeug,afd45a357e,deprecate `FormDataParser`,hybrid+graph,2831,0,1.0,0.5,77834,0.4,0.4,0,1,1,3.2,52.1,1.0,2,5,0.4,0.5,0.4,309174,2589
+werkzeug,afd45a357e,deprecate `FormDataParser`,hybrid+graph-blend,,0,1.0,0.5,,0.4,0.4,,1,1,3.2,209.5,0.5,2,5,,,,,2589
+werkzeug,afd45a357e,deprecate `FormDataParser`,v1,,0,1.0,0.5,,0.6,0.4,,1,1,3.2,123.5,0.5,2,5,,,,,2589
+werkzeug,6b495d0d7e,deprecate `parse_form_data`,bm25,,0,0.3333333333333333,0.3333333333333333,,0.4,0.3,,1,1,3.1,25.3,1.0,3,10,,,,,2590
+werkzeug,6b495d0d7e,deprecate `parse_form_data`,dense,,0,0.6666666666666666,0.3333333333333333,,0.4,0.3,,1,1,3.1,135.1,1.0,3,10,,,,,2590
+werkzeug,6b495d0d7e,deprecate `parse_form_data`,hybrid,,0,0.6666666666666666,0.3333333333333333,,0.5,0.4,,1,1,3.1,32.9,1.0,3,10,,,,,2590
+werkzeug,6b495d0d7e,deprecate `parse_form_data`,hybrid+graph,2681,0,0.6666666666666666,0.6666666666666666,84645,0.4,0.2,0,1,1,3.1,77.2,0.5,3,10,0.5,0.3333333333333333,0.2,309510,2590
+werkzeug,6b495d0d7e,deprecate `parse_form_data`,hybrid+graph-blend,,0,0.6666666666666666,0.6666666666666666,,0.4,0.1,,1,1,3.1,42.0,0.2,3,10,,,,,2590
+werkzeug,6b495d0d7e,deprecate `parse_form_data`,v1,,0,0.6666666666666666,0.6666666666666666,,0.5,0.2,,1,1,3.1,53.4,0.25,3,10,,,,,2590
+werkzeug,97d9f22ac3,deprecate `append_slash_redirect`,bm25,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,3.0,19.1,1.0,2,3,,,,,2590
+werkzeug,97d9f22ac3,deprecate `append_slash_redirect`,dense,,0,0.5,0.5,,0.3333333333333333,0.3333333333333333,,1,1,3.0,116.0,1.0,2,3,,,,,2590
+werkzeug,97d9f22ac3,deprecate `append_slash_redirect`,hybrid,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,3.0,118.1,1.0,2,3,,,,,2590
+werkzeug,97d9f22ac3,deprecate `append_slash_redirect`,hybrid+graph,2781,0,1.0,1.0,109114,0.6666666666666666,0.6666666666666666,0,1,1,3.0,50.9,1.0,2,3,0.3333333333333333,0.5,0.6666666666666666,309399,2590
+werkzeug,97d9f22ac3,deprecate `append_slash_redirect`,hybrid+graph-blend,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,3.0,124.1,1.0,2,3,,,,,2590
+werkzeug,97d9f22ac3,deprecate `append_slash_redirect`,v1,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,3.0,62.6,1.0,2,3,,,,,2590
+werkzeug,4980420c9b,deprecate `get_content_type`,bm25,,0,0.6666666666666666,0.3333333333333333,,0.4,0.2,,1,1,3.3,32.1,0.2,3,5,,,,,2590
+werkzeug,4980420c9b,deprecate `get_content_type`,dense,,0,0.3333333333333333,0.0,,0.2,0.0,,1,0,3.3,246.7,0.16666666666666666,3,5,,,,,2590
+werkzeug,4980420c9b,deprecate `get_content_type`,hybrid,,0,0.6666666666666666,0.6666666666666666,,0.4,0.4,,1,1,3.3,94.6,1.0,3,5,,,,,2590
+werkzeug,4980420c9b,deprecate `get_content_type`,hybrid+graph,962,0,0.6666666666666666,0.6666666666666666,109173,0.4,0.4,0,1,1,3.3,234.6,1.0,3,5,0.4,0.6666666666666666,0.4,309200,2590
+werkzeug,4980420c9b,deprecate `get_content_type`,hybrid+graph-blend,,0,0.6666666666666666,0.3333333333333333,,0.4,0.2,,1,1,3.3,116.5,0.2,3,5,,,,,2590
+werkzeug,4980420c9b,deprecate `get_content_type`,v1,,0,1.0,0.6666666666666666,,0.6,0.4,,1,1,3.3,177.8,1.0,3,5,,,,,2590
+werkzeug,06bf011ee0,deemphasize `wrap_file`,bm25,,0,1.0,0.5,,1.0,1.0,,1,1,2.9,15.7,1.0,2,1,,,,,2586
+werkzeug,06bf011ee0,deemphasize `wrap_file`,dense,,0,0.5,0.5,,1.0,1.0,,1,1,2.9,39.4,0.25,2,1,,,,,2586
+werkzeug,06bf011ee0,deemphasize `wrap_file`,hybrid,,0,0.5,0.5,,1.0,1.0,,1,1,2.9,97.1,1.0,2,1,,,,,2586
+werkzeug,06bf011ee0,deemphasize `wrap_file`,hybrid+graph,2817,0,0.5,0.5,135390,1.0,1.0,0,1,1,2.9,117.6,1.0,2,1,1.0,0.5,1.0,309233,2586
+werkzeug,06bf011ee0,deemphasize `wrap_file`,hybrid+graph-blend,,0,0.5,0.5,,1.0,1.0,,1,1,2.9,67.9,1.0,2,1,,,,,2586
+werkzeug,06bf011ee0,deemphasize `wrap_file`,v1,,0,0.5,0.5,,1.0,1.0,,1,1,2.9,47.8,1.0,2,1,,,,,2586
+werkzeug,dc1993492e,deprecate `get_path_info`,bm25,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,3.1,17.1,1.0,2,3,,,,,2586
+werkzeug,dc1993492e,deprecate `get_path_info`,dense,,0,0.5,0.5,,0.3333333333333333,0.3333333333333333,,1,1,3.1,209.0,0.3333333333333333,2,3,,,,,2586
+werkzeug,dc1993492e,deprecate `get_path_info`,hybrid,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,3.1,227.5,1.0,2,3,,,,,2586
+werkzeug,dc1993492e,deprecate `get_path_info`,hybrid+graph,2889,0,1.0,1.0,157225,0.6666666666666666,0.6666666666666666,0,1,1,3.1,45.1,1.0,2,3,0.3333333333333333,0.5,0.6666666666666666,308842,2586
+werkzeug,dc1993492e,deprecate `get_path_info`,hybrid+graph-blend,,0,1.0,1.0,,0.6666666666666666,0.6666666666666666,,1,1,3.1,80.4,1.0,2,3,,,,,2586
+werkzeug,dc1993492e,deprecate `get_path_info`,v1,,0,1.0,0.5,,0.6666666666666666,0.3333333333333333,,1,1,3.1,155.0,0.2,2,3,,,,,2586
+werkzeug,594452f6a4,put sign in correct place for small negative float,bm25,,0,1.0,0.5,,1.0,1.0,,1,1,3.2,18.1,1.0,2,1,,,,,2587
+werkzeug,594452f6a4,put sign in correct place for small negative float,dense,,0,0.5,0.5,,1.0,1.0,,1,1,3.2,95.1,1.0,2,1,,,,,2587
+werkzeug,594452f6a4,put sign in correct place for small negative float,hybrid,,0,0.5,0.5,,1.0,1.0,,1,1,3.2,115.5,1.0,2,1,,,,,2587
+werkzeug,594452f6a4,put sign in correct place for small negative float,hybrid+graph,2771,0,0.5,0.5,56216,1.0,1.0,0,1,1,3.2,131.3,1.0,2,1,1.0,0.5,1.0,308646,2587
+werkzeug,594452f6a4,put sign in correct place for small negative float,hybrid+graph-blend,,0,0.5,0.5,,1.0,1.0,,1,1,3.2,197.1,0.3333333333333333,2,1,,,,,2587
+werkzeug,594452f6a4,put sign in correct place for small negative float,v1,,0,0.5,0.5,,1.0,1.0,,1,1,3.2,69.0,1.0,2,1,,,,,2587
+werkzeug,b2a2c09730,disallow special name with ads,bm25,,0,1.0,1.0,,1.0,1.0,,1,1,4.1,20.7,0.3333333333333333,1,1,,,,,2525
+werkzeug,b2a2c09730,disallow special name with ads,dense,,0,0.0,0.0,,0.0,0.0,,0,0,4.1,167.7,0.0,1,1,,,,,2525
+werkzeug,b2a2c09730,disallow special name with ads,hybrid,,0,1.0,1.0,,1.0,1.0,,1,1,4.1,182.9,0.5,1,1,,,,,2525
+werkzeug,b2a2c09730,disallow special name with ads,hybrid+graph,786,0,1.0,1.0,50595,1.0,1.0,0,1,1,4.1,35.5,0.5,1,1,0.0,1.0,1.0,293700,2525
+werkzeug,b2a2c09730,disallow special name with ads,hybrid+graph-blend,,0,1.0,1.0,,1.0,1.0,,1,1,4.1,141.3,0.5,1,1,,,,,2525
+werkzeug,b2a2c09730,disallow special name with ads,v1,,0,1.0,1.0,,1.0,1.0,,1,1,4.1,54.6,1.0,1,1,,,,,2525
+werkzeug,6b4134a972,deprecated `is_resource_modified` and `is_byte_range_valid`,bm25,,0,1.0,1.0,,0.75,0.75,,1,1,3.9,20.1,1.0,2,4,,,,,2586
+werkzeug,6b4134a972,deprecated `is_resource_modified` and `is_byte_range_valid`,dense,,0,0.5,0.0,,0.25,0.0,,1,0,3.9,165.4,0.1,2,4,,,,,2586
+werkzeug,6b4134a972,deprecated `is_resource_modified` and `is_byte_range_valid`,hybrid,,0,0.5,0.5,,0.5,0.5,,1,1,3.9,150.8,1.0,2,4,,,,,2586
+werkzeug,6b4134a972,deprecated `is_resource_modified` and `is_byte_range_valid`,hybrid+graph,3254,0,0.5,0.5,177152,0.5,0.5,0,1,1,3.9,195.8,1.0,2,4,0.5,0.5,0.5,308339,2586
+werkzeug,6b4134a972,deprecated `is_resource_modified` and `is_byte_range_valid`,hybrid+graph-blend,,0,1.0,1.0,,0.75,0.75,,1,1,3.9,68.9,1.0,2,4,,,,,2586
+werkzeug,6b4134a972,deprecated `is_resource_modified` and `is_byte_range_valid`,v1,,0,1.0,0.5,,0.75,0.5,,1,1,3.9,89.5,1.0,2,4,,,,,2586
+werkzeug,655b5daa01,`SharedDataMiddleware` uses `send_file`,bm25,,0,1.0,1.0,,0.3333333333333333,0.0,,1,0,2.9,20.2,0.14285714285714285,1,3,,,,,2587
+werkzeug,655b5daa01,`SharedDataMiddleware` uses `send_file`,dense,,0,1.0,0.0,,0.0,0.0,,0,0,2.9,65.6,0.0,1,3,,,,,2587
+werkzeug,655b5daa01,`SharedDataMiddleware` uses `send_file`,hybrid,,0,1.0,1.0,,0.3333333333333333,0.3333333333333333,,1,1,2.9,102.8,0.3333333333333333,1,3,,,,,2587
+werkzeug,655b5daa01,`SharedDataMiddleware` uses `send_file`,hybrid+graph,2523,0,1.0,1.0,21880,0.3333333333333333,0.3333333333333333,0,1,1,2.9,58.7,0.3333333333333333,1,3,0.3333333333333333,1.0,1.0,308689,2587
+werkzeug,655b5daa01,`SharedDataMiddleware` uses `send_file`,hybrid+graph-blend,,0,1.0,1.0,,0.6666666666666666,0.3333333333333333,,1,1,2.9,73.0,0.25,1,3,,,,,2587
+werkzeug,655b5daa01,`SharedDataMiddleware` uses `send_file`,v1,,0,1.0,1.0,,0.3333333333333333,0.3333333333333333,,1,1,2.9,141.5,0.3333333333333333,1,3,,,,,2587

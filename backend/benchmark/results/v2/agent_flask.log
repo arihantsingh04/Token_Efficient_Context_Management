@@ -1,0 +1,91 @@
+
+=== flask[2] baseline: Fix IPv6 server name parsing
+   cost $0.01  turns 6  wall 21.0s  in=10 cache_read=127102 cache_new=35169 out=2550
+   tools {'Grep': 1, 'Read': 3, 'Edit': 1}
+   edited ['src/flask/app.py'] file_hit=1 func_hit=1
+
+=== flask[2] inject: Fix IPv6 server name parsing
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 6739.82it/s]
+   cost $0.01  turns 4  wall 17.8s  in=8 cache_read=128877 cache_new=12867 out=3160
+   tools {'Grep': 1, 'Read': 1, 'Edit': 1}
+   edited ['src/flask/app.py'] file_hit=1 func_hit=1
+
+=== flask[9] baseline: add back opening session on context push
+   cost $0.00  turns 4  wall 14.0s  in=8 cache_read=114721 cache_new=8023 out=2232
+   tools {'Grep': 1, 'Read': 1, 'Edit': 1}
+   edited ['src/flask/ctx.py'] file_hit=1 func_hit=1
+
+=== flask[9] inject: add back opening session on context push
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 10847.71it/s]
+   cost $0.01  turns 5  wall 20.9s  in=10 cache_read=162319 cache_new=11796 out=2941
+   tools {'Grep': 2, 'Read': 1, 'Edit': 1}
+   edited ['src/flask/ctx.py'] file_hit=1 func_hit=1
+
+=== flask[11] baseline: redirect defaults to 303
+   cost $0.00  turns 6  wall 10.7s  in=8 cache_read=113516 cache_new=6370 out=1036
+   tools {'Grep': 1, 'Read': 2, 'Edit': 2}
+   edited ['src/flask/helpers.py', 'src/flask/sansio/app.py'] file_hit=1 func_hit=1
+
+=== flask[11] inject: redirect defaults to 303
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 10314.46it/s]
+   cost $0.00  turns 5  wall 11.9s  in=6 cache_read=90156 cache_new=9093 out=1357
+   tools {'Read': 2, 'Edit': 2}
+   edited ['src/flask/helpers.py', 'src/flask/sansio/app.py'] file_hit=1 func_hit=1
+
+=== flask[12] baseline: Changed the static annotated type of select_jinja_autoescape method in
+   cost $0.00  turns 5  wall 12.5s  in=8 cache_read=113346 cache_new=5585 out=1099
+   tools {'Grep': 2, 'Read': 1, 'Edit': 1}
+   edited ['src/flask/sansio/app.py'] file_hit=1 func_hit=1
+
+=== flask[12] inject: Changed the static annotated type of select_jinja_autoescape method in
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 16540.50it/s]
+   cost $0.00  turns 3  wall 9.2s  in=6 cache_read=90773 cache_new=8752 out=636
+   tools {'Read': 1, 'Edit': 1}
+   edited ['src/flask/sansio/app.py'] file_hit=1 func_hit=1
+
+=== flask[16] baseline: secret key rotation: fix key list ordering
+   cost $0.00  turns 4  wall 11.3s  in=8 cache_read=113565 cache_new=6058 out=1153
+   tools {'Grep': 1, 'Read': 1, 'Edit': 1}
+   edited ['src/flask/sessions.py'] file_hit=1 func_hit=1
+
+=== flask[16] inject: secret key rotation: fix key list ordering
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 9240.09it/s]
+   cost $0.00  turns 3  wall 12.9s  in=6 cache_read=89186 cache_new=8974 out=1664
+   tools {'Read': 1, 'Edit': 1}
+   edited ['src/flask/sessions.py'] file_hit=1 func_hit=1
+
+=== flask[20] baseline: use generic bases for session
+   cost $0.00  turns 6  wall 17.3s  in=10 cache_read=147803 cache_new=8041 out=1656
+   tools {'Grep': 2, 'Read': 1, 'Edit': 2}
+   edited ['src/flask/sessions.py'] file_hit=1 func_hit=1
+
+=== flask[20] inject: use generic bases for session
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 15263.17it/s]
+   cost $0.01  turns 6  wall 18.3s  in=8 cache_read=129973 cache_new=12925 out=2756
+   tools {'Grep': 2, 'Read': 1, 'Edit': 2}
+   edited ['src/flask/sessions.py'] file_hit=1 func_hit=1
+
+=== flask[21] baseline: configure and check trusted_hosts
+   cost $0.01  turns 16  wall 43.8s  in=18 cache_read=396687 cache_new=36439 out=7033
+   tools {'Grep': 5, 'Read': 5, 'Glob': 1, 'Edit': 4}
+   edited ['CHANGES.rst', 'docs/config.rst', 'src/flask/app.py'] file_hit=1 func_hit=1
+
+=== flask[21] inject: configure and check trusted_hosts
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 10258.80it/s]
+   cost $0.01  turns 12  wall 44.2s  in=16 cache_read=284881 cache_new=22645 out=5972
+   tools {'Grep': 6, 'Read': 2, 'Edit': 3}
+   edited ['src/flask/app.py', 'src/flask/wrappers.py'] file_hit=1 func_hit=0
+
+=== flask[22] baseline: fix subdomain_matching=False behavior
+   cost $0.01  turns 9  wall 29.6s  in=18 cache_read=278517 cache_new=11414 out=3663
+   tools {'Grep': 2, 'Read': 5, 'Edit': 1}
+   edited ['src/flask/app.py'] file_hit=1 func_hit=1
+
+=== flask[22] inject: fix subdomain_matching=False behavior
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 9389.56it/s]
+   cost $0.01  turns 4  wall 14.9s  in=6 cache_read=93776 cache_new=12238 out=2128
+   tools {'Read': 2, 'Edit': 1}
+   edited ['src/flask/app.py'] file_hit=1 func_hit=1
+
+Total spent: $0.09

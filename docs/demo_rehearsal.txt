@@ -1,0 +1,44 @@
+RECORDED OUTPUT of backend/benchmark/demo_panel.py, Claude Haiku 5.5, rehearsal on 2026-11-03.
+Use only if the live demo cannot run, and say that it is a recording.
+
+########## werkzeug 20
+TASK: deprecate `FormDataParser`
+PLAN: 2,831 tokens (repo .py files: about 320,217); confidence 0.8063 -> directive plan
+
+=== Claude Code: task only ...
+    18 turns, 9 reads/searches, 55.7 s, $0.0186, edited ['CHANGES.rst', 'src/werkzeug/formparser.py', 'src/werkzeug/wrappers/request.py']
+
+=== Claude Code: with plan ...
+    13 turns, 6 reads/searches, 40.8 s, $0.0108, edited ['src/werkzeug/formparser.py', 'src/werkzeug/wrappers/request.py']
+
+                           task only   with plan
+turns                             18          13
+reads/searches                     9           6
+wall time (s)                   55.7        40.8
+cost (USD)                    0.0186      0.0108
+edited gold function             yes         yes
+
+ANSWER KEY (what the real commit changed): ['src/werkzeug/formparser.py::FormDataParser', 'src/werkzeug/formparser.py::__getattr__', 'src/werkzeug/formparser.py::_parse_form_data', 'src/werkzeug/wrappers/request.py::Request._private_make_form_data_parser', 'src/werkzeug/wrappers/request.py::Request.make_form_data_parser']
+Study average for this task (3 runs each): turns 17.0 -> 8.7, reads 9.0 -> 4.3, gold hit 3/3 -> 3/3
+All 32 tasks, paired: turns -25%, reads -34%, input tokens -17% (p<=0.0003); correctness 89->85% (n.s.).
+
+########## werkzeug 6
+TASK: clean up on client disconnect
+PLAN: 3,001 tokens (repo .py files: about 321,604); confidence 0.779 -> directive plan
+
+=== Claude Code: task only ...
+    6 turns, 4 reads/searches, 23.8 s, $0.0055, edited ['src/werkzeug/serving.py']
+
+=== Claude Code: with plan ...
+    5 turns, 2 reads/searches, 12.1 s, $0.0049, edited ['src/werkzeug/exceptions.py', 'src/werkzeug/wsgi.py']
+
+                           task only   with plan
+turns                              6           5
+reads/searches                     4           2
+wall time (s)                   23.8        12.1
+cost (USD)                    0.0055      0.0049
+edited gold function             yes          no
+
+ANSWER KEY (what the real commit changed): ['src/werkzeug/serving.py::WSGIRequestHandler.run_wsgi.execute']
+Study average for this task (3 runs each): turns 9.0 -> 4.0, reads 6.7 -> 2.0, gold hit 3/3 -> 0/3
+All 32 tasks, paired: turns -25%, reads -34%, input tokens -17% (p<=0.0003); correctness 89->85% (n.s.).

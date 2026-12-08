@@ -4,10 +4,11 @@ For every task: check out the parent commit, (re)index it - the content-hash
 embedding cache makes this cheap - and run four retrievers on the task text:
 
   bm25         lexical only                (dense_w=0,   lex_w=1,   expand=False)
-  dense        UniXcoder only              (dense_w=1,   lex_w=0,   expand=False)
+  dense        embedding model only        (dense_w=1,   lex_w=0,   expand=False)
   hybrid       fused, no graph             (dense_w=0.6, lex_w=0.4, expand=False)
-  hybrid+graph full pipeline               (dense_w=0.6, lex_w=0.4, expand=True)
-  hybrid+graph-append  graph neighbours appended after direct hits (graph_mode="append")
+  hybrid+graph full pipeline: 100-candidate pool + graph corroboration (default)
+  hybrid+graph-blend   same pool, original blended graph scoring (ablation)
+  v1           the first published configuration (pool 18, blended graph)
 
 Metrics per task and variant (k = 5 and 10 over the ranked symbol list):
   func_recall@k   gold functions found / gold functions
@@ -33,9 +34,16 @@ import tiktoken  # noqa: E402
 from engine import RepoEngine  # noqa: E402
 
 ENC = tiktoken.get_encoding("cl100k_base")
-VARIANTS = {"bm25": (0.0, 1.0, False, "blend"), "dense": (1.0, 0.0, False, "blend"),
-            "hybrid": (0.6, 0.4, False, "blend"), "hybrid+graph": (0.6, 0.4, True, "blend"),
-            "hybrid+graph-append": (0.6, 0.4, True, "append")}
+# name -> RepoEngine.retrieve keyword arguments. "v1" is the configuration
+# published first (18-candidate pool, graph neighbours blended into the score);
+# "hybrid+graph" is the current default pipeline (100-candidate pool, graph
+# corroboration) and is the one the change plan is built from.
+VARIANTS = {"bm25": dict(dense_w=0.0, lex_w=1.0, expand=False),
+            "dense": dict(dense_w=1.0, lex_w=0.0, expand=False),
+            "hybrid": dict(expand=False),
+            "hybrid+graph": dict(expand=True),
+            "hybrid+graph-blend": dict(expand=True, graph_mode="blend"),
+            "v1": dict(expand=True, graph_mode="blend", pool=18)}
 KS = (5, 10)
 
 
@@ -84,9 +92,9 @@ def run(repo, tasks_path, out_prefix):
                 "n_gold_files": len(t["files"]), "n_gold_funcs": len(t["functions"]),
                 "index_s": round(idx_s, 1), "embedded": emb.get("embedded"), "symbols": info["snippets_indexed"]}
         found = {}
-        for name, (dw, lw, ex, gm) in VARIANTS.items():
+        for name, kw in VARIANTS.items():
             t0 = time.time()
-            ranked = engine.retrieve(t["task"], top_k=6, dense_w=dw, lex_w=lw, expand=ex, graph_mode=gm)
+            ranked = engine.retrieve(t["task"], top_k=6, **kw)
             ms = (time.time() - t0) * 1000
             m = metrics(engine, ranked, t["files"], t["functions"])
             found[name] = {label(engine, n) for n, _ in ranked[:10]}
@@ -106,6 +114,10 @@ def run(repo, tasks_path, out_prefix):
                     "brief_tokens": ntok(brief), "full_files_tokens": full_files, "repo_tokens": repo_tokens,
                     "plan_file_recall": sum(1 for g in t["files"] if g in plan_files) / len(t["files"]),
                     "plan_func_recall": (sum(1 for g in gf if g in plan_funcs) / len(gf)) if gf else None,
+                    # gold functions whose code (full or skeleton) is in the brief
+                    "plan_code_recall": (sum(1 for g in gf if g in {
+                        x["file"].replace(os.sep, "/") + "::" + x["symbol"] for x in plan["edit_targets"] + plan["related"]
+                        if x.get("level") in ("full", "skeleton")}) / len(gf)) if gf else None,
                     "graph_only_gold": sum(1 for g in gf if g in found["hybrid+graph"] and g not in found["hybrid"]),
                 })
             rows.append(row)

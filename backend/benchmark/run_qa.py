@@ -70,7 +70,7 @@ def main():
         subprocess.run(["git", "-C", repo, "checkout", "-q", "-f", t["parent"]], check=True)
         engine.index(repo, force=True)
         ranked = engine.retrieve(t["task"], top_k=6)
-        compressed = engine.compress_context(ranked)
+        compressed = engine.compress_context(ranked, query=t["task"])
         plan = engine.plan_change(t["task"], top_k=6)
         files = []
         for x in plan["edit_targets"] + plan["impacted"] + plan["related"]:

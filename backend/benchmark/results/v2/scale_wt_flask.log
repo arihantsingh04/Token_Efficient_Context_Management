@@ -1,0 +1,3 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 35114.28it/s]
+{"repo": "wt_flask", "files": 104, "symbols": 1602, "loc_chars": 573666, "cold_s": 363.7, "warm_s": 0.7, "load_s": 0.12, "incr_s": 0.97, "incr_embedded": 1, "bm25_ms": 1.17, "bm25_scan_ms": 1.5, "dense_ms": 22.46, "plan_ms": 30.42, "peak_mb": 1184}

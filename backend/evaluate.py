@@ -37,7 +37,7 @@ def evaluate(repo_path, questions):
     for q in questions:
         t0 = time.time()
         ranked = engine.retrieve(q, top_k=5)
-        context = engine.compress_context(ranked)
+        context = engine.compress_context(ranked, query=q)
         latency_ms = (time.time() - t0) * 1000
 
         stats = engine.token_stats(ranked, context)

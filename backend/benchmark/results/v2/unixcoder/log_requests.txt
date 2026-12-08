@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 17638.40it/s]
+[1/30] Add hasattr checks for remaining protocol isinstan idx  1.5s (emb 0) | full fr@5=0.33 | eta 1.2 min
+[2/30] Fix `_encode_files` detection for `__getattr__`-ba idx  0.6s (emb 0) | full fr@5=1.00 | eta 0.8 min
+[3/30] Move Request.headers back to Mapping (#7441)       idx  0.8s (emb 0) | full fr@5=0.50 | eta 0.7 min
+[4/30] Fix mutability issues with headers input types (#7 idx  0.7s (emb 0) | full fr@5=0.33 | eta 0.7 min
+[5/30] Update JsonType containers to read-based collectio idx  0.9s (emb 0) | full fr@5=0.00 | eta 0.6 min
+[6/30] Constrain Response.reason to str (#7437)           idx  0.5s (emb 0) | full fr@5=1.00 | eta 0.6 min
+[7/30] Fix `prepare_body` stream detection for `__getattr idx  0.7s (emb 0) | full fr@5=0.50 | eta 0.5 min
+[8/30] Align Session.get parameters with requests.get (#7 idx  0.8s (emb 0) | full fr@5=1.00 | eta 0.5 min
+[9/30] Port bpo-39057 to Requests (#7427)                 idx  0.9s (emb 0) | full fr@5=0.00 | eta 0.5 min
+[10/30] Parameterize SupportsItems to handle Mapping key i idx  1.1s (emb 0) | full fr@5=1.00 | eta 0.5 min
+[11/30] sessions: fix hooks type (#7425)                   idx  0.9s (emb 0) | full fr@5=0.50 | eta 0.5 min
+[12/30] Preserve leading slashes in request path_url (#731 idx  0.9s (emb 0) | full fr@5=1.00 | eta 0.5 min
+[13/30] Fix remaining typos (#7395)                        idx  1.3s (emb 0) | full fr@5=0.50 | eta 0.5 min
+[14/30] Clarify decode_unicode behaviour in iter_{content, idx  0.8s (emb 0) | full fr@5=1.00 | eta 0.5 min
+[15/30] Move DigestAuth hash algorithms to use usedforsecu idx  1.0s (emb 0) | full fr@5=1.00 | eta 0.4 min
+[16/30] Prevent Response self-reference in redirect histor idx  0.9s (emb 0) | full fr@5=0.50 | eta 0.4 min
+[17/30] Fix malformed value parsing for Content-Type (#730 idx  0.9s (emb 0) | full fr@5=1.00 | eta 0.4 min
+[18/30] Fix cosmetic header validity parsing regex (#7308) idx  1.0s (emb 0) | full fr@5=0.50 | eta 0.4 min
+[19/30] Remove unused extraction call (#7292)              idx  0.9s (emb 0) | full fr@5=0.00 | eta 0.3 min
+[20/30] Update docstring for Session.verify to include str idx  1.1s (emb 0) | full fr@5=1.00 | eta 0.3 min
+[21/30] Fix empty netrc entry usage (#7205)                idx  0.8s (emb 0) | full fr@5=1.00 | eta 0.3 min
+[22/30] Revert caching a default SSLContext (#6767)        idx  1.2s (emb 0) | full fr@5=1.00 | eta 0.2 min
+[23/30] Add more tests to prevent regression of CVE 2024 4 idx  1.0s (emb 0) | full fr@5=1.00 | eta 0.2 min
+[24/30] Only use hostname to do netrc lookup instead of ne idx  1.0s (emb 0) | full fr@5=1.00 | eta 0.2 min
+[25/30] Update models.py                                   idx  1.0s (emb 0) | full fr@5=1.00 | eta 0.2 min
+[26/30] Update src/requests/models.py                      idx  0.7s (emb 0) | full fr@5=1.00 | eta 0.1 min
+[27/30] Don't create default SSLContext if ssl module isn' idx  0.6s (emb 0) | full fr@5=1.00 | eta 0.1 min
+[28/30] Don't use default SSLContext with custom poolmanag idx  0.6s (emb 0) | full fr@5=1.00 | eta 0.1 min
+[29/30] Allow for overriding of specific pool key params   idx  0.7s (emb 0) | full fr@5=1.00 | eta 0.0 min
+[30/30] Add deprecation warning                            idx  1.0s (emb 0) | full fr@5=0.00 | eta 0.0 min
+wrote results/v2/unixcoder/retrieval_requests_rows.csv

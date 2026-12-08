@@ -23,15 +23,23 @@ function PlanView({ plan }) {
           {plan.files_to_read.map(f => <code key={f} className="chip">{f}</code>)}
         </div>
       )}
+      {plan.confidence !== undefined && (
+        <div className="plan-row">
+          <strong>Confidence:</strong>{' '}
+          <code className={`chip ${plan.confident ? 'edit' : ''}`}>
+            {plan.confident ? 'high' : 'low - leads only, verify before editing'} ({plan.confidence})
+          </code>
+        </div>
+      )}
       <div className="plan-section">
-        <strong>Edit targets</strong>
+        <strong>{plan.confident === false ? 'Candidate symbols' : 'Edit targets'}</strong>
         {plan.edit_targets.map(t => (
           <details key={t.node_id} className="target">
             <summary>
-              <code>{t.file}</code> :: <b>{t.symbol}</b> <span className="muted">lines {t.lines} · score {t.score}</span>
+              <code>{t.file}</code> :: <b>{t.symbol}</b> <span className="muted">lines {t.lines} · score {t.score}{t.level && ` · ${t.level}`}</span>
               <div className="muted why">{t.why}</div>
             </summary>
-            <pre>{t.code}</pre>
+            <pre>{t.level === 'signature' ? `open lines ${t.lines} (left out to fit the token budget)` : (t.rendered || t.code)}</pre>
           </details>
         ))}
       </div>
@@ -47,10 +55,10 @@ function PlanView({ plan }) {
       )}
       {plan.related.length > 0 && (
         <details className="plan-section">
-          <summary><strong>Related context (signatures only)</strong></summary>
+          <summary><strong>Related context</strong></summary>
           <ul>
             {plan.related.map(x => (
-              <li key={x.node_id}><code>{x.file}</code> :: {x.symbol} <span className="muted">lines {x.lines}</span> — <code>{x.signature}</code></li>
+              <li key={x.node_id}><code>{x.file}</code> :: {x.symbol} <span className="muted">lines {x.lines}{x.level && x.level !== 'signature' && ` · ${x.level} code in brief`}</span> — <code>{x.signature}</code></li>
             ))}
           </ul>
         </details>

@@ -1,0 +1,9 @@
+
+=== werkzeug[3] baseline: deprecate `Response.freeze`
+   cost $0.01  turns 9  wall 19.4s  in=10 cache_read=150957 cache_new=11145 out=2618
+   tools {'Grep': 2, 'Read': 3, 'Edit': 3}
+   edited ['CHANGES.rst', 'src/werkzeug/wrappers/response.py'] file_hit=1 func_hit=1
+
+=== werkzeug[3] gated: deprecate `Response.freeze`
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 12935.75it/s]

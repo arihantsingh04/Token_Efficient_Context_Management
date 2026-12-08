@@ -171,7 +171,7 @@ def chat(request: QueryRequest):
     context, ranked, stats = "", [], {}
     if engine.is_indexed:
         ranked = engine.retrieve(request.query, request.top_k)
-        context = engine.compress_context(ranked)
+        context = engine.compress_context(ranked, query=request.query)
         stats = engine.token_stats(ranked, context)
 
     if not LLM_API_KEY:

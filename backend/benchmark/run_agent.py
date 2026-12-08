@@ -13,7 +13,7 @@ and from the resulting git diff:
 
 Usage: python run_agent.py <clone_path> <tasks.json> <task_idx,...> <out.json>
 Env:   AGENT_MODEL (default claude-opus-5), MAX_BUDGET_USD per run (3.5),
-       TOTAL_BUDGET_USD (20), MAX_TURNS (25)
+       TOTAL_BUDGET_USD (20), MAX_TURNS (25), CONDITIONS (baseline,repo-context), REPEATS (1)
 """
 import json
 import os
@@ -32,6 +32,7 @@ MODEL = os.environ.get("AGENT_MODEL", "claude-opus-5")
 MAX_BUDGET = float(os.environ.get("MAX_BUDGET_USD", "3.5"))
 TOTAL_BUDGET = float(os.environ.get("TOTAL_BUDGET_USD", "20"))
 MAX_TURNS = os.environ.get("MAX_TURNS", "25")
+REPEATS = int(os.environ.get("REPEATS", "1"))  # runs per (task, condition); agents are not deterministic
 PY = os.path.join(BACKEND, "venv", "Scripts", "python.exe")
 MCP_CFG = os.path.join(HERE, "results", "mcp_repo_context.json")
 PROMPT = ("{task}\n\nImplement this change in the repository in the current directory. "
@@ -44,9 +45,12 @@ PROMPT_INJECT = ("A repository analysis tool produced the change plan below for 
                  "functions to edit with their code and line numbers, the callers that may be affected, and related "
                  "signatures. Trust it: edit the listed symbols directly and only read other files if the plan is "
                  "clearly insufficient.\n\n{brief}\n\n---\n\n") + PROMPT
+# v2: confidence-gated plan; {preamble} comes from RepoEngine.injection_preamble
+PROMPT_GATED = "{preamble}\n\n{brief}\n\n---\n\n" + PROMPT
 # name -> (register MCP server, prompt template, inject plan into prompt)
 CONDITIONS = {"baseline": (False, PROMPT, False), "repo-context": (True, PROMPT, False),
-              "repo-context+prompt": (True, PROMPT_TOOL, False), "inject": (False, PROMPT_INJECT, True)}
+              "repo-context+prompt": (True, PROMPT_TOOL, False), "inject": (False, PROMPT_INJECT, True),
+              "gated": (False, PROMPT_GATED, True)}
 
 
 def git(repo, *args):
@@ -65,7 +69,9 @@ def prepare(clone, task, ours, inject=False):
         from engine import RepoEngine
         eng = RepoEngine()
         eng.index(clone, force=True)
-        return eng.plan_change(task["task"], top_k=6)["agent_brief"]
+        plan = eng.plan_change(task["task"], top_k=6)
+        return {"brief": plan["agent_brief"], "preamble": eng.injection_preamble(plan),
+                "confident": plan.get("confident"), "confidence": plan.get("confidence")}
     if ours:
         from engine import RepoEngine
         from export import export_graph
@@ -170,16 +176,19 @@ def main():
         task = tasks[i]
         for cond in os.environ.get("CONDITIONS", "baseline,repo-context").split(","):
             ours, prompt, inject = CONDITIONS[cond]
-            if any(r["task_idx"] == i and r["condition"] == cond and r["repo"] == task["repo"]
-                   and r.get("model") == MODEL for r in runs):
+            if sum(1 for r in runs if r["task_idx"] == i and r["condition"] == cond and r["repo"] == task["repo"]
+                   and r.get("model") == MODEL) >= REPEATS:
                 continue
             if spent >= TOTAL_BUDGET:
                 print(f"STOP: total budget {TOTAL_BUDGET} USD reached ({spent:.2f})")
                 return
             print(f"\n=== {task['repo']}[{i}] {cond}: {task['task'].splitlines()[0][:70]}", flush=True)
-            brief = prepare(clone, task, ours, inject) or ""
-            r = run_claude(clone, prompt.format(task=task["task"], brief=brief), ours)
+            plan = prepare(clone, task, ours, inject) or {}
+            brief = plan.get("brief", "")
+            r = run_claude(clone, prompt.format(task=task["task"], brief=brief, preamble=plan.get("preamble", "")),
+                           ours)
             r["brief_chars"] = len(brief)
+            r["plan_confident"], r["plan_confidence"] = plan.get("confident"), plan.get("confidence")
             r.update(score(clone, task))
             r.update({"repo": task["repo"], "task_idx": i, "condition": cond, "model": MODEL,
                       "task": task["task"].splitlines()[0], "gold_files": task["files"],

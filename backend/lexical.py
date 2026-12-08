@@ -37,6 +37,8 @@ class BM25Index:
         self.doc_lens = []
         self.df = Counter()
         self.avg_len = 0.0
+        self._total_len = 0
+        self._postings = None  # term -> [doc index]; built lazily, dropped on add
 
     def add(self, doc_id, text):
         toks = tokenize(text)
@@ -46,27 +48,42 @@ class BM25Index:
         self.doc_lens.append(len(toks))
         for t in tf:
             self.df[t] += 1
-        self.avg_len = sum(self.doc_lens) / len(self.doc_lens)
+        # Running total keeps add() O(len(text)); re-summing every length made
+        # indexing quadratic in the number of symbols.
+        self._total_len += len(toks)
+        self.avg_len = self._total_len / len(self.doc_lens)
+        self._postings = None
+
+    def _build_postings(self):
+        self._postings = {}
+        for i, tf in enumerate(self.doc_tfs):
+            for t in tf:
+                self._postings.setdefault(t, []).append(i)
 
     def search(self, query, top_k=10):
-        """Return [(doc_id, score)] with scores normalised to 0..1."""
+        """Return [(doc_id, score)] with scores normalised to 0..1.
+
+        Scores only the documents that contain a query term (inverted index)
+        instead of every document, so latency follows the posting lists, not
+        the repository size."""
         if not self.doc_ids:
             return []
+        if self._postings is None:
+            self._build_postings()
         q = tokenize(query)
         n = len(self.doc_ids)
-        scores = []
-        for i, tf in enumerate(self.doc_tfs):
-            s = 0.0
-            for t in q:
-                if t not in tf:
-                    continue
-                idf = math.log(1 + (n - self.df[t] + 0.5) / (self.df[t] + 0.5))
-                denom = tf[t] + self.k1 * (1 - self.b + self.b * self.doc_lens[i] / max(self.avg_len, 1))
-                s += idf * tf[t] * (self.k1 + 1) / denom
-            if s > 0:
-                scores.append((self.doc_ids[i], s))
-        scores.sort(key=lambda x: -x[1])
-        top = scores[:top_k]
+        acc = {}
+        for t in q:
+            postings = self._postings.get(t)
+            if not postings:
+                continue
+            idf = math.log(1 + (n - self.df[t] + 0.5) / (self.df[t] + 0.5))
+            for i in postings:
+                tf = self.doc_tfs[i][t]
+                denom = tf + self.k1 * (1 - self.b + self.b * self.doc_lens[i] / max(self.avg_len, 1))
+                acc[i] = acc.get(i, 0.0) + idf * tf * (self.k1 + 1) / denom
+        scores = sorted(((s, i) for i, s in acc.items() if s > 0), key=lambda x: (-x[0], x[1]))
+        top = [(self.doc_ids[i], s) for s, i in scores[:top_k]]
         if not top:
             return []
         mx = top[0][1]
@@ -84,4 +101,5 @@ class BM25Index:
         idx.doc_lens = d["doc_lens"]
         idx.df = Counter(d["df"])
         idx.avg_len = d["avg_len"]
+        idx._total_len = sum(idx.doc_lens)
         return idx

@@ -1,0 +1,456 @@
+[
+ {
+  "repo": "starlette",
+  "sha": "a85a5c36d7797f8a0816cc8a4de87a28938891e3",
+  "parent": "6b8b6126b87333e584fabbf15a880628d540ac48",
+  "task": "Substitute URL path parameters in a single pass (#3725)",
+  "files": [
+   "starlette/routing.py",
+   "tests/test_routing.py"
+  ],
+  "functions": [
+   "starlette/routing.py::replace_params"
+  ],
+  "changed_lines": 29
+ },
+ {
+  "repo": "starlette",
+  "sha": "6b8b6126b87333e584fabbf15a880628d540ac48",
+  "parent": "b973efd6156af397253815ecfdd11f37f2b5d1fd",
+  "task": "Finalize URL-encoded form parsing at stream exhaustion (#3599)",
+  "files": [
+   "starlette/formparsers.py",
+   "tests/test_formparsers.py"
+  ],
+  "functions": [
+   "starlette/formparsers.py::FormParser.parse",
+   "tests/test_formparsers.py::test_form_message_is_deprecated"
+  ],
+  "changed_lines": 17
+ },
+ {
+  "repo": "starlette",
+  "sha": "b973efd6156af397253815ecfdd11f37f2b5d1fd",
+  "parent": "d7731e02c1eb2aaf40870d7cbec6b433330fc411",
+  "task": "Build URL-encoded form fields in parser callbacks (#3724)",
+  "files": [
+   "starlette/formparsers.py",
+   "tests/test_formparsers.py"
+  ],
+  "functions": [
+   "starlette/formparsers.py::FormParser.__init__",
+   "starlette/formparsers.py::FormParser.on_end",
+   "starlette/formparsers.py::FormParser.on_field_data",
+   "starlette/formparsers.py::FormParser.on_field_end",
+   "starlette/formparsers.py::FormParser.on_field_name",
+   "starlette/formparsers.py::FormParser.on_field_start",
+   "starlette/formparsers.py::FormParser.parse",
+   "tests/test_formparsers.py::test_multipart_closes_tempfile_on_oserror",
+   "tests/test_formparsers.py::test_urlencoded_limits_stop_parsing_within_a_single_chunk"
+  ],
+  "changed_lines": 72
+ },
+ {
+  "repo": "starlette",
+  "sha": "d7731e02c1eb2aaf40870d7cbec6b433330fc411",
+  "parent": "fb3e818178da3e0c52fda3d28f87995009cae7f0",
+  "task": "Compare `FormData` with repeated uploads without raising `TypeError` (#3619)",
+  "files": [
+   "starlette/datastructures.py",
+   "tests/test_datastructures.py"
+  ],
+  "functions": [
+   "starlette/datastructures.py::ImmutableMultiDict.__eq__"
+  ],
+  "changed_lines": 14
+ },
+ {
+  "repo": "starlette",
+  "sha": "fb3e818178da3e0c52fda3d28f87995009cae7f0",
+  "parent": "fc23aa1bca569a71aeb373d7c8ebd71c015591db",
+  "task": "Compare remaining `Match` members by identity in routing (#3722)",
+  "files": [
+   "starlette/routing.py"
+  ],
+  "functions": [
+   "starlette/routing.py::BaseRoute.__call__",
+   "starlette/routing.py::Router.app"
+  ],
+  "changed_lines": 4
+ },
+ {
+  "repo": "starlette",
+  "sha": "fc23aa1bca569a71aeb373d7c8ebd71c015591db",
+  "parent": "fe000fb0514e09d12758fbf60392f3e75ca72b04",
+  "task": "Compare `Match` members by identity in `Router.app` (#3665)",
+  "files": [
+   "starlette/routing.py"
+  ],
+  "functions": [
+   "starlette/routing.py::Router.app"
+  ],
+  "changed_lines": 4
+ },
+ {
+  "repo": "starlette",
+  "sha": "1a01a023dcaa9bf209aaadd188838c88ab0444c5",
+  "parent": "8ec9638ffc211b4561366ce634a4770acf26695c",
+  "task": "Clear exc.__traceback__ after handled exceptions to prevent memory leak (#3205)",
+  "files": [
+   "starlette/_exception_handler.py",
+   "tests/test_exceptions.py"
+  ],
+  "functions": [
+   "starlette/_exception_handler.py::wrap_app_handling_exceptions.wrapped_app",
+   "tests/test_exceptions.py::test_handlers_annotations"
+  ],
+  "changed_lines": 15
+ },
+ {
+  "repo": "starlette",
+  "sha": "8ec9638ffc211b4561366ce634a4770acf26695c",
+  "parent": "2ec33ec5efecdfbf1732c7c282a3f34e263bef5e",
+  "task": "Strip only matching outer quotes from `Config` env file values (#3720)",
+  "files": [
+   "starlette/config.py",
+   "tests/test_config.py"
+  ],
+  "functions": [
+   "starlette/config.py::Config._read_file",
+   "tests/test_config.py::test_config_with_encoding"
+  ],
+  "changed_lines": 15
+ },
+ {
+  "repo": "starlette",
+  "sha": "438cbeda1a2e3b315a82e206cbc007626a96f2ad",
+  "parent": "61123a5c76ebb9d5786758008945c4fbbb380bf6",
+  "task": "Strip `root_path` from `PATH_INFO` only at a segment boundary in `WSGIMiddleware` (#3718)",
+  "files": [
+   "starlette/middleware/wsgi.py",
+   "tests/middleware/test_wsgi.py"
+  ],
+  "functions": [
+   "starlette/middleware/wsgi.py::build_environ",
+   "tests/middleware/test_wsgi.py::test_build_environ_encoding"
+  ],
+  "changed_lines": 24
+ },
+ {
+  "repo": "starlette",
+  "sha": "61123a5c76ebb9d5786758008945c4fbbb380bf6",
+  "parent": "1a3a401c0d33920b7c8b1541fb89784976a41a96",
+  "task": "Check NaN and infinity before sign in `FloatConvertor.to_string` (#3716)",
+  "files": [
+   "starlette/convertors.py"
+  ],
+  "functions": [
+   "starlette/convertors.py::FloatConvertor.to_string"
+  ],
+  "changed_lines": 2
+ },
+ {
+  "repo": "starlette",
+  "sha": "dc20b216f065af3a487722141da9a29dcac388d1",
+  "parent": "1840c9dd3bda5bd0beb5a26b2a7bc797a0f91a2a",
+  "task": "Ignore `Range` on non-GET/HEAD requests in `FileResponse` (#3679)",
+  "files": [
+   "starlette/responses.py",
+   "tests/test_responses.py"
+  ],
+  "functions": [
+   "starlette/responses.py::FileResponse.__call__"
+  ],
+  "changed_lines": 9
+ },
+ {
+  "repo": "starlette",
+  "sha": "750dc33efe2a3076fc6a69235b02a331c467bc09",
+  "parent": "414af4f6b95cbf1cbc43746dc84058a3394e989c",
+  "task": "Preserve all `Vary` headers in `MutableHeaders.add_vary_header` (#3675)",
+  "files": [
+   "starlette/datastructures.py",
+   "tests/middleware/test_gzip.py"
+  ],
+  "functions": [
+   "starlette/datastructures.py::MutableHeaders.add_vary_header"
+  ],
+  "changed_lines": 22
+ },
+ {
+  "repo": "starlette",
+  "sha": "a579222b161e5407cd311c32648ed7c845bda4a4",
+  "parent": "6b11cd7df52dc80a5565ccde79d319729d84e92c",
+  "task": "Include `HEAD` in the `Allow` header of `HTTPEndpoint` 405 responses (#3585)",
+  "files": [
+   "starlette/endpoints.py",
+   "tests/test_endpoints.py"
+  ],
+  "functions": [
+   "starlette/endpoints.py::HTTPEndpoint.__init__",
+   "starlette/endpoints.py::HTTPEndpoint.dispatch",
+   "tests/test_endpoints.py::test_http_endpoint_does_not_dispatch_non_verb_method",
+   "tests/test_endpoints.py::test_http_endpoint_route_method"
+  ],
+  "changed_lines": 20
+ },
+ {
+  "repo": "starlette",
+  "sha": "b7901fb908f0c6c3b8b6e495517cea6b2e77e66b",
+  "parent": "3214cd069e1b3c11628d172df387ded973934db2",
+  "task": "Use byte length for typed `memoryview` response bodies (#3622)",
+  "files": [
+   "starlette/responses.py",
+   "tests/test_responses.py"
+  ],
+  "functions": [
+   "starlette/responses.py::Response.render"
+  ],
+  "changed_lines": 20
+ },
+ {
+  "repo": "starlette",
+  "sha": "3214cd069e1b3c11628d172df387ded973934db2",
+  "parent": "7b2948fe7b7fff28bb018607d54cd4dfa518910e",
+  "task": "Escape path delimiters and leading `//` when building URLs (#3671)",
+  "files": [
+   "starlette/datastructures.py",
+   "tests/test_datastructures.py",
+   "tests/test_routing.py"
+  ],
+  "functions": [
+   "starlette/datastructures.py::URL.__init__",
+   "starlette/datastructures.py::URLPath.__new__"
+  ],
+  "changed_lines": 31
+ },
+ {
+  "repo": "starlette",
+  "sha": "5b544ced7345d8b2315419ecaded4b52bffe6b76",
+  "parent": "96d5023c55b29224edb8d684868c49f681d079a9",
+  "task": "Send response start immediately when GZipMiddleware cannot compress (#3631)",
+  "files": [
+   "starlette/middleware/gzip.py",
+   "tests/middleware/test_gzip.py"
+  ],
+  "functions": [
+   "starlette/middleware/gzip.py::IdentityResponder.send_with_compression",
+   "tests/middleware/test_gzip.py::test_gzip_excluded_content_type_trailers"
+  ],
+  "changed_lines": 33
+ },
+ {
+  "repo": "starlette",
+  "sha": "96d5023c55b29224edb8d684868c49f681d079a9",
+  "parent": "0a15da395d13e8eb6ecadeb6f4928d7d7c493fc8",
+  "task": "Emit `Max-Age=0` on session cookie when `max_age=0` (#3651)",
+  "files": [
+   "starlette/middleware/sessions.py",
+   "tests/middleware/test_session.py"
+  ],
+  "functions": [
+   "starlette/middleware/sessions.py::SessionMiddleware.__call__.send_wrapper"
+  ],
+  "changed_lines": 13
+ },
+ {
+  "repo": "starlette",
+  "sha": "0a15da395d13e8eb6ecadeb6f4928d7d7c493fc8",
+  "parent": "ff5b4df55ac4ac625582ecc446c850200c91ae64",
+  "task": "Include allowed methods in StaticFiles 405 responses (#3640)",
+  "files": [
+   "starlette/staticfiles.py",
+   "tests/test_staticfiles.py"
+  ],
+  "functions": [
+   "starlette/staticfiles.py::StaticFiles.get_response",
+   "tests/test_staticfiles.py::test_staticfiles_post"
+  ],
+  "changed_lines": 3
+ },
+ {
+  "repo": "starlette",
+  "sha": "ff5b4df55ac4ac625582ecc446c850200c91ae64",
+  "parent": "7cb2f09c1858ea1400afbd355a900ce14d720533",
+  "task": "Close `Request.stream()` generators with `aclosing` (#3628)",
+  "files": [
+   "starlette/middleware/base.py",
+   "starlette/requests.py",
+   "tests/middleware/test_base.py"
+  ],
+  "functions": [
+   "starlette/middleware/base.py::_CachedRequest.__init__",
+   "starlette/middleware/base.py::_CachedRequest.wrapped_receive",
+   "starlette/requests.py::Request._get_form",
+   "starlette/requests.py::Request.body",
+   "tests/middleware/test_base.py::test_multiple_middlewares_stacked_client_disconnected.receive",
+   "tests/middleware/test_base.py::test_poll_for_disconnect_repeated.receive",
+   "tests/middleware/test_base.py::test_read_request_stream_in_dispatch_wrapping_app_calls_body.ConsumingMiddleware.dispatch",
+   "tests/middleware/test_base.py::test_read_request_stream_in_dispatch_wrapping_app_calls_body.endpoint"
+  ],
+  "changed_lines": 80
+ },
+ {
+  "repo": "starlette",
+  "sha": "7cb2f09c1858ea1400afbd355a900ce14d720533",
+  "parent": "c67ca4eeef171c679074f4ebc579ee5dbd657aa8",
+  "task": "Mark sessions as accessed when popping existing keys (#3186)",
+  "files": [
+   "starlette/middleware/sessions.py",
+   "tests/middleware/test_session.py"
+  ],
+  "functions": [
+   "starlette/middleware/sessions.py::Session.pop",
+   "tests/middleware/test_session.py::test_session_tracks_modification"
+  ],
+  "changed_lines": 5
+ },
+ {
+  "repo": "starlette",
+  "sha": "b2e8750b4aaa183553d32a61cf553bef8d406465",
+  "parent": "48e657ab0cd17f2cea3c944995f4dce91e4f9c39",
+  "task": "Bracket IPv6 hostnames in `URL.replace()` (#3617)",
+  "files": [
+   "starlette/datastructures.py",
+   "tests/test_datastructures.py"
+  ],
+  "functions": [
+   "starlette/datastructures.py::URL.replace",
+   "tests/test_datastructures.py::test_url"
+  ],
+  "changed_lines": 15
+ },
+ {
+  "repo": "starlette",
+  "sha": "48e657ab0cd17f2cea3c944995f4dce91e4f9c39",
+  "parent": "6beaa2e39d3381e1d7ddb89d4cc7cbb8c7ac0961",
+  "task": "Resolve multipart charset before parsing fields (#3618)",
+  "files": [
+   "starlette/formparsers.py",
+   "tests/test_formparsers.py"
+  ],
+  "functions": [
+   "starlette/formparsers.py::MultiPartParser.parse"
+  ],
+  "changed_lines": 36
+ },
+ {
+  "repo": "starlette",
+  "sha": "6beaa2e39d3381e1d7ddb89d4cc7cbb8c7ac0961",
+  "parent": "ee93d2960b52c4e7c4a7abd40eb50773f7fad01e",
+  "task": "Preserve response trailers through GZipMiddleware (#3565)",
+  "files": [
+   "starlette/middleware/gzip.py",
+   "tests/middleware/test_gzip.py"
+  ],
+  "functions": [
+   "starlette/middleware/gzip.py::IdentityResponder.send_with_compression",
+   "tests/middleware/test_gzip.py::test_gzip_cleared_exclude_content_types.app",
+   "tests/middleware/test_gzip.py::test_gzip_responder_normalizes_content_types"
+  ],
+  "changed_lines": 59
+ },
+ {
+  "repo": "starlette",
+  "sha": "2284ff008cef127b5cd48722ed97bc65a45c7568",
+  "parent": "85c3b7434fd6b58596486dbe93cfe605ee358881",
+  "task": "Stop file transfers when HTTP clients disconnect (#3523)",
+  "files": [
+   "starlette/responses.py",
+   "tests/test_responses.py"
+  ],
+  "functions": [
+   "starlette/responses.py::FileResponse.__call__",
+   "starlette/responses.py::FileResponse._handle_multiple_ranges",
+   "starlette/responses.py::FileResponse._handle_simple",
+   "starlette/responses.py::FileResponse._handle_single_range",
+   "tests/test_responses.py::test_file_response_multi_small_chunk_size.receive"
+  ],
+  "changed_lines": 180
+ },
+ {
+  "repo": "starlette",
+  "sha": "85c3b7434fd6b58596486dbe93cfe605ee358881",
+  "parent": "56d8858633c8e04113a231ddaf3e47acf1e3516d",
+  "task": "Ignore Range when If-Range contains a weak ETag (#3567)",
+  "files": [
+   "starlette/responses.py",
+   "tests/test_responses.py"
+  ],
+  "functions": [
+   "starlette/responses.py::FileResponse._should_use_range"
+  ],
+  "changed_lines": 17
+ },
+ {
+  "repo": "starlette",
+  "sha": "9774b08ef457e91e37e38c8a1abbfa3510427f21",
+  "parent": "ba504c555fbd6d02ea584c295667185a10453700",
+  "task": "Stop multipart range responses on unexpected EOF (#3583)",
+  "files": [
+   "starlette/responses.py",
+   "tests/test_responses.py"
+  ],
+  "functions": [
+   "starlette/responses.py::FileResponse._handle_multiple_ranges",
+   "tests/test_responses.py::test_file_response_multi_small_chunk_size"
+  ],
+  "changed_lines": 23
+ },
+ {
+  "repo": "starlette",
+  "sha": "4fe55eb2649e74fb01472bad9a1bc54fc3495904",
+  "parent": "1f08daf1627c866a4244418ea6da673d272fc8bb",
+  "task": "Preserve `FileResponse` status for range requests (#3568)",
+  "files": [
+   "starlette/responses.py",
+   "tests/test_responses.py"
+  ],
+  "functions": [
+   "starlette/responses.py::FileResponse.__call__"
+  ],
+  "changed_lines": 24
+ },
+ {
+  "repo": "starlette",
+  "sha": "1f08daf1627c866a4244418ea6da673d272fc8bb",
+  "parent": "57de5fa9c2a98089a78d32d560e9b23e62560d5f",
+  "task": "Mark OpenTelemetryMiddleware as experimental (#3574)",
+  "files": [
+   "starlette/middleware/opentelemetry.py"
+  ],
+  "functions": [
+   "starlette/middleware/opentelemetry.py::OpenTelemetryMiddleware"
+  ],
+  "changed_lines": 3
+ },
+ {
+  "repo": "starlette",
+  "sha": "57de5fa9c2a98089a78d32d560e9b23e62560d5f",
+  "parent": "03f12b7fcf0a3e21a8da648ca0900c79472e9efe",
+  "task": "Support HTTP response trailers in TestClient (#3563)",
+  "files": [
+   "starlette/testclient.py",
+   "tests/test_testclient.py"
+  ],
+  "functions": [
+   "starlette/testclient.py::_TestClientTransport.handle_request.send",
+   "tests/test_testclient.py::test_timeout_deprecation"
+  ],
+  "changed_lines": 112
+ },
+ {
+  "repo": "starlette",
+  "sha": "03f12b7fcf0a3e21a8da648ca0900c79472e9efe",
+  "parent": "76fd00f1e293990ea41555946a6b0f58901eaca1",
+  "task": "Allow HTTPException to use non-standard status codes (#3545)",
+  "files": [
+   "starlette/exceptions.py",
+   "tests/test_exceptions.py"
+  ],
+  "functions": [
+   "starlette/exceptions.py::HTTPException.__init__"
+  ],
+  "changed_lines": 15
+ }
+]

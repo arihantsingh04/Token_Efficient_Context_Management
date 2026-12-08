@@ -39,6 +39,21 @@ class ImportResolver:
                 d = posixpath.dirname(noext)
                 if d:
                     self.by_noext.setdefault(d, f)
+        # Segment-aligned suffix indexes: "c", "b/c", "a/b/c" -> entries whose path ends
+        # that way, in insertion order. Suffix lookups used to scan every file for every
+        # import (186M str.endswith calls to index django); now each is a dict hit.
+        self._suf_noext = self._suffix_index(self.by_noext.items())
+        self._suf_rel = self._suffix_index(self.by_rel.items())
+        self._suf_dir = self._suffix_index((d, d) for d in self.by_dir)
+
+    @staticmethod
+    def _suffix_index(items):
+        idx = {}
+        for k, f in items:
+            parts = k.split("/")
+            for i in range(len(parts)):
+                idx.setdefault("/".join(parts[i:]), []).append((k, f))
+        return idx
 
     def _lookup(self, key):
         key = posixpath.normpath(key).lstrip("./")
@@ -48,7 +63,7 @@ class ImportResolver:
 
     def _package(self, key):
         """A directory imported as a package (Go): its representative file."""
-        hits = [d for d in self.by_dir if d == key or d.endswith("/" + key)]
+        hits = [d for d, _ in self._suf_dir.get(key, ())]
         if len(hits) != 1:
             return None
         files = sorted(self.by_dir[hits[0]])
@@ -60,9 +75,9 @@ class ImportResolver:
 
     def _suffix(self, key, importer_rel):
         """Unique (or nearest to the importer) file whose path ends with /key."""
-        hits = [(k, f) for k, f in self.by_noext.items() if k == key or k.endswith("/" + key)]
+        hits = self._suf_noext.get(key, [])
         if not hits:
-            hits = [(k, f) for k, f in self.by_rel.items() if k == key or k.endswith("/" + key)]
+            hits = self._suf_rel.get(key, [])
         if not hits:
             return self._package(key) if "/" in key else None
         if len(hits) == 1:

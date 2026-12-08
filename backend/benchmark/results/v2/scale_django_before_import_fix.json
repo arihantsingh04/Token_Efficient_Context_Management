@@ -1,0 +1,19 @@
+{
+ "repo": "django",
+ "files": 3399,
+ "symbols": 45073,
+ "loc_chars": 20106889,
+ "cold_s": 11536.7,
+ "warm_s": 41.0,
+ "load_s": 3.75,
+ "incr_s": 41.07,
+ "incr_embedded": 1,
+ "bm25_ms": 55.87,
+ "bm25_scan_ms": 67.97,
+ "dense_ms": 7.16,
+ "plan_ms": 98.93,
+ "peak_mb": 1470,
+ "synthetic_embeddings": true,
+ "parse_index_s": 42.7,
+ "embed_s_est": 11494.0
+}

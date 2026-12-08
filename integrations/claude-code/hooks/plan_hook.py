@@ -61,13 +61,17 @@ def main():
         return
     brief = plan["agent_brief"]
     st = plan.get("token_stats", {})
-    ctx = ("DepContext change plan for this request (auto-generated from the repository's dependency graph; "
+    # Directive wording only for a confident plan; a low-confidence plan arrives
+    # as a short list of leads so a wrong guess does not stop the agent exploring.
+    preamble = plan.get("preamble") or ("Edit the listed symbols directly; read other files only if the plan "
+                                        "is clearly insufficient.")
+    kind = "change plan" if plan.get("confident", True) else "low-confidence leads"
+    ctx = (f"DepContext {kind} for this request (auto-generated from the repository's dependency graph; "
            f"{st.get('context_tokens', '?')} tokens instead of {st.get('full_files_tokens', '?')} for the files in full). "
-           "Edit the listed symbols directly; read other files only if the plan is clearly insufficient. "
-           "Ignore it if the request is not a code change.\n\n" + brief)
+           f"{preamble} Ignore it if the request is not a code change.\n\n" + brief)
     files = plan.get("files_to_edit", [])
     # visible trace for the user: a status line in the conversation and a file they can open
-    msg = (f"DepContext: change plan injected - {len(plan['edit_targets'])} edit target(s) in "
+    msg = (f"DepContext: {kind} injected - {len(plan['edit_targets'])} edit target(s) in "
            f"{', '.join(files[:3])}{' ...' if len(files) > 3 else ''}; "
            f"{st.get('context_tokens', '?')} tokens instead of {st.get('full_files_tokens', '?')} "
            f"({st.get('token_reduction_percent', '?')}% less). Full plan: .repo-context/last_plan.md")

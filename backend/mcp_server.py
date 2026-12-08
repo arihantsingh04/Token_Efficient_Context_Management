@@ -114,7 +114,7 @@ def search_code(query: str, repo_path: str = "", top_k: int = 6) -> str:
     ranked = engine.retrieve(query, top_k)
     if not ranked:
         return "No relevant code found for that query."
-    context = engine.compress_context(ranked)
+    context = engine.compress_context(ranked, query=query)
     s = engine.token_stats(ranked, context)
     return (f"{context}\n\n---\n[{s['context_tokens']} tokens sent vs "
             f"{s['full_files_tokens']} for full files - {s['token_reduction_percent']}% reduction]")

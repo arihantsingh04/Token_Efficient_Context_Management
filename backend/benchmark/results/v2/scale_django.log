@@ -1,0 +1,3 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 26184.79it/s]
+{"repo": "django", "files": 3399, "symbols": 45073, "loc_chars": 20106889, "cold_s": 42.7, "warm_s": 41.0, "load_s": 3.75, "incr_s": 41.07, "incr_embedded": 1, "bm25_ms": 55.87, "bm25_scan_ms": 67.97, "dense_ms": 7.16, "plan_ms": 98.93, "peak_mb": 1470}

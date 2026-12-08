@@ -1,121 +1,116 @@
-# Live demo runbook
+# Live demo runbook (judge panel)
 
-Goal of the demo, in one line: *show that a coding agent given our change plan edits the right function
-with fewer reads and lower cost than the same agent left to search on its own.*
+**The claim to demonstrate, in one line:** given our plan in its prompt, a coding agent does the same job with
+about a quarter fewer turns and a third fewer file reads. It does not get reliably cheaper, and it sometimes
+goes to the wrong place faster.
 
-Total time: about 12 minutes if the index is pre-warmed. Do the prep the day before.
+**Why a judge can trust it:** the judge picks the task, the task is a real commit, the repo is reset to just
+before that commit, and the real commit is the answer key.
 
-## 0. Prep (do this before the audience arrives)
+Total: about 10 minutes. Commands assume PowerShell in `D:\Context_Aware_Repo_Chat\backend`.
 
-1. Backend installed and the model downloaded once:
-   ```powershell
-   cd D:\Context_Aware_Repo_Chat\backend
-   venv\Scripts\python.exe -c "from engine import RepoEngine; RepoEngine()"
-   ```
-2. Pick the demo repository. A 1k to 3k symbol Python project works best (flask, click, or their own).
-   Clone it and **index it once** so the embedding cache is warm; the first index of a 2k-symbol repo on CPU
-   takes ten minutes, the second takes seconds:
-   ```powershell
-   venv\Scripts\python.exe -c "from engine import RepoEngine; print(RepoEngine().index(r'D:\repo_bench\flask'))"
-   ```
-   The embedding cache is shared across paths, so the temporary copy the demo makes later is instant.
-3. Register the MCP server with Claude Code once (any directory):
-   ```powershell
-   claude mcp add repo-context -- D:\Context_Aware_Repo_Chat\backend\venv\Scripts\python.exe D:\Context_Aware_Repo_Chat\backend\mcp_server.py
-   ```
-4. Pick **two tasks** from the repo's git log that touch one function each and whose message reads like a
-   request. Good: "redirect defaults to 303", "preserve declaration order of help option names". Bad: anything
-   that touches tests or three files. Rehearse both; keep the one that behaves.
-5. Check Claude Code is logged in and that `claude -p "say ok" --model claude-haiku-4-5-20251001` returns.
+In every new PowerShell window, first run `$env:HF_HOME = "D:\hf_cache"`. The UniXcoder model is cached
+there (the C: cache was cleared), and without this the first query downloads about 480 MB again.
 
-## 1. The problem (1 minute, talk only)
+## 0. Prep (the day before)
 
-Agents start from nothing on every prompt. Reading a repository in full costs more tokens than the window
-holds; keyword search misses the links between files. Show `docs/figures/fig_tokens.png`: one bar is the
-whole repo at 140k tokens, one is the files a task touches at 70k, one is our brief at 3k.
-
-## 2. Build the map (2 minutes)
-
-In a Claude Code session opened inside the demo repo:
-
-```
-/repo-context
-```
-or, if the skill is not installed, type: *build the repo graph with the repo-context tool*.
-
-What to point at:
-- `.repo-context/GRAPH_REPORT.md` opened in the editor: clusters, hub symbols, entry points, about 1.5k tokens.
-- `CLAUDE.md` got a marked section that tells any future session to read the report and call `plan_change`.
-- Open `.repo-context/graph.html` in a browser. It is static, so nothing shakes. Show:
-  - the cluster regions (files that import or call each other),
-  - type a function name in the search box and press Enter: the map jumps to it,
-  - click it: the panel lists callers and callees; click a caller to jump again,
-  - tick "files only" for the import-level view, untick "calls between files" to declutter.
-
-## 3. Plan a change (2 minutes)
-
-In the same Claude Code session:
-
-```
-Use plan_change for: "<your task>"  (repo_path = this directory) and show me the brief.
-```
-
-What to point at in the reply: the *Files to edit* list, the edit target with its line range and code, the
-*Impacted* list (callers that break), and the last line: `N tokens vs M if you read the involved files in
-full`. Then ask `find_references` on the target function to show impact analysis on its own.
-
-The React UI does the same with a copy button if you prefer a window to a terminal:
-```powershell
-cd backend && venv\Scripts\python.exe main.py
-cd frontend && npm start
-```
-
-## 4. The result that matters (5 minutes)
-
-Run the same task twice through Claude Code on a throwaway copy of the repo, once with only the task and
-once with the plan pasted into the prompt, and print the comparison:
+Run each of these and check the output. All of them were rehearsed on this machine.
 
 ```powershell
-cd D:\Context_Aware_Repo_Chat\backend
-venv\Scripts\python.exe benchmark\demo_inject.py D:\repo_bench\flask "redirect defaults to 303" --model claude-haiku-4-5-20251001
+$env:HF_HUB_OFFLINE = "1"                        # model is cached; do not depend on venue Wi-Fi for it
+venv\Scripts\python.exe test_engine.py           # expect 4 "ok" lines (can take a few minutes; time it now)
+venv\Scripts\python.exe test_languages.py        # expect "OK: ... verified for all languages"
+venv\Scripts\python.exe benchmark\demo_panel.py werkzeug 20 --plan-only   # warms the index
+claude -p "say ok" --model claude-haiku-5-5      # Claude Code logged in
 ```
 
-It takes about a minute per run with Haiku and costs a few cents. Output looks like:
+- Have open in tabs: `docs/figures/fig_v2_compression.png`, `fig_v2_agent.png`, `fig_v2_scale.png`, the paper PDF.
+- Keep `docs/demo_rehearsal.txt` ready. It is the recorded output of the live demo, for use if the internet
+  fails. Say that it is a recording.
+- Close heavy apps. Three or more indexers next to each other crashed this 16 GB laptop.
+- **Never index a new repo live.** A first index takes minutes on CPU.
 
+## 1. The problem (1 min, talk)
+
+Agents start every prompt from nothing, so they spend most of their tokens finding code. Our earlier version
+turned a task into a compact plan, but: compression had no budget, it was only tested on repos we built it on,
+and an agent given the plan as a tool ignored it.
+
+## 2. A judge picks a task (1 min)
+
+```powershell
+venv\Scripts\python.exe benchmark\demo_panel.py --list
 ```
-                            baseline                          with plan
-------------------------------------------------------------------------------------------------
-cost (USD)                  0.091                             0.049
-input tokens (incl. cache)  387,000                           104,000
-turns                       10                                7
-Read/Grep/Glob calls        7                                 3
-files edited                helpers.py, sansio/app.py         helpers.py, sansio/app.py, tests/test_helpers.py
-cost change with plan: -47%   input-token change: -73%
+Shows all 32 study tasks with how each went, including the bad ones. Ask a judge for a repo and a number.
+Tasks from werkzeug or starlette are best, because those repos were never used for tuning.
+
+## 3. The plan, free and instant (2 min)
+
+```powershell
+venv\Scripts\python.exe benchmark\demo_panel.py werkzeug 20 --plan-only
 ```
+Point at: the files and functions to edit with line numbers, callers that may break, the token count against
+the repo size, the confidence value, and at the end the answer key next to what the plan named.
 
-Say what the numbers mean: same fix, fewer reads, less than half the cost. Then show the paper's table
-(`docs/benchmark_report.html`, section 3b) so they see it was not a lucky run: cost fell 32 to 55% on the
-precise tasks for both Haiku and Sonnet.
+## 4. The agent, live (3 min, about 1 cent)
 
-If they ask about the Opus study, answer straight: a frontier agent offered the plan as a *tool* mostly
-ignored it and re-read files anyway, which is why the product now injects the plan instead. That is a
-finding, and it is in the paper.
+```powershell
+venv\Scripts\python.exe benchmark\demo_panel.py werkzeug 20 --diff
+```
+Runs Claude Code twice, about a minute each. Rehearsal result:
 
-## 5. Questions you will get
+| | task only | with plan |
+|---|---|---|
+| turns | 18 | 13 |
+| reads/searches | 9 | 6 |
+| wall time | 55.7 s | 40.8 s |
+| cost | $0.0186 | $0.0108 |
+| edited gold function | yes | yes |
 
-- **"Why not just let the agent grep?"** It does, and it costs ten reads and re-reads the context on every
-  turn. The plan replaces most of those reads. Show the Read/Grep column.
-- **"What if the plan is wrong?"** Then the agent falls back to searching; the plan is 3k tokens, so a miss
-  is cheap. Plan-level file recall is 79% on 120 real commits; a miss costs one extra search.
-- **"Does it work on my language?"** Paper 1 is Python. The parser already handles 16 languages
-  (`backend/languages.py`, `backend/test_languages.py`), which is paper 2.
-- **"How long does indexing take?"** Ten minutes for 2k symbols on a CPU the first time, one second after a
-  commit thanks to the content-hash cache. Never index live on stage.
+**Say this every time:** one run is one sample, and agents are not deterministic. The script prints the study
+average for this task and the paired result over all 32 tasks. Those are the numbers to rely on.
 
-## 6. Things that go wrong
+## 5. Show the failure yourself (1 min, about 1 cent)
 
-- Task too broad -> the plan lists tests and helpers, the agent widens scope, cost goes up. Pick a one-function task.
-- Forgot to pre-index -> ten-minute silence. Run step 0.2.
-- MCP tool "needs permission" in headless runs -> the demo script does not use MCP, so this only affects
-  step 3, where the interactive session will ask you to approve once.
-- Repo has uncommitted changes -> the demo copies HEAD, so commit or stash first.
+```powershell
+venv\Scripts\python.exe benchmark\demo_panel.py werkzeug 6
+```
+In rehearsal the plan run was faster and **edited the wrong file**, while the baseline got it right (study: 3 of
+3 vs 0 of 3). Showing this before anyone asks is the strongest moment of the demo: it is why the plan carries a
+confidence score, and why that score is not a full fix.
+
+## 6. The product and the engineering (2 min)
+
+```powershell
+venv\Scripts\python.exe test_engine.py
+```
+Each `ok` line is a claim from the paper: BM25 identical after the speedup, 400 of 400 vectors kept under 4
+concurrent writers (the old code kept 40), import index identical to a full scan, packer never over budget.
+
+UI, in two terminals:
+```powershell
+venv\Scripts\python.exe main.py
+cd ..\frontend; npm start
+```
+Build Index on `D:\repo_bench\wt_flask` (cached, under a second), switch to plan mode, type
+`redirect defaults to 303`, and show the confidence badge and the targets.
+
+## 7. Questions you will get
+
+| Question | Honest answer |
+|---|---|
+| Is it effective? | At reducing agent work, yes: significant on two models and on held-out repos. At compressing context, yes. At saving money, not reliably. |
+| What was your "sure-shot" improvement? | Raising the candidate pool from 18 to 100. It was significant on our 4 development repos and **did not hold** on held-out repos (MRR 0.427 to 0.433, n.s.). That taught us to hold repos out. |
+| Why are costs flat if tokens fall 17%? | Most input tokens are cheap cache reads. The plan is new text billed at the cache-write rate. |
+| Does fewer reads mean less careful? | Possibly. Correctness dipped (89 to 85%, 97 to 88%), not significantly, and n = 32 cannot rule out a real small loss. |
+| How do you define correct? | The diff touched a function the real commit changed. Tests were not run, so valid alternative fixes count as misses and wrong fixes in the right function count as hits. |
+| Did you run Opus 5.5 or the frontier model on this? | No. The tool study was Opus 5 with the old plan; the prompt study was Haiku and Sonnet 5.5 with the new plan. They are not a controlled comparison. |
+| Is the 3.2 hours for django measured? | Estimated from per-symbol cost on the other repos. Django's other numbers are measured, using placeholder vectors. |
+| Does the plan stay under budget? | The packed code does. Caller and file lists come on top: 43% of plans passed 2,500 tokens, largest 3,254. |
+| Did you cherry-pick the demo task? | Werkzeug 20 is one of the strongest, so let them choose instead. `--list` shows every task. |
+
+## 8. Things that go wrong
+
+- No internet or Claude down: use `--plan-only` (works offline), `test_engine.py`, and `docs/demo_rehearsal.txt`.
+- A live run goes the other way: that happens. Point at the study average the script prints and move on.
+- Hugging Face error on start: set `$env:HF_HUB_OFFLINE = "1"`.

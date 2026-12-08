@@ -9,12 +9,22 @@ import numpy as np
 # essentially the same neighbours for every query). Override with EMBED_MODEL.
 DEFAULT_MODEL = os.environ.get("EMBED_MODEL", "microsoft/unixcoder-base")
 
+# Decoder-based retrieval models: last-token pooling plus the instruction
+# prefixes they were trained with (query side / code side). Plain transformers
+# architectures only - nothing here needs trust_remote_code.
+INSTRUCT_MODELS = {
+    "jinaai/jina-code-embeddings-0.5b": ("Find the most relevant code snippet given the following query:\n",
+                                         "Candidate code snippet:\n"),
+}
+
 
 class EmbeddingEngine:
     def __init__(self, model_name=DEFAULT_MODEL):
         self.model_name = model_name
+        self.query_prefix, self.doc_prefix = INSTRUCT_MODELS.get(model_name, ("", ""))
+        self.last_token = model_name in INSTRUCT_MODELS
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.model = AutoModel.from_pretrained(model_name)
+        self.model = AutoModel.from_pretrained(model_name, dtype=torch.float32)
         self.model.eval()
         self.dimension = self.model.config.hidden_size
         self.reset()
@@ -29,20 +39,26 @@ class EmbeddingEngine:
     def get_embedding(self, text):
         return self.get_embeddings([text])[0]
 
-    def get_embeddings(self, texts, batch_size=16):
+    def get_embeddings(self, texts, batch_size=16, prefix=None):
         """Generate L2-normalised embeddings for a batch of snippets."""
+        prefix = self.doc_prefix if prefix is None else prefix
         all_embeddings = []
         for i in range(0, len(texts), batch_size):
-            batch = texts[i:i + batch_size]
+            batch = [prefix + t for t in texts[i:i + batch_size]]
             inputs = self.tokenizer(batch, return_tensors="pt", truncation=True,
                                     max_length=512, padding=True)
             with torch.no_grad():
                 outputs = self.model(**inputs)
-                # Mean pooling over real tokens only (mask out padding)
-                mask = inputs["attention_mask"].unsqueeze(-1).float()
-                summed = (outputs.last_hidden_state * mask).sum(dim=1)
-                counts = mask.sum(dim=1).clamp(min=1)
-                emb = torch.nn.functional.normalize(summed / counts, dim=-1)
+                mask = inputs["attention_mask"]
+                if self.last_token:
+                    # Last real token of each sequence (works for left or right padding)
+                    last = mask.shape[1] - 1 - mask.flip(dims=[1]).argmax(dim=1)
+                    pooled = outputs.last_hidden_state[torch.arange(mask.shape[0]), last]
+                else:
+                    # Mean pooling over real tokens only (mask out padding)
+                    m = mask.unsqueeze(-1).float()
+                    pooled = (outputs.last_hidden_state * m).sum(dim=1) / m.sum(dim=1).clamp(min=1)
+                emb = torch.nn.functional.normalize(pooled.float(), dim=-1)
             all_embeddings.append(emb.numpy())
         return np.vstack(all_embeddings).astype("float32")
 
@@ -60,7 +76,7 @@ class EmbeddingEngine:
         """Search the FAISS index; similarity is cosine in [-1, 1] (mostly 0..1)."""
         if self.index.ntotal == 0:
             return []
-        query_2d = self.get_embeddings([query])
+        query_2d = self.get_embeddings([query], prefix=self.query_prefix)
         sims, indices = self.index.search(query_2d, min(top_k, self.index.ntotal))
         results = []
         for sim, idx in zip(sims[0], indices[0]):

@@ -8,7 +8,7 @@ Prints cost, tokens, turns, tool calls and the files each run edited, side by
 side. Runs on a temporary `git worktree`, so the real checkout is never touched.
 
 Usage:
-  python demo_inject.py <repo_path> "<task>" [--model claude-haiku-4-5-20251001] [--budget 0.6]
+  python demo_inject.py <repo_path> "<task>" [--model claude-haiku-5-5] [--budget 0.6]
 Requires: the repo is a git checkout with a clean HEAD to copy; Claude Code logged in.
 """
 import json
@@ -38,10 +38,10 @@ def main():
         print(__doc__)
         sys.exit(1)
     repo, task = os.path.abspath(sys.argv[1]), sys.argv[2]
-    os.environ["AGENT_MODEL"] = arg("--model", "claude-haiku-4-5-20251001")
+    os.environ["AGENT_MODEL"] = arg("--model", "claude-haiku-5-5")
     os.environ["MAX_BUDGET_USD"] = arg("--budget", "0.6")
     os.environ["MAX_TURNS"] = arg("--turns", "20")
-    from run_agent import run_claude, PROMPT, PROMPT_INJECT, MODEL  # noqa: E402
+    from run_agent import run_claude, PROMPT, PROMPT_GATED, MODEL  # noqa: E402
     from engine import RepoEngine  # noqa: E402
 
     if git(repo, "rev-parse", "--is-inside-work-tree").returncode != 0:
@@ -68,7 +68,7 @@ def main():
 
         runs = {}
         for cond, prompt in (("baseline", PROMPT.format(task=task)),
-                             ("with plan", PROMPT_INJECT.format(task=task, brief=brief))):
+                             ("with plan", PROMPT_GATED.format(task=task, brief=brief, preamble=plan["preamble"]))):
             git(wt, "checkout", "-q", "--", ".")
             git(wt, "clean", "-fdq")
             print(f"=== {cond} ...", flush=True)
