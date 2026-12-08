@@ -1,8 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
 import './App.css';
+import XRay from './XRay';
 
-const API_BASE = "http://127.0.0.1:8000";
+// Served by the backend at /app (one-click demo) or by `npm start` on port 3000 during development.
+const API_BASE = window.location.port === '3000' ? 'http://127.0.0.1:8000' : window.location.origin;
 
 function PlanView({ plan }) {
   const [copied, setCopied] = useState(false);
@@ -77,16 +79,30 @@ function App() {
   const [query, setQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') ||
+    (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+  const toggleTheme = () => setTheme(t => (t === 'dark' ? 'light' : 'dark'));
+  const [demoRepos, setDemoRepos] = useState([]);
+  const [activeDemo, setActiveDemo] = useState(null);
+
+  useEffect(() => {
+    axios.get(`${API_BASE}/demo_repos`).then(r => setDemoRepos(r.data)).catch(() => {});
+  }, []);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  const handleBuildIndex = async () => {
-    if (!repoPath) return;
+  const handleBuildIndex = async (pathArg) => {
+    const path = typeof pathArg === 'string' ? pathArg : repoPath;
+    if (!path) return;
     setIsBuilding(true);
     try {
-      const res = await axios.post(`${API_BASE}/build_index`, { repo_path: repoPath });
+      const res = await axios.post(`${API_BASE}/build_index`, { repo_path: path });
       const g = res.data.graph || {};
       setMessages([{
         role: 'assistant',
@@ -97,12 +113,19 @@ function App() {
       setIsReady(true);
     } catch (error) {
       const detail = error.response?.data?.detail || 'Make sure the backend is running and the path is correct.';
-      alert("Error building index: " + detail);
+      setMessages([{ role: 'assistant', content: 'Could not index the repository: ' + detail }]);
     }
     setIsBuilding(false);
   };
 
-  const handleReindex = () => { setIsReady(false); setMessages([]); };
+  const handleReindex = () => { setIsReady(false); setMessages([]); setActiveDemo(null); };
+
+  const startDemo = (demo) => {
+    setRepoPath(demo.path);
+    setActiveDemo(demo);
+    setMode('plan');
+    handleBuildIndex(demo.path);
+  };
 
   const handleBuildGraph = async () => {
     setIsLoading(true);
@@ -122,11 +145,12 @@ function App() {
     setIsLoading(false);
   };
 
-  const handleSendMessage = async (e) => {
-    e.preventDefault();
-    if (!query.trim() || !isReady) return;
+  const handleSendMessage = async (e, text) => {
+    e?.preventDefault();
+    const q = (text ?? query).trim();
+    if (!q || !isReady) return;
 
-    const userMessage = { role: 'user', content: query };
+    const userMessage = { role: 'user', content: q };
     setMessages(prev => [...prev, userMessage]);
     setQuery('');
     setIsLoading(true);
@@ -163,9 +187,14 @@ function App() {
 
   return (
     <div className="App">
-      <header>
-        <h1>Repo Context Middleware</h1>
-        <p>Task in → files, symbols &amp; line ranges to edit out. Less reading, fewer tokens for your coding agent.</p>
+      <header className="topbar">
+        <div>
+          <h1>Repo Context Middleware</h1>
+          <p>Describe a change. Get the exact functions to edit and the code that might break.</p>
+        </div>
+        <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+          {theme === 'dark' ? 'Light theme' : 'Dark theme'}
+        </button>
       </header>
 
       <div className="setup-panel">
@@ -179,7 +208,7 @@ function App() {
         {isReady && <button onClick={handleBuildGraph} disabled={isLoading} title="graphify-style: write .repo-context/ map + CLAUDE.md hook">Build graph</button>}
         {isReady
           ? <button onClick={handleReindex}>Change repo</button>
-          : <button onClick={handleBuildIndex} disabled={isBuilding || !repoPath}>{isBuilding ? 'Indexing...' : 'Build Index'}</button>}
+          : <button onClick={() => handleBuildIndex()} disabled={isBuilding || !repoPath}>{isBuilding ? 'Indexing...' : 'Build Index'}</button>}
       </div>
 
       <div className="mode-toggle">
@@ -187,11 +216,31 @@ function App() {
         <button className={mode === 'chat' ? 'active' : ''} onClick={() => setMode('chat')}>Ask a question</button>
       </div>
 
+      {!isReady && demoRepos.length > 0 && (
+        <div className="demo-strip">
+          <span className="demo-label">{isBuilding ? 'Indexing the demo repository…' : 'One-click demo:'}</span>
+          {demoRepos.map(d => (
+            <button key={d.name} className="demo-chip" disabled={isBuilding} onClick={() => startDemo(d)} title={d.about}>
+              {d.name}<span className="demo-about">{d.about}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {isReady && activeDemo && mode === 'plan' && (
+        <div className="demo-strip">
+          <span className="demo-label">Try a task:</span>
+          {activeDemo.tasks.map(t => (
+            <button key={t} className="demo-chip task" disabled={isLoading} onClick={() => handleSendMessage(null, t)}>{t}</button>
+          ))}
+        </div>
+      )}
+
       <div className="chat-container">
         <div className="messages">
           {messages.map((msg, idx) => (
             <div key={idx} className={`message ${msg.role}`}>
               {msg.content && <div className="message-text">{msg.content}</div>}
+              {msg.plan && <XRay plan={msg.plan} />}
               {msg.plan && <PlanView plan={msg.plan} />}
               {msg.graphLink && <a className="graph-link" href={msg.graphLink} target="_blank" rel="noreferrer">Open interactive graph ↗</a>}
               {msg.stats && <div className="stats-badge">{msg.stats}</div>}

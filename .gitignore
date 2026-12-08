@@ -14,7 +14,7 @@ __pycache__/
 
 # node
 frontend/node_modules/
-frontend/build/
+# frontend/build/ is committed on purpose: START_DEMO.bat serves it, so teammates need no Node.js
 npm-debug.log*
 
 # caches and large generated data

@@ -6,6 +6,8 @@ Endpoints:
   POST /retrieve      {query, top_k?}              -> ranked nodes (debug)
   POST /chat          {query, top_k?}              -> LLM answer grounded in compressed context
   GET  /symbol?name=  | /references?name= | /outline?file= | /summary
+  GET  /demo_repos                                 -> one-click demo repositories + sample tasks
+  GET  /app/                                       -> the web UI (frontend/build), when it has been built
 """
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,6 +15,8 @@ from pydantic import BaseModel
 import httpx
 import uvicorn
 import os
+import time
+from fastapi.staticfiles import StaticFiles
 
 from engine import RepoEngine
 from export import export_graph
@@ -85,7 +89,44 @@ def plan(request: QueryRequest):
     """Middleware endpoint: task description -> which files/symbols to edit,
     where, why, and what else is impacted. Send `agent_brief` to your agent."""
     _require_index()
-    return engine.plan_change(request.query, top_k=request.top_k)
+    t0 = time.perf_counter()
+    result = engine.plan_change(request.query, top_k=request.top_k)
+    # extra numbers for the web UI's X-ray card (whole-repo size, latency)
+    result["elapsed_ms"] = round(1000 * (time.perf_counter() - t0))
+    result["repo_tokens"] = sum(engine.file_sizes.values()) // 4
+    result["repo_files"] = len(engine.file_sizes)
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Demo helpers: one-click repositories and sample tasks for the web UI, so a
+# demo needs no typing. The project itself is always available; the benchmark
+# repositories are offered when they exist (DEMO_REPOS_DIR, default D:\repo_bench).
+# ---------------------------------------------------------------------------
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEMO_REPOS_DIR = os.environ.get("DEMO_REPOS_DIR", r"D:\repo_bench")
+DEMO_REPOS = [
+    {"name": "This project", "path": PROJECT_ROOT,
+     "about": "our own code: about 50 Python files (first index takes a few minutes, then under a second)",
+     "tasks": ["make the BM25 search return scores between 0 and 1",
+               "change how many edit targets a change plan can have",
+               "add a force flag to the index endpoint"]},
+    {"name": "Flask", "path": os.path.join(DEMO_REPOS_DIR, "flask"),
+     "about": "the popular web framework: about 100 files and 1,600 functions",
+     "tasks": ["change how the session cookie is signed",
+               "make the redirect helper accept a custom response class",
+               "add an option to disable sorting of JSON keys",
+               "fix the bug users reported last week"]},
+    {"name": "Click", "path": os.path.join(DEMO_REPOS_DIR, "click"),
+     "about": "a command-line toolkit: about 60 files",
+     "tasks": ["show the default value in the help text of an option",
+               "add a hidden flag to commands"]},
+]
+
+
+@app.get("/demo_repos")
+def demo_repos():
+    return [r for r in DEMO_REPOS if os.path.isdir(r["path"])]
 
 
 @app.post("/retrieve")
@@ -201,6 +242,13 @@ def chat(request: QueryRequest):
     return {"query": request.query, "answer": answer, "context": context,
             "retrieved_nodes": {engine._label(n): m for n, m in ranked},
             "token_stats": stats}
+
+
+# The built web UI (frontend/build) is served at /app, so the demo needs only
+# this one process: no Node.js, no second terminal.
+_UI_BUILD = os.path.join(PROJECT_ROOT, "frontend", "build")
+if os.path.isdir(_UI_BUILD):
+    app.mount("/app", StaticFiles(directory=_UI_BUILD, html=True), name="ui")
 
 
 if __name__ == "__main__":

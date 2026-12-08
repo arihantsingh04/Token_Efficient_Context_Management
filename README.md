@@ -4,6 +4,8 @@
 
 Built for Claude Code, Cursor, Windsurf and any other MCP-compatible agent. Also usable as a plain Python library, an HTTP API, or a React UI.
 
+> **Just want to see it?** On Windows, double-click [`START_DEMO.bat`](START_DEMO.bat). It installs what it needs the first time, starts the app and opens it in your browser, with one-click demo repositories and sample tasks. Each plan comes with an animated **Context X-ray**: the pipeline stages, a token meter from whole repository down to the brief, and a "blast radius" graph of the code to edit and the callers that may break. A step-by-step guide with no code is in [HOW_TO_DEMO.md](HOW_TO_DEMO.md).
+
 ```
 "redirect defaults to 303"
         │
